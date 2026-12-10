@@ -37,3 +37,19 @@ test('continuous tile grid covers five borough centers and adjacent areas',async
  }
  assert.equal(tileAt(-90,40),null);
 });
+
+test('a footprint crossing a tile edge has one deterministic owner',async()=>{
+ const {tileAt,toWorld,ownedTileData}=await mod();
+ const a=tileAt(-73.985,40.691),b=tileAt(a.center[0]+.004,a.center[1]),edge=a.bounds[2],lat=a.center[1];
+ const polygon={outer:[[edge-.0001,lat],[edge+.0001,lat],[edge+.0001,lat+.0001]].map(p=>toWorld(...p)),holes:[]};
+ const data={buildings:[{id:1,polygons:[polygon]}],streets:[]};
+ assert.equal(ownedTileData(data,a).buildings.length,1);
+ assert.equal(ownedTileData(data,b).buildings.length,0);
+});
+test('long crossing street clips to adjacent tile edge with no gap',async()=>{
+ const {tileAt,toWorld,clipSegment}=await mod();
+ const a=tileAt(-73.985,40.691),b=tileAt(a.center[0]+.004,a.center[1]);
+ const p=toWorld(a.center[0],a.center[1]),q=toWorld(b.center[0],b.center[1]);
+ const left=clipSegment(p,q,a.bounds),right=clipSegment(p,q,b.bounds);
+ assert.ok(left&&right);assert.ok(Math.hypot(left[1].x-right[0].x,left[1].z-right[0].z)<.001);
+});
