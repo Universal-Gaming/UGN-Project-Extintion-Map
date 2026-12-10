@@ -206,7 +206,7 @@ let citywidePending = null;
 function loadCitywideRoads() {
   if (citywidePending) return citywidePending;
   citywidePending = (async () => {
-    const response = await fetch(new URL('./citywide-streets.json.gz', import.meta.url));
+    const response = await fetch(new URL('./js/citywide-streets.json.gz', document.baseURI));
     if (!response.ok) throw Error('Citywide street data HTTP '+response.status);
     const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
     const data = await new Response(stream).json();
@@ -479,7 +479,7 @@ class NYCMapSystem {
     this.fullDpr = 1;
     this.fullStatic = null; // the full map's ground layers & labels for the current view
     this.fullStaticKey = '';
-    loadCitywideRoads().then(data=>{if(elCounts)elCounts.textContent=data.count.toLocaleString('en-US')+' NYC street records · citywide survey';this.fullStaticKey='';this.miniCache=null;}).catch(error=>{if(elCounts)elCounts.textContent='Citywide roads unavailable · original Manhattan map';console.warn(error);});
+    if (document.baseURI && typeof fetch === 'function' && typeof DecompressionStream !== 'undefined') loadCitywideRoads().then(data=>{if(elCounts)elCounts.textContent=data.count.toLocaleString('en-US')+' NYC street records · citywide survey';this.fullStaticKey='';this.miniCache=null;}).catch(error=>{if(elCounts)elCounts.textContent='Citywide roads unavailable · original Manhattan map';console.warn(error);});
     this.elHoverInfo = document.getElementById('fullmap-hover-info');
     this.elPlayerInfo = document.getElementById('fullmap-player-info');
     this.elSearchInput = document.getElementById('fullmap-search');
