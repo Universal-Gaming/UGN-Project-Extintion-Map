@@ -43,7 +43,9 @@ test('preset and map teleports share arrival resets and mark the resolved landin
   let map;
   const environment = {
     TELEPORT_LOCATIONS,
+    experiment: { benchmark: null },
     controllerManager: {
+      getActiveEntity: () => ({ position: { x: 12, z: 34 } }),
       teleportActiveTo: (...args) => { calls.push(['teleport', ...args]); return landed; }
     },
     touchControls: { reset: () => calls.push(['touch']) },
@@ -76,4 +78,9 @@ test('preset and map teleports share arrival resets and mark the resolved landin
   assert.equal(map.waypoint.x, landed.x, 'map marker follows the safe position returned by the controller');
   assert.equal(map.waypoint.z, landed.z);
   assert.equal(map.waypoint.name, `${landed.x}, ${landed.z}`);
+  environment.experiment.benchmark = 'midtown';
+  calls.length = 0;
+  handlers.get(Object.keys(TELEPORT_LOCATIONS)[0])();
+  map.onTeleport(100, 200);
+  assert.deepEqual(calls, [], 'benchmark blocks preset and map teleport movement');
 });

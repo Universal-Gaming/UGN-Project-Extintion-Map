@@ -5,7 +5,7 @@ self.onmessage=async({data})=>{
  const {id,tile}=data;
  try{
  let raw=null,source='live';
- try{raw=await offline(tile);if(raw)source='offline';}catch(error){if(error.code==='EMPTY_TILE')throw error;console.warn('Prebuilt GIS tile unavailable',tile.id,error.message);}
+ try{raw=await offline(tile);if(raw)source='offline';}catch(error){if(error.code==='EMPTY_TILE'||error.code==='UNRENDERABLE_TILE')throw error;console.warn('Prebuilt GIS tile unavailable',tile.id,error.message);}
  if(!raw)raw=await loadTile(tile);
  const owned=ownedTileData(raw,tile);
  // Only uncut street lines are required for junction generation; do not clone raw building polygons twice.

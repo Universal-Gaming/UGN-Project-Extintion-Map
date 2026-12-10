@@ -10,7 +10,8 @@ test('static index retains original tile ownership and yields',async()=>{
 });
 test('empty manifest entry avoids payload fetch and exposes typed outcome',async()=>{
  const {createOfflineTileReader}=await import('../js/survey-offline.mjs');let requests=0;
- const reader=createOfflineTileReader({fetcher:async()=>{requests++;return {ok:true,json:async()=>({version:1,tiles:{},emptyTiles:['grid-1-2']})};}});
+ const reader=createOfflineTileReader({fetcher:async()=>{requests++;return {ok:true,json:async()=>({version:1,tiles:{},emptyTiles:['grid-1-2'],unrenderableTiles:{'grid-1-4':{sourceCounts:{buildings:1,streets:0}}}})};}});
  await assert.rejects(reader({id:'grid-1-2',bounds:[0,0,1,1]}),e=>e.code==='EMPTY_TILE');
+ await assert.rejects(reader({id:'grid-1-4',bounds:[0,0,1,1]}),e=>e.code==='UNRENDERABLE_TILE');
  assert.equal(await reader({id:'grid-1-3',bounds:[0,0,1,1]}),null);assert.equal(requests,1);
 });

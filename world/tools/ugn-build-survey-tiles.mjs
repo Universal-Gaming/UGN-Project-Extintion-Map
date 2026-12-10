@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
 const out=process.argv[2]||'survey-tiles';
 await mkdir(out,{recursive:true});
-const tiles={},regions={},empty=[];
+const tiles={},regions={},empty=[],unrenderable={};
 for(const [region,pilot] of Object.entries(PILOTS)){
  const center=tileAt(...pilot.center);
  if(!center)throw Error('Missing tile for '+region);
@@ -16,12 +16,12 @@ for(const [region,pilot] of Object.entries(PILOTS)){
  const candidates=[center];
  for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++)if(dx||dy){const t=tileAt(center.center[0]+dx*.004,center.center[1]+dy*.003);if(t)candidates.push(t);}
  for(const tile of candidates){
- if(tiles[tile.id])continue;
+ if(tiles[tile.id]||empty.includes(tile.id)||Object.hasOwn(unrenderable,tile.id))continue;
  let raw,last;
  for(let attempt=0;attempt<3;attempt++){
- try{raw=await loadTile(tile);break;}catch(error){last=error;if(error.code==='EMPTY_TILE')break;await new Promise(r=>setTimeout(r,1000*(attempt+1)));}
+ try{raw=await loadTile(tile);break;}catch(error){last=error;if(error.code==='EMPTY_TILE'||error.code==='UNRENDERABLE_TILE')break;await new Promise(r=>setTimeout(r,1000*(attempt+1)));}
  }
- if(!raw){if(tile.id!==center.id&&last?.code==='EMPTY_TILE'){empty.push(tile.id);continue;}throw last;}
+ if(!raw){if(tile.id!==center.id&&last?.code==='EMPTY_TILE'){empty.push(tile.id);continue;}if(tile.id!==center.id&&last?.code==='UNRENDERABLE_TILE'){unrenderable[tile.id]={sourceCounts:last.sourceCounts,bounds:tile.bounds};console.warn('Unrenderable geographic tile',tile.id,JSON.stringify(last.sourceCounts));continue;}throw last;}
  const payload={version:TILE_FORMAT,id:tile.id,bounds:tile.bounds,raw};
  validateTilePayload(payload,tile);
  if(tile.id===center.id&&(!raw.buildings.length||!raw.streets.length))throw Error('Incomplete representative coverage: '+region);
@@ -34,7 +34,7 @@ for(const [region,pilot] of Object.entries(PILOTS)){
  console.log(JSON.stringify({region,tile:tile.id,...tiles[tile.id]}));
  }
 }
-const manifest={version:TILE_FORMAT,scope:'Five borough pilot neighborhoods and four adjacent tile rings; not citywide detailed coverage',emptyTiles:empty,coordinateFrame:'UGN Manhattan-aligned metre frame',sources:{buildings:SOURCES.buildings.url,streets:SOURCES.streets.url},generated:new Date().toISOString(),regions,tiles};
+const manifest={version:TILE_FORMAT,scope:'Five borough pilot neighborhoods and four adjacent tile rings; not citywide detailed coverage',emptyTiles:empty,unrenderableTiles:unrenderable,coordinateFrame:'UGN Manhattan-aligned metre frame',sources:{buildings:SOURCES.buildings.url,streets:SOURCES.streets.url},generated:new Date().toISOString(),regions,tiles};
 await writeFile(join(out,'manifest.tmp'),JSON.stringify(manifest,null,2));
 await rename(join(out,'manifest.tmp'),join(out,'manifest.json'));
-console.log('Validated representative tiles:',Object.keys(tiles).length,'Empty geographic tiles:',empty.length);
+console.log('Validated representative tiles:',Object.keys(tiles).length,'Empty geographic tiles:',empty.length,'Unrenderable geographic tiles:',Object.keys(unrenderable).length);
