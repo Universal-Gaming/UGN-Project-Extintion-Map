@@ -4,11 +4,14 @@ import {loadPilot,loadTile,toWorld,toLonLat,inside,ownedTileData} from './nyc-su
 import {terrainPatch} from './nyc-terrain.mjs';
 import {facadeStyle,foundationHeights} from './survey-architecture.mjs';
 import {junctions,surfaceRoad} from './survey-junctions.mjs';
+import {prepareTile} from './survey-worker-client.mjs';
+import {estimateResources,detailVisible} from './ugn-gpu-budget.mjs';
 import {loadSignalLocations,signalsInTile} from './nyc-signals.mjs';
 // Opt-in survey preview; normal world unchanged on data/geometry failure.
-export async function buildSurveyPilot(scene,boroughs,name){
- const raw=typeof name==='string'?await loadPilot(name):await loadTile(name);
- const data=typeof name==='string'?raw:ownedTileData(raw,name);
+export async function buildSurveyPilot(scene,boroughs,name,{profile=null}={}){
+ const prepared=typeof name==='string'?null:await prepareTile(name).catch(error=>{console.warn('Survey worker unavailable',error.message);return null;});
+ const raw=prepared?.raw??(typeof name==='string'?await loadPilot(name):await loadTile(name));
+ const data=prepared?.data??(typeof name==='string'?raw:ownedTileData(raw,name));
  const group=new THREE.Group();group.name='UGNSurveyPilot';
  const isLand=(x,z)=>{const l=boroughs.landAt(x,z);return !!l&&!l.filler&&['brooklyn','queens','bronx','si','upper'].includes(l.borough);};
  const groundAt=(x,z)=>{const y=isLand(x,z)?boroughs.surveyTerrain?.sample(x,z):null;return Number.isFinite(y)?Math.max(0,y):null;};
@@ -16,6 +19,8 @@ export async function buildSurveyPilot(scene,boroughs,name){
  if(boroughs.surveyTerrain){const patch=terrainPatch({bounds:data.bounds},groundAt,isLand,16);if(patch.indices.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(patch.points.flatMap(p=>[p.x,p.y??0,p.z]),3));g.setIndex(patch.indices);g.computeVertexNormals();group.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x52544b,roughness:1,side:THREE.DoubleSide})));}}
  const geos=[],colliders=[],roadPositions=[],sidewalkPositions=[],labels=new Set();
  const facadePositions=[],facadeColors=[];
+ const facadeLimit=Math.min(3*1024*1024,Math.floor((profile?.maxTileBytes??24*1024*1024)/4));
+ let detailMesh=null;
  const lampPoles=[],lampHeads=[],bins=[],markings=[],signalPoles=[],signalHeads=[],debris=[];
  const aftermath=new THREE.Group();aftermath.name='ExtinctionDebris';aftermath.visible=false;group.add(aftermath);
  const wallColor=new THREE.Color();
@@ -50,6 +55,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  const ux=dx/len*.65,uz=dz/len*.65;
  // Draw both face offsets; the building's opaque walls occlude the interior one.
  for(const sign of [-1,1]){
+ if((facadePositions.length+facadeColors.length)*4>=facadeLimit)break;
  const x=wx-dz/len*.025*sign,z=wz+dx/len*.025*sign;
  facadePositions.push(x-ux,y-.72,z-uz,x+ux,y-.72,z+uz,x+ux,y+.72,z+uz,x-ux,y-.72,z-uz,x+ux,y+.72,z+uz,x-ux,y+.72,z-uz);
  wallColor.set(((f*13+j*7+i*3)%11===0)?0x655f54:0x26343b);
@@ -63,7 +69,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  if(geos.length){const merged=mergeGeometries(geos,false);if(!merged)throw Error('Cannot merge surveyed footprints');
  const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.9});
  group.add(new THREE.Mesh(merged,mat));}
- if(facadePositions.length){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(facadePositions,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(facadeColors,3));group.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}))); }
+ if(facadePositions.length){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(facadePositions,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(facadeColors,3));detailMesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));group.add(detailMesh); }
  // Surveyed centerlines and widths, rendered as flat surface ribbons. Elevated roads need terrain/bridge integration first.
  function strip(target,a,b,lo,hi,y){
  const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);if(len<0.01)return;
@@ -86,7 +92,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  if(road.name&&road.width>=4&&len>=12){for(let d=10;d<len-4;d+=32){const x=a.x+dx*d/len-dz/len*(half+1.2),z=a.z+dz*d/len+dx/len*(half+1.2);lampPoles.push([x,baseAt(x,z)+3,z]);lampHeads.push([x,baseAt(x,z)+6.05,z]);if(lampPoles.length%4===0){const bx=x+dx/len*1.5,bz=z+dz/len*1.5;bins.push([bx,baseAt(bx,bz)+.45,bz]);if(lampPoles.length%8===0)debris.push([bx+.45,baseAt(bx+.45,bz)+.12,bz]);}}}
 
  }
- if(road.name&&!labels.has(road.name)&&labels.size<80){
+ if(road.name&&!labels.has(road.name)&&labels.size<Math.min(48,profile?.core===false?24:48)){
  const a=road.points[0],b=road.points[1],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
  if(len<5)continue;
  labels.add(road.name);
@@ -135,23 +141,30 @@ export async function buildSurveyPilot(scene,boroughs,name){
  }catch(e){console.warn('Official signal locations unavailable',e.message);}
  }
  props(debris,new THREE.BoxGeometry(.68,.24,.42),new THREE.MeshStandardMaterial({color:0x67564a,roughness:1}),aftermath);
- // Remove generic scenery inside the surveyed window only after both datasets and geometry have succeeded.
+ // Build detached, then admit the complete tile to the resource budget before any GPU upload.
  const matrix=new THREE.Matrix4(),changes=[];
+ const center=toWorld(...data.center);
+ let disposed=false,attached=false;
+ function dispose(){
+ if(disposed)return;disposed=true;
+ for(const [mesh,i,original] of changes){mesh.setMatrixAt(i,original);mesh.instanceMatrix.needsUpdate=true;}
+ if(attached)scene.remove(group);
+ const geometries=new Set(),materials=new Set(),textures=new Set();
+ group.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.isInstancedMesh)o.dispose?.();for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m){materials.add(m);for(const t of Object.values(m))if(t?.isTexture)textures.add(t);}});
+ for(const t of textures)t.dispose();for(const m of materials)m.dispose();for(const g of geometries)g.dispose();
+ }
+ const resource=estimateResources(group);
+ // Reserve space for optional signal instances and their buffers before attaching.
+ resource.bytes+=256*1024;
+ return {colliders,center,data,groundAt,resource,attach(){
+ if(disposed||attached)return;attached=true;
  boroughs.group.traverse(mesh=>{
  if(!mesh.isInstancedMesh||!mesh.name.startsWith('BoroughBuildings:'))return;
  for(let i=0;i<mesh.count;i++){mesh.getMatrixAt(i,matrix);const p=matrix.elements;if(inside(toLonLat(p[12],p[14]),data.bounds))changes.push([mesh,i,matrix.clone()]);}
  });
  const zero=new THREE.Matrix4().makeScale(0.001,0.001,0.001);zero.setPosition(0,-10000,0);
  for(const [mesh,i] of changes){mesh.setMatrixAt(i,zero);mesh.instanceMatrix.needsUpdate=true;}
- scene.add(group);group.updateMatrixWorld(true);
- // Surveyed elevation is applied only in streamed tiles.
- const center=toWorld(...data.center);
- let disposed=false;
- void addSignals();
- return {colliders,center,data,groundAt,setExtinction(enabled){aftermath.visible=enabled;},hidden:changes.length,dispose(){
- if(disposed)return;disposed=true;
- for(const [mesh,i,original] of changes){mesh.setMatrixAt(i,original);mesh.instanceMatrix.needsUpdate=true;}
- scene.remove(group);group.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose();}});
- }};
+ scene.add(group);group.updateMatrixWorld(true);void addSignals();
+ },setLOD(pos){if(detailMesh)detailMesh.visible=detailVisible(Math.hypot(pos.x-center.x,pos.y||0,pos.z-center.z),detailMesh.visible);},setExtinction(enabled){aftermath.visible=enabled;},dispose};
  }finally{for(const geo of geos)geo.dispose();}
 }
