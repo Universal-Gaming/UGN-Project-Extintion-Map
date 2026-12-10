@@ -28,3 +28,12 @@ test('fetches unique feature identities in bounded batches',async()=>{
  let calls=0;const fake=async url=>{calls++;const q=new URL(url).searchParams;return {ok:true,json:async()=>q.has('returnIdsOnly')?{objectIds:[2,1,2]}:{type:'FeatureCollection',features:q.get('objectIds').split(',').map(id=>({properties:{FID:Number(id)}}))}}};
  const r=await fetchFeatures(SOURCES.buildings,PILOTS.queens.bounds,fake);assert.equal(r.length,2);assert.equal(calls,2);
 });
+
+test('continuous tile grid covers five borough centers and adjacent areas',async()=>{
+ const {PILOTS,tileAt,inside}=await mod();
+ for(const p of Object.values(PILOTS)){
+ const tile=tileAt(...p.center);assert.ok(tile);assert.ok(inside(p.center,tile.bounds));
+ const adjacent=tileAt(tile.center[0]+0.004,tile.center[1]);assert.notEqual(adjacent.id,tile.id);assert.ok(Math.abs(adjacent.bounds[0]-tile.bounds[2])<1e-9);
+ }
+ assert.equal(tileAt(-90,40),null);
+});
