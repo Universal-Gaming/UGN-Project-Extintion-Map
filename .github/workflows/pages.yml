@@ -141,6 +141,26 @@ jobs:
           diff -qr candidate71/world dist/world
           diff -qr candidate71/world dist/baseline-71
           diff -qr restored/world dist/baseline-72
+          # Preserve a pristine fallback; attach diagnostics only to the HTML shell.
+          cp -a candidate71/world dist/baseline-71-clean
+          node --check world/js/ugn-baseline-debug.js
+          for target in dist/world dist/baseline-71; do
+            cp world/js/ugn-baseline-debug.js "$target/js/"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          original = Path('candidate71/world/index.html').read_bytes()
+          anchor = b'<script type="module" src="./js/main.js"></script>'
+          addition = b'<script defer src="./js/ugn-baseline-debug.js"></script>\n  '
+          assert original.count(anchor) == 1
+          for target in ('dist/world','dist/baseline-71'):
+              root = Path(target)
+              (root/'index.html').write_bytes(original.replace(anchor, addition+anchor, 1))
+              assert (root/'index.html').read_bytes().replace(addition, b'', 1) == original
+          PY
+          diff -qr --exclude=index.html --exclude=ugn-baseline-debug.js candidate71/world dist/world
+          diff -qr --exclude=index.html --exclude=ugn-baseline-debug.js candidate71/world dist/baseline-71
+          diff -qr candidate71/world dist/baseline-71-clean
           cp restored/index.html dist/index.html
           cp restored/recon.html dist/recon.html
           printf '%s\n' "$REF71" > dist/world/release.txt
@@ -197,6 +217,11 @@ jobs:
           curl --fail --silent --show-error "$base/world/js/main.js" -o /tmp/restored-main.js
           curl --fail --silent --show-error "$base/baseline-71/js/main.js" -o /tmp/baseline-main.js
           cmp /tmp/restored-main.js /tmp/baseline-main.js
+          curl --fail --silent --show-error "$base/baseline-71-clean/js/main.js" -o /tmp/clean-main.js
+          cmp /tmp/clean-main.js /tmp/baseline-main.js
+          grep -q ugn-baseline-debug.js /tmp/world.html
+          curl --fail --silent --show-error "$base/baseline-71/js/ugn-baseline-debug.js" -o /tmp/ugn-baseline-debug.js
+          node --check /tmp/ugn-baseline-debug.js
           curl --fail --silent --show-error "$base/baseline-71/release.txt" | grep -Fx 95436037cf12d5327dd29a950e94295f36bd29e7
           curl --fail --silent --show-error "$base/baseline-72/release.txt" | grep -Fx 7fe8d03a6cd51e24fed8d9335b5e76ca143d5221
           curl --fail --silent --show-error "$base/preview/release.txt" | grep -E "^[0-9a-f]{40}$"
