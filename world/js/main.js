@@ -23,6 +23,7 @@ import { NYCMapSystem } from './nyc-map.js';
 import { setupSceneCulling, updateSceneCulling } from './scene-culling.js';
 import { CityAudioSystem } from './audio-system.js';
 import {deviceProfile,FrameGate,nextScale} from './ugn-gpu-budget.mjs';
+import {installConcreteWGSLFloats} from './ugn-wgsl-floats.mjs';
 
 // Application setup, shader warm-up and frame loop.
 
@@ -133,6 +134,8 @@ async function initApp() {
     if (loadingStatus) loadingStatus.textContent = 'Project: Extinction needs WebGPU, which this browser does not have. Try a recent Chrome, Edge or Safari.';
     return;
   }
+  // Preserve the material graph and renderer. Only make requested f32 constants concrete.
+  installConcreteWGSLFloats(renderer.backend);
   const profile=deviceProfile(renderer.backend.device);
   if(!profile.core){reducedGraphics=true;renderer.shadowMap.enabled=false;}
   if(!reducedGraphics)renderer.lighting=new ClusteredLighting(256,32,28,48);
@@ -141,7 +144,15 @@ async function initApp() {
   const frameGate=new FrameGate(profile.maxFrames);
   if(diagnosticsEnabled)document.documentElement.dataset.ugnGpuProfile=JSON.stringify(profile);
   console.info('UGN WebGPU profile',profile);
-  let gpuLost=false;
+  let gpuLost=false,firstGPUError=null;
+  renderer.backend.device.addEventListener('uncapturederror',event=>{
+    firstGPUError ||= event.error?.message || 'Uncaptured WebGPU error';
+    // An invalid submission can resolve a queue fence. Never label it successful.
+    if(document.documentElement.dataset.ugnWorldReady==='true'){
+      gpuLost=true;renderer.setAnimationLoop(null);
+      showStartupFailure('WebGPU validation failed during gameplay. See DEBUG report.');
+    }
+  });
   renderer.backend.device?.lost.then(info=>{
     gpuLost=true;
     renderer.setAnimationLoop(null);
@@ -800,8 +811,15 @@ async function initApp() {
     // Limit GPU submissions to one outstanding frame, including during shader compilation.
     frameInFlight=true;
     surveyStream?.updateLOD(cameraSystem.camera.position);
+    const device=renderer.backend.device,first=!warmedUp;
+    let validation=Promise.resolve(null);
+    if(first)device.pushErrorScope('validation');
+    try{
     renderPipeline.render();
-    const submitted=frameGate.submit(renderer.backend.device.queue.onSubmittedWorkDone());
+    }finally{
+      if(first)validation=device.popErrorScope();
+    }
+    const submitted=frameGate.submit(device.queue.onSubmittedWorkDone());
     if (!warmedUp) {
       warmedUp = true;
       markInit('firstFrame');
@@ -810,8 +828,9 @@ async function initApp() {
       beginLoadingStage('Waiting for graphics to finish the first frame...', 'gpu');
       let firstFrameTimer;
       const deadline=new Promise((_,reject)=>{firstFrameTimer=setTimeout(()=>reject(new Error('First GPU frame timed out')),60000);});
-      Promise.race([submitted,deadline]).then(() => {
+      Promise.race([Promise.all([submitted,validation]),deadline]).then(([,error]) => {
         if(gpuLost)return;
+        if(error||firstGPUError)throw Error(error?.message||firstGPUError);
         markInit('gpu');
         console.log(`[init] ${initTimings.join(', ')}`);
         initTimings = null;

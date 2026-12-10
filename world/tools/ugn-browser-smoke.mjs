@@ -2,7 +2,7 @@ import { chromium, firefox, webkit } from 'playwright';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {PNG} from 'pngjs';
-const graphics=process.env.UGN_GRAPHICS||'low';
+const graphics=process.env.UGN_GRAPHICS||'high';
 const base=process.env.WORLD_URL||'https://universal-gaming.github.io/UGN-Project-Extintion-Map/world/';
 const engine=process.env.UGN_BROWSER||'chromium';
 const types={chromium,firefox,webkit,chrome:chromium,edge:chromium};
@@ -19,7 +19,7 @@ const browser=await types[engine].launch(options);
 try{
  const page=await browser.newPage({viewport:{width:1280,height:800}});
  page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log('browser',m.type(),m.text().slice(0,800));});
- const errors=[];page.on('console',m=>{if(m.type()==='error'&&/GPUValidationError|device lost/i.test(m.text()))errors.push(m.text());});page.on('pageerror',e=>{errors.push(e.message);console.error('pageerror',e.message);});
+ const errors=[];page.on('console',m=>{if(m.type()==='error'&&/GPUValidationError|device lost|render pipeline creation failed|shader validation error/i.test(m.text()))errors.push(m.text());});page.on('pageerror',e=>{errors.push(e.message);console.error('pageerror',e.message);});
  await page.goto(base+'?diagnostics=1&graphics='+graphics+'&survey=brooklyn',{waitUntil:'domcontentloaded',timeout:60000});
  const gpu=await page.evaluate(async()=>!!(navigator.gpu&&await navigator.gpu.requestAdapter()));
  assert.ok(gpu,'No WebGPU adapter: gameplay was not verified');
