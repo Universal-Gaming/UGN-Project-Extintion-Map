@@ -879,6 +879,8 @@ class ThirdPersonControllerManager {
   }
 
   getGroundHeight(x, z, mode = 'person') {
+    const deck=this.citywideBridgeGround?.(x,z);
+    if(Number.isFinite(deck))return deck;
     // Inside Central Park (5th Ave to Central Park West, 59th St to 110th St)
     const cp = CENTRAL_PARK_BOUNDS;
     if (x > cp.minX && x < cp.maxX && z > cp.minZ && z < cp.maxZ) {
@@ -947,15 +949,17 @@ class ThirdPersonControllerManager {
     const mode = entity?.type || this.activeMode;
     const heli = mode === 'helicopter';
     const m = heli ? 6000 : 0;
-    const outer = this.citywideLand?.(pos.x,pos.z);
+    const deck=this.citywideBridgeGround?.(pos.x,pos.z);
+    const outer = this.citywideLand?.(pos.x,pos.z)||Number.isFinite(deck);
     const last = entity?._ugnLastLand;
     const wide = this.citywideBounds;
     if (heli && wide) {
       pos.x=Math.max(wide.minX,Math.min(wide.maxX,pos.x));
       pos.z=Math.max(wide.minZ,Math.min(wide.maxZ,pos.z));
     } else if (outer) {
+      if(Number.isFinite(deck)&&mode!=='person')pos.y=deck;
       if(entity)entity._ugnLastLand={x:pos.x,z:pos.z};
-    } else if (last && this.citywideLand?.(last.x,last.z)) {
+    } else if (last && (this.citywideLand?.(last.x,last.z)||Number.isFinite(this.citywideBridgeGround?.(last.x,last.z)))) {
       pos.x=last.x;pos.z=last.z;
       if(carEntity)carEntity.speed=0;
     } else {
