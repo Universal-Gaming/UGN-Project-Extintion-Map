@@ -61,19 +61,19 @@ export function normalizeBuildings(features){
  if(!outer||holes.some(v=>!v)){invalid++;continue;}
  polygons.push({outer,holes});
  }
- if(polygons.length)buildings.push({id:p.DOITT_ID??p.FID,name:p.NAME??null,bin:p.BIN??null,height:h,groundElevation:ground,polygons});
+ if(polygons.length)buildings.push({id:p.DOITT_ID??p.FID,sourceId:p.FID??f.id,name:p.NAME??null,bin:p.BIN??null,height:h,groundElevation:ground,polygons});
  }
  return {buildings,missingHeights,invalid};
 }
 export function normalizeStreets(features){
  return features.flatMap(f=>{
  const p=f.properties||{},lines=f.geometry?.type==='LineString'?[f.geometry.coordinates]:f.geometry?.type==='MultiLineString'?f.geometry.coordinates:[];
- return lines.filter(line=>line.length>=2&&line.every(pt=>pt.slice(0,2).every(Number.isFinite))).map(line=>({id:p.PHYSICALID??p.OBJECTID,name:p.FULL_STREE||p.ST_LABEL||p.ST_NAME||null,width:feet(p.ST_WIDTH),direction:p.TRAFDIR??null,roadType:p.RW_TYPE??null,levels:[p.FRM_LVL_CO??null,p.TO_LVL_CO??null],points:line.map(pt=>toWorld(...pt.slice(0,2)))}));
+ return lines.filter(line=>line.length>=2&&line.every(pt=>pt.slice(0,2).every(Number.isFinite))).map(line=>({id:p.PHYSICALID??p.OBJECTID,sourceId:p.OBJECTID??f.id,name:p.FULL_STREE||p.ST_LABEL||p.ST_NAME||null,width:feet(p.ST_WIDTH),direction:p.TRAFDIR??null,roadType:p.RW_TYPE??null,levels:[p.FRM_LVL_CO??null,p.TO_LVL_CO??null],points:line.map(pt=>toWorld(...pt.slice(0,2)))}));
  });
 }
 // Cache only complete normalized tiles, never failed or partial requests.
 // Browser cache storage is optional; tests and private browsing still work.
-const CACHE_NAME='ugn-nyc-survey-v2';
+const CACHE_NAME='ugn-nyc-survey-v3';
 const MAX_AGE=7*24*60*60*1000;
 async function openCache(){try{return typeof caches==='undefined'?null:await caches.open(CACHE_NAME);}catch{return null;}}
 async function cachedPilot(name,fetcher,load){
@@ -117,4 +117,31 @@ export async function loadTile(tile,fetcher=fetch){
  cache.set(tile.id,pending);
  while(cache.size>24)cache.delete(cache.keys().next().value);
  return pending;
+}
+
+// Intersects queries deliberately return entire features at tile boundaries.
+// Assign every building polygon and road segment a stable geographic owner.
+export function polygonOwner(polygon){
+ const p=polygon.outer[0];
+ return p?tileAt(...toLonLat(p.x,p.z))?.id:null;
+}
+export function segmentOwner(a,b){
+ return tileAt(...toLonLat((a.x+b.x)*.5,(a.z+b.z)*.5))?.id;
+}
+export function ownedTileData(data,tile){
+ const buildings=data.buildings.flatMap(b=>{
+ const polygons=b.polygons.filter(p=>polygonOwner(p)===tile.id);
+ return polygons.length?[{...b,polygons}]:[];
+ });
+ const streets=data.streets.flatMap(r=>{
+ const pieces=[];let points=[];
+ for(let i=1;i<r.points.length;i++){
+ const a=r.points[i-1],b=r.points[i];
+ if(segmentOwner(a,b)===tile.id){if(!points.length)points.push(a);points.push(b);}
+ else if(points.length){pieces.push({...r,points});points=[];}
+ }
+ if(points.length)pieces.push({...r,points});
+ return pieces;
+ });
+ return {...data,buildings,streets};
 }
