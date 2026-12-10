@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 concurrency:
   group: extinction-pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build:
     needs: terrain-survey
@@ -15,6 +15,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Import pinned upstream source
         if: ${{ hashFiles('world/LICENSE') == '' }}
         uses: actions/checkout@v4
@@ -102,6 +104,32 @@ jobs:
           fi
           gzip -t .ugn-citywide-cache/citywide-streets.json.gz
           cp .ugn-citywide-cache/citywide-streets.json.gz dist/world/js/
+      - name: Preserve user-tested WebGPU release and publish development preview
+        env:
+          STABLE_REF: 7fe8d03a6cd51e24fed8d9335b5e76ca143d5221
+        run: |
+          set -euo pipefail
+          mv dist/world dist/preview
+          git archive "$STABLE_REF" world/js world/css world/index.html world/LICENSE world/README.md world/UGN-UPSTREAM.txt | tar -x -C dist
+          cp dist/preview/js/citywide-streets.json.gz dist/world/js/
+          if [ -d dist/preview/js/terrain ]; then
+            cp -r dist/preview/js/terrain dist/world/js/
+          fi
+          # Keep preview player saves from changing the stable release's starting position.
+          sed -i 's/nyc-player-state/ugn-preview-player-state/g' dist/preview/js/main.js
+          git show "$STABLE_REF:world/js/main.js" | cmp - dist/world/js/main.js
+          git show "$STABLE_REF:world/js/nyc-map.js" | cmp - dist/world/js/nyc-map.js
+          printf '%s\n' "$STABLE_REF" > dist/world/release.txt
+          git rev-parse HEAD > dist/preview/release.txt
+          gzip -t dist/world/js/citywide-streets.json.gz
+          cmp dist/world/js/citywide-streets.json.gz dist/preview/js/citywide-streets.json.gz
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('dist/index.html')
+          s=p.read_text()
+          s=s.replace('ENTER THE CITY →</a>', 'ENTER THE CITY →</a><p class="notice">Stable WebGPU release · newer features are tested separately.</p><a href="./preview/">Experimental development preview</a>')
+          p.write_text(s)
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -147,6 +175,56 @@ jobs:
           grep -q createSurveyStream /tmp/survey-stream.js
           curl --fail --silent --show-error "$base/world/js/citywide-streets.json.gz" -o /tmp/citywide-streets.json.gz
           gzip -t /tmp/citywide-streets.json.gz
+          curl --fail --silent --show-error "$base/world/release.txt" | grep -Fx 7fe8d03a6cd51e24fed8d9335b5e76ca143d5221
+          curl --fail --silent --show-error "$base/preview/release.txt" | grep -E '^[0-9a-f]{40}
+
+  browser-gameplay:
+    needs: live-pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependency
+        working-directory: world/tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1 pngjs@7.0.0
+          google-chrome --version || npx playwright install --with-deps chromium
+      - name: Verify actual rendered city and movement in development preview
+        env:
+          WORLD_URL: https://universal-gaming.github.io/UGN-Project-Extintion-Map/preview/
+        run: node world/tools/ugn-browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ugn-browser-evidence
+          path: ugn-*.png
+          if-no-files-found: warn
+
+  terrain-survey:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and validate real elevation grid
+        run: |
+          python -m pip install rasterio==1.4.3 numpy==2.2.6
+          python world/tools/ugn-terrain-dem.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nyc-bare-earth-dem
+          path: terrain-survey/
+          if-no-files-found: error
+
 
   browser-gameplay:
     needs: live-pages
