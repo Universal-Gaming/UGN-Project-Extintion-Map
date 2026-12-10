@@ -18,18 +18,27 @@ const ids=await query({f:'json',where:'1=1',returnIdsOnly:'true'});
 if(!Array.isArray(ids.objectIds))throw Error('No citywide street IDs');
 const unique=[...new Set(ids.objectIds)].sort((a,b)=>a-b);
 if(unique.length<50000||unique.length>500000)throw Error('Unexpected citywide record count: '+unique.length);
-const batchSize=300,batches=[];
+const batchSize=100,batches=[];
 for(let i=0;i<unique.length;i+=batchSize)batches.push(unique.slice(i,i+batchSize));
 let next=0,done=0;
 const results=new Array(batches.length);
+async function fetchBatch(batch){
+ try{
+ const data=await query({f:'geojson',objectIds:batch.join(','),outFields:source.fields,outSR:'4326',returnGeometry:'true'});
+ if(data.type!=='FeatureCollection'||data.features.length!==batch.length||data.exceededTransferLimit||data.properties?.exceededTransferLimit)throw Error('Partial citywide batch');
+ const returned=new Set(data.features.map(f=>String(f.properties?.[source.id]??f.id)));
+ if(batch.some(id=>!returned.has(String(id))))throw Error('Citywide ID mismatch');
+ return normalizeStreets(data.features);
+ }catch(e){
+ if(batch.length===1)throw Error('Cannot retrieve street record '+batch[0]+': '+e.message);
+ const mid=Math.floor(batch.length/2);
+ return [...await fetchBatch(batch.slice(0,mid)),...await fetchBatch(batch.slice(mid))];
+ }
+}
 await Promise.all(Array.from({length:6},async()=>{
  while(next<batches.length){
  const i=next++,batch=batches[i];
- const data=await query({f:'geojson',objectIds:batch.join(','),outFields:source.fields,outSR:'4326',returnGeometry:'true'});
- if(data.type!=='FeatureCollection'||data.features.length!==batch.length||data.exceededTransferLimit||data.properties?.exceededTransferLimit)throw Error('Partial citywide batch '+i);
- const returned=new Set(data.features.map(f=>String(f.properties?.[source.id]??f.id)));
- if(batch.some(id=>!returned.has(String(id))))throw Error('Citywide ID mismatch '+i);
- results[i]=normalizeStreets(data.features);
+ results[i]=await fetchBatch(batch);
  if(++done%50===0)console.log('Street batches',done,'/',batches.length);
  }
 }));
