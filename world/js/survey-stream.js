@@ -1,4 +1,4 @@
-import {toLonLat,toWorld,inside} from './nyc-survey.mjs';
+import {toLonLat,inside} from './nyc-survey.mjs';
 import {selectSurveyTiles} from './survey-selection.mjs';
 import {buildSurveyPilot} from './survey-pilot.js';
 // Citywide opt-in/default streaming: at most nine nearby outer-borough tiles, one request in flight.
@@ -32,7 +32,7 @@ export function createSurveyStream(scene,boroughs,controller,{name,initial,repor
  while(active.size>9){const far=[...active].filter(([id])=>!desired.has(id)).sort((a,b)=>Math.hypot(pos.x-b[1].center.x,pos.z-b[1].center.z)-Math.hypot(pos.x-a[1].center.x,pos.z-a[1].center.z))[0];if(!far)break;remove(...far);}
  if(busy||!desired.size)return;
  const missing=[...desired.values()].filter(t=>!active.has(t.id)&&now>=(retry.get(t.id)||0));
- missing.sort((a,b)=>{const aa=toWorld(...a.center),bb=toWorld(...b.center);return Math.hypot(pos.x-aa.x,pos.z-aa.z)-Math.hypot(pos.x-bb.x,pos.z-bb.z);});
+
  if(missing.length){
  if(active.size>=9){const old=[...active].filter(([id])=>!desired.has(id)).sort((a,b)=>Math.hypot(pos.x-b[1].center.x,pos.z-b[1].center.z)-Math.hypot(pos.x-a[1].center.x,pos.z-a[1].center.z))[0];if(!old)return;remove(...old);}
  void load(missing[0]);
