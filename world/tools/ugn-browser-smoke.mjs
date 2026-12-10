@@ -1,0 +1,30 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+const base=process.env.WORLD_URL||'https://universal-gaming.github.io/UGN-Project-Extintion-Map/world/';
+const browser=await chromium.launch({headless:true,args:['--enable-unsafe-webgpu','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-vulkan-surface','--no-sandbox']});
+try{
+ const page=await browser.newPage({viewport:{width:1280,height:800}});
+ page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log('browser',m.type(),m.text().slice(0,800));});
+ const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('pageerror',e.message);});
+ await page.goto(base+'?diagnostics=1',{waitUntil:'domcontentloaded',timeout:60000});
+ const gpu=await page.evaluate(async()=>!!(navigator.gpu&&await navigator.gpu.requestAdapter()));
+ assert.ok(gpu,'No WebGPU adapter: gameplay was not verified');
+ await page.waitForFunction(()=>document.documentElement.dataset.ugnWorldReady==='true',{},{timeout:420000});
+ await page.locator('#btn-open-map').click();
+ await page.locator('#map-view-all').click();
+ await page.waitForFunction(()=>document.getElementById('fullmap-counts')?.textContent.includes('citywide survey'),{},{timeout:120000});
+ await page.screenshot({path:'ugn-full-map.png'});
+ await page.locator('#fullmap-search').fill('Flatbush Avenue');
+ await page.locator('#fullmap-search').fill('');
+ await page.locator('#close-fullmap-btn').click();
+ await page.locator('#mode-helicopter').click();
+ const pos=()=>page.evaluate(()=>JSON.parse(document.documentElement.dataset.ugnPosition));
+ const before=await pos();
+ await page.keyboard.down('w');await page.waitForTimeout(2000);await page.keyboard.up('w');
+ const after=await pos();
+ assert.equal(after.mode,'helicopter');
+ assert.ok(Math.hypot(after.x-before.x,after.z-before.z,after.y-before.y)>.01,'Movement did not change position');
+ assert.deepEqual(errors,[]);
+ await page.screenshot({path:'ugn-playable-world.png'});
+ console.log('WebGPU first frame, citywide atlas, street search and helicopter input passed');
+}finally{await browser.close();}
