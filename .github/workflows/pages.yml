@@ -8,7 +8,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    needs: terrain-survey
+    needs: [terrain-survey, survey-tiles]
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
@@ -74,6 +74,9 @@ jobs:
           node --check /tmp/recon-check.js
           node --check world/js/nyc-survey.mjs
           node --check world/js/nyc-terrain.mjs
+          node --check world/js/survey-offline.mjs
+          node --check world/js/survey-worker.mjs
+          node --check world/tools/ugn-build-survey-tiles.mjs
           node --input-type=module --check < world/js/nyc-map.js
           node --check world/tools/ugn-citywide-streets.mjs
           node --input-type=module --check < world/js/survey-pilot.js
@@ -92,6 +95,12 @@ jobs:
         with:
           name: nyc-bare-earth-dem
           path: dist/world/js/terrain
+      - name: Include verified representative GIS tiles in preview only
+        if: ${{ needs.survey-tiles.result == 'success' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: ugn-survey-tiles
+          path: dist/world/js/survey-tiles
       - uses: actions/cache@v4
         with:
           path: .ugn-citywide-cache
@@ -329,6 +338,24 @@ jobs:
           name: ugn-browser-evidence-${{ matrix.browser }}
           path: ugn-*.png
           if-no-files-found: warn
+
+  survey-tiles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build representative tiles from official NYC data
+        run: node world/tools/ugn-build-survey-tiles.mjs survey-tiles
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ugn-survey-tiles
+          path: survey-tiles/
+          if-no-files-found: error
 
   terrain-survey:
     runs-on: ubuntu-24.04
