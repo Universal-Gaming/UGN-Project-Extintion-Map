@@ -200,6 +200,32 @@ class TiledLayer {
   }
 }
 
+let citywideRoads = null;
+let citywideVersion = 0;
+let citywidePending = null;
+function loadCitywideRoads() {
+  if (citywidePending) return citywidePending;
+  citywidePending = (async () => {
+    const response = await fetch(new URL('./citywide-streets.json.gz', import.meta.url));
+    if (!response.ok) throw Error('Citywide street data HTTP '+response.status);
+    const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+    const data = await new Response(stream).json();
+    if (data.version !== 1 || data.records.length < 50000) throw Error('Incomplete citywide street data');
+    const minor = new TiledLayer(2000), major = new TiledLayer(2000), labels=[];
+    for (const [name,width,type,flat] of data.records) {
+      const pts=[];
+      for(let i=0;i<flat.length;i+=2)pts.push({x:flat[i],z:flat[i+1]});
+      if(pts.length<2)continue;
+      (width>=18?major:minor).line(pts);
+      if(name){const a=pts[0],b=pts.at(-1);labels.push({name,x:(a.x+b.x)/2,z:(a.z+b.z)/2});}
+    }
+    citywideRoads={minor,major,labels,count:data.sourceCount};
+    citywideVersion++;
+    return citywideRoads;
+  })().catch(error=>{citywidePending=null;throw error;});
+  return citywidePending;
+}
+
 let LAYERS = null;
 function mapLayers() {
   if (LAYERS) return LAYERS;
@@ -453,6 +479,7 @@ class NYCMapSystem {
     this.fullDpr = 1;
     this.fullStatic = null; // the full map's ground layers & labels for the current view
     this.fullStaticKey = '';
+    loadCitywideRoads().then(data=>{if(elCounts)elCounts.textContent=data.count.toLocaleString('en-US')+' NYC street records · citywide survey';this.fullStaticKey='';this.miniCache=null;}).catch(error=>{if(elCounts)elCounts.textContent='Citywide roads unavailable · original Manhattan map';console.warn(error);});
     this.elHoverInfo = document.getElementById('fullmap-hover-info');
     this.elPlayerInfo = document.getElementById('fullmap-player-info');
     this.elSearchInput = document.getElementById('fullmap-search');
@@ -848,6 +875,14 @@ class NYCMapSystem {
       L.mainRoads.each(v, (p) => ctx.stroke(p));
     }
 
+    // UGN: actual street centerlines across all boroughs, in the engine's world frame.
+    if(citywideRoads){
+      ctx.strokeStyle='#414952';ctx.lineWidth=px(s<0.045?0.45:Math.min(2,0.7+s));
+      citywideRoads.minor.each(v,p=>ctx.stroke(p));
+      ctx.strokeStyle='#697580';ctx.lineWidth=px(s<0.045?0.85:Math.min(3,1.2+s));
+      citywideRoads.major.each(v,p=>ctx.stroke(p));
+    }
+
     // 8. Shore highways
     ctx.strokeStyle = MAP.highway;
     ctx.lineWidth = Math.max(px(isMinimap ? 2.4 : 1.6), 14);
@@ -982,7 +1017,7 @@ class NYCMapSystem {
     // Ground layers & street names come from a cached render twice the radar's size, redrawn when the player nears its
     // edge or the zoom drifts (or the buildings arrive)
     const fp = footprintLayers(this.allBlocks);
-    const version = fp ? fp.version : 0;
+    const version = (fp ? fp.version : 0)+'|'+citywideVersion;
     let c = this.miniCache;
     const look = this.cameraSystem.currentLookAt, eye = this.cameraSystem.currentPos;
     const camAngle = Math.atan2(look.x - eye.x, look.z - eye.z);
@@ -1101,7 +1136,7 @@ class NYCMapSystem {
 
     // Ground layers, names & landmark pins: re-rendered only when the view, the search or the buildings change
     const fp = footprintLayers(this.allBlocks);
-    const key = `${v.cx}|${v.cz}|${v.s}|${this.fullCanvas.width}|${this.fullCanvas.height}|${this.searchHighlight}|${fp ? fp.version : 0}`;
+    const key = `${v.cx}|${v.cz}|${v.s}|${this.fullCanvas.width}|${this.fullCanvas.height}|${this.searchHighlight}|${fp ? fp.version : 0}|${citywideVersion}`;
     if (!this.fullStatic) this.fullStatic = document.createElement('canvas');
     if (key !== this.fullStaticKey) {
       this.fullStaticKey = key;
