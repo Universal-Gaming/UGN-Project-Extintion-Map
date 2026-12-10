@@ -624,7 +624,8 @@ class NYCMapSystem {
           const mx = e.clientX - rect.left;
           const my = e.clientY - rect.top;
           if (mx >= 0 && mx <= rect.width && my >= 0 && my <= rect.height) {
-            const wPos = this.clampToManhattan(this.screenToWorld(mx, my, rect.width, rect.height));
+            const requested = this.screenToWorld(mx, my, rect.width, rect.height);
+            const wPos = this.controllerManager.citywideLand?.(requested.x,requested.z) ? requested : this.clampToManhattan(requested);
             this.waypoint = {
               x: wPos.x,
               z: wPos.z,
