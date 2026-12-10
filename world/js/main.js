@@ -136,6 +136,11 @@ async function initApp() {
   await showLoadingStage('Generating building footprints and facades...', 'blocks');
   const cityBlocks = buildCityBlocks(scene, landmarkColliders);
   markInit('blocks');
+  try {
+    const {loadTerrain} = await import('./nyc-terrain.mjs');
+    boroughs.surveyTerrain=await loadTerrain();
+    console.info('Verified DEM loaded',boroughs.surveyTerrain.meta.source);
+  } catch(error) { console.warn('Survey terrain unavailable; original terrain retained',error.message); }
   let surveyPilot = null;
   let surveyBadge = null;
   const surveyNames = ['brooklyn','queens','bronx','staten','manhattan'];
@@ -221,6 +226,8 @@ async function initApp() {
       report: message => { if (surveyBadge) surveyBadge.textContent = message; }
     });
   }
+
+  controllerManager.citywideTerrainGround=(x,z)=>surveyStream?.groundAt(x,z)??null;
 
   function savePlayerState() {
     try {
