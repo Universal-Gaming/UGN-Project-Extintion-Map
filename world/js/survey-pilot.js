@@ -3,6 +3,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {loadPilot,loadTile,toWorld,toLonLat,inside,ownedTileData} from './nyc-survey.mjs';
 import {terrainPatch} from './nyc-terrain.mjs';
 import {facadeStyle,foundationHeights} from './survey-architecture.mjs';
+import {junctions,surfaceRoad} from './survey-junctions.mjs';
 import {loadSignalLocations,signalsInTile} from './nyc-signals.mjs';
 // Opt-in survey preview; normal world unchanged on data/geometry failure.
 export async function buildSurveyPilot(scene,boroughs,name){
@@ -72,7 +73,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  }
  for(const road of data.streets){
  await yieldIfNeeded();
- if(!Number.isFinite(road.width)||road.width<2||road.width>80||road.levels.some(v=>v!==null&&Number(v)!==0))continue;
+ if(!surfaceRoad(road))continue;
  const half=road.width/2;
  for(let i=1;i<road.points.length;i++){const a=road.points[i-1],b=road.points[i];
  strip(roadPositions,a,b,-half,half,0.16);
@@ -95,6 +96,15 @@ export async function buildSurveyPilot(scene,boroughs,name){
  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
  const sign=new THREE.Sprite(new THREE.SpriteMaterial({map:tex}));sign.position.set(x,baseAt(x,z)+3.1,z);sign.scale.set(3.5,.66,1);group.add(sign);
  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,3,6),new THREE.MeshStandardMaterial({color:0x626966}));pole.position.set(x,baseAt(x,z)+1.5,z);group.add(pole);
+ }
+ }
+ // Join surveyed surface-road approaches at shared endpoints. The pavement shape is inferred.
+ for(const j of junctions(raw.streets)){
+ if(!inside(toLonLat(j.x,j.z),data.bounds)||!isLand(j.x,j.z))continue;
+ for(let k=0;k<16;k++){
+ const a=k*Math.PI/8,b=(k+1)*Math.PI/8;
+ const point=angle=>{const x=j.x+Math.cos(angle)*j.radius,z=j.z+Math.sin(angle)*j.radius;return [x,baseAt(x,z)+.205,z];};
+ roadPositions.push(j.x,baseAt(j.x,j.z)+.205,j.z,...point(a),...point(b));
  }
  }
  function surface(positions,color){if(!positions.length)return;const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.computeVertexNormals();group.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,side:THREE.DoubleSide,roughness:1})));}
