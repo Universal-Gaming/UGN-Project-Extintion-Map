@@ -128,6 +128,20 @@ export function polygonOwner(polygon){
 export function segmentOwner(a,b){
  return tileAt(...toLonLat((a.x+b.x)*.5,(a.z+b.z)*.5))?.id;
 }
+// Clip street segments to geographic tile bounds to avoid gaps on long crossing roads.
+// A shared edge belongs to the tile on its east/north side.
+export function clipSegment(a,b,bounds){
+ const [x0,y0]=toLonLat(a.x,a.z),[x1,y1]=toLonLat(b.x,b.z);
+ const dx=x1-x0,dy=y1-y0;
+ if((Math.abs(dx)<1e-10&&Math.abs(x0-bounds[2])<1e-10)||(Math.abs(dy)<1e-10&&Math.abs(y0-bounds[3])<1e-10))return null;
+ let lo=0,hi=1;
+ for(const [p,q] of [[-dx,x0-bounds[0]],[dx,bounds[2]-x0],[-dy,y0-bounds[1]],[dy,bounds[3]-y0]]){
+ if(Math.abs(p)<1e-14){if(q<0)return null;continue;}
+ const t=q/p;if(p<0)lo=Math.max(lo,t);else hi=Math.min(hi,t);
+ if(hi-lo<1e-9)return null;
+ }
+ return [{x:a.x+(b.x-a.x)*lo,z:a.z+(b.z-a.z)*lo},{x:a.x+(b.x-a.x)*hi,z:a.z+(b.z-a.z)*hi}];
+}
 export function ownedTileData(data,tile){
  const buildings=data.buildings.flatMap(b=>{
  const polygons=b.polygons.filter(p=>polygonOwner(p)===tile.id);
@@ -136,9 +150,12 @@ export function ownedTileData(data,tile){
  const streets=data.streets.flatMap(r=>{
  const pieces=[];let points=[];
  for(let i=1;i<r.points.length;i++){
- const a=r.points[i-1],b=r.points[i];
- if(segmentOwner(a,b)===tile.id){if(!points.length)points.push(a);points.push(b);}
- else if(points.length){pieces.push({...r,points});points=[];}
+ const clipped=clipSegment(r.points[i-1],r.points[i],tile.bounds);
+ if(!clipped){if(points.length)pieces.push({...r,points});points=[];continue;}
+ const [a,b]=clipped,last=points.at(-1);
+ if(last&&Math.hypot(last.x-a.x,last.z-a.z)>0.001){pieces.push({...r,points});points=[];}
+ if(!points.length)points.push(a);
+ points.push(b);
  }
  if(points.length)pieces.push({...r,points});
  return pieces;
