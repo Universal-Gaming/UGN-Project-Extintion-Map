@@ -2627,6 +2627,8 @@ function buildDeck(B, spec, f, profile, mats, steel, opts) {
   const { L, dir, at } = f;
   const W = spec.width;
   const n = Math.max(12, Math.ceil(L / 5));
+  // Share the exact modeled deck profile with player movement, not a second approximate bridge.
+  bridgeSite.decks.push({a:spec.a,b:spec.b,width:W,length:L,profile});
   const trussH = opts.trussH;
   const drop = opts.trussBelow || 0;
   const pts = [];
@@ -2730,7 +2732,7 @@ function buildCables(B, spec, f, profile, mats, steel, o) {
 
 // Manhattan footing of the bridge approaches: raised sidewalk blocks (approach columns stand only on blocks, never in a
 // roadway) and the colliders handed to traffic / pedestrians / the player. Set by buildBoroughs.
-let bridgeSite = { sidewalks: [], colliders: [] };
+let bridgeSite = { sidewalks: [], colliders: [], decks: [] };
 
 function onManhattan(p) {
   return !landAt(p.x, p.z) && pointInPolygon(MANHATTAN_COASTLINE, p.x, p.z);
@@ -3269,7 +3271,7 @@ function buildBoroughs(scene, { sidewalks = [] } = {}) {
 
   // East River bridges, and the Roosevelt Island Tramway beside the Queensboro Bridge (before the island's trees,
   // which keep out from under its cabins)
-  bridgeSite = { sidewalks, colliders: [] };
+  bridgeSite = { sidewalks, colliders: [], decks: [] };
   const bridgeMats = createBridgeMaterials();
   const bridgeParts = createPartCollector();
   const tram = buildRooseveltTram(group, bridgeParts, lm);
@@ -3284,7 +3286,19 @@ function buildBoroughs(scene, { sidewalks = [] } = {}) {
 
   scene.add(group);
   console.info(`[boroughs] ${list.length} buildings ${JSON.stringify(stats)} built in ${(performance.now() - t0).toFixed(0)} ms`);
-  return { group, ridgeHeightAt, landAt, colliders: bridgeSite.colliders.concat(tram.colliders), update: tram.update };
+  const decks=bridgeSite.decks.slice();
+  const bridgeGroundAt=(x,z)=>{
+    let height=null;
+    for(const d of decks){
+      const dx=d.b.x-d.a.x,dz=d.b.z-d.a.z,rx=x-d.a.x,rz=z-d.a.z;
+      const t=(rx*dx+rz*dz)/(d.length*d.length);
+      if(t<0||t>1||Math.abs(rx*dz-rz*dx)/d.length>d.width*.5-1)continue;
+      const y=d.profile(t);
+      if(Number.isFinite(y)&&(height===null||y>height))height=y;
+    }
+    return height;
+  };
+  return { group, ridgeHeightAt, landAt, bridgeGroundAt, colliders: bridgeSite.colliders.concat(tram.colliders), update: tram.update };
 }
 
 export { buildBoroughs, ridgeHeightAt, landAt as boroughLandAt };
