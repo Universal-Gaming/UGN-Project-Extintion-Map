@@ -41,6 +41,19 @@ Manhattan reports had zero active survey tiles by design. Brooklyn had nine resi
 
 118 populated tiles and seven empty cells generated; 10,712 building records and 4,495 street records including overlaps. 259/259 regression tests passed; hosted browser gameplay jobs failed. User evidence validates startup, foreground rendering and Brooklyn tile lifecycle on this machine; not universal compatibility. Keep lazy default, preserve the exact #134 archive along with #132/#133, and do not promote over #71.
 
+## Build #136 — Firefox hardware checkpoint
+
+Revision `21ffaee746e508d10adcfeab7a1a5b45a7d76e1d`, [archived preview](https://universal-gaming.github.io/UGN-Project-Extintion-Map/preview-21ffaee746e508d10adcfeab7a1a5b45a7d76e1d/?graphics=high&debug=1), workflow 48501068811. All four user diagnostics match the executing revision: Firefox 162 / Windows / RTX 4060 Laptop GPU, 3399 × 1307, high graphics, lazy warmup, zero reported GPU errors. All FPS values are 600-frame rolling averages.
+
+| Session | Startup s | Stall s | FPS | Frame p50/p95/p99 ms | CPU p50/p95/p99 ms | Last-frame draws / triangles | Renderer bytes |
+|---|---:|---:|---:|---|---|---|---:|
+| Control helicopter | 19.581 | 13.250 | 71.598 | 10/20/20.02 | 5/7/10 | 121 / 685363 | 598415352 |
+| Wide batching car | 13.656 | 8.559 | 37.593 | 30/40/40.02 | 17/19/20 | 1214 / 4965122 | 596217384 |
+| Compact shadows car | 18.670 | 13.904 | 33.333 | 30/40.02/50 | 21/24/27 | 1674 / 5028640 | 588694648 |
+| Brooklyn helicopter | 10.362 | 5.019 | 50.504 | 10/40/60 | 5/21/34 | 97 / 232570 | 621644373 |
+
+Control ended at (-3870.813, 0.25, -1593.553), wide at (-0.522, 0, 1024.726), compact at (615.025, 0, 474.984), Brooklyn at (4305.076, 40.398656, 9788.467). Different locations/modes invalidate a batching or shadow winner. Highest measured session average 71.60 FPS, not instantaneous peak. Brooklyn ground 40.148599 m, clearance 0.250057 m validates terrain correction in that sample. Streaming: 77 requests, 74 attachments, 71 evictions, 2 empty-cell failures, 1 in flight, 3 active live tiles, 3251592 estimated bytes, latest preparation 29 ms, maximum submitted-frame interval 570 ms. WGSL builders/literals 161/48927 for first three, 95/30420 for Brooklyn. 226 populated tiles and 19 empty cells; 21579 building and 7748 street records (overlap possible). 262/262 regression tests; hosted Chromium/WebKit failed with device errors; Windows runners had no adapters. No universal gameplay verification or release promotion.
+
 ## Engineering reference
 
 Read [WebGPU engineering reference](docs/WEBGPU-ENGINEERING.md) before changing rendering, loading, GIS streaming, or graphics budgets. It records the official standards, pinned engine and upstream techniques, verified baseline evidence, known failures, and required release gates.

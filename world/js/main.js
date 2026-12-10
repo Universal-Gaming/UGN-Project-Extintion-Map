@@ -474,6 +474,7 @@ async function initApp() {
   }
 
   function selectMode(mode) {
+    if(experiment.benchmark&&mode!=='person')return;
     controllerManager.setMode(mode);
     touchControls.setMode(controllerManager.activeMode);
     gamepadControls.reset();
@@ -494,6 +495,7 @@ async function initApp() {
   }
 
   function selectCamera(camId, snap = false) {
+    if(experiment.benchmark&&camId!=='chase')return;
     cameraSystem.setCameraPreset(camId, snap);
     cameraButtons.forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-camera') === camId);
@@ -638,6 +640,7 @@ async function initApp() {
   }
 
   function teleportTo(x, z, heading = Math.PI) {
+    if(experiment.benchmark)return {x:controllerManager.getActiveEntity().position.x,z:controllerManager.getActiveEntity().position.z};
 
     const destination = controllerManager.teleportActiveTo(x, z, heading);
     touchControls.reset();
@@ -760,6 +763,13 @@ async function initApp() {
   // the web fonts change the buttons' widths once they arrive
   if (document.fonts) document.fonts.ready.then(placeModeIndicator);
   markInit('ui');
+  let fixedCamera=null;
+  if(experiment.benchmark){
+    cameraSystem.update(0.016,0);
+    fixedCamera={position:cameraSystem.currentPos.clone(),look:cameraSystem.currentLookAt.clone()};
+    controllerManager.resetInput();
+    window.UGNDebug?.log('info','Fixed benchmark camera',JSON.stringify({position:fixedCamera.position.toArray(),look:fixedCamera.look.toArray()}));
+  }
 
   // Opt-in comparison: warm a limited number of visible pipelines in separate browser tasks.
   // Default Build 132 lazy path remains unchanged. Do not globally disable culling.
@@ -822,9 +832,18 @@ async function initApp() {
     elapsed += dt;
 
     // Update 3rd-person controllers, camera, signals, traffic & vehicle collisions, building LODs, and dynamic shadow focus
-    gamepadControls.update(dt);
-    controllerManager.update(dt, elapsed, cameraSystem.initialized ? cameraSystem.currentPos : null);
-    cameraSystem.update(dt, elapsed);
+    if(fixedCamera){
+      controllerManager.resetInput();
+      cameraSystem.currentPos.copy(fixedCamera.position);
+      cameraSystem.currentLookAt.copy(fixedCamera.look);
+      cameraSystem.camera.position.copy(fixedCamera.position);
+      cameraSystem.camera.lookAt(fixedCamera.look);
+      cameraSystem.camera.updateMatrixWorld(true);
+    }else{
+      gamepadControls.update(dt);
+      controllerManager.update(dt, elapsed, cameraSystem.initialized ? cameraSystem.currentPos : null);
+      cameraSystem.update(dt, elapsed);
+    }
     if (firstFrameReady && terrainSettled && surveyStream) {surveyStream.setExtinction(lightingSystem.activePresetId==='extinction');const look=cameraSystem.currentLookAt,eye=cameraSystem.currentPos,dx=look.x-eye.x,dz=look.z-eye.z,len=Math.hypot(dx,dz)||1;surveyStream.update(controllerManager.getActiveEntity().position,now,{x:dx/len,z:dz/len});}
     streetDetails.signalClock.value = elapsed;
     trafficSystem.update(
@@ -871,7 +890,7 @@ async function initApp() {
     const submitted=frameGate.submit(device.queue.onSubmittedWorkDone());
     if(firstFrameReady&&diagnosticsEnabled&&!document.hidden){
       frameMetrics.record(now,performance.now()-cpuRenderStart);
-      if(now>=nextMetrics){nextMetrics=now+1000;document.documentElement.dataset.ugnPerformance=JSON.stringify({...frameMetrics.snapshot(),renderer:rendererCounters(renderer.info),experiment,terrainReady:document.documentElement.dataset.ugnTerrainReady==='true',stream:surveyStream?.stats()??null,renderScale,pendingFrames:frameGate.pending});}
+      if(now>=nextMetrics){nextMetrics=now+1000;document.documentElement.dataset.ugnPerformance=JSON.stringify({...frameMetrics.snapshot(),renderer:rendererCounters(renderer.info),experiment,fixedCamera:fixedCamera?{position:fixedCamera.position.toArray(),look:fixedCamera.look.toArray()}:null,terrainReady:document.documentElement.dataset.ugnTerrainReady==='true',stream:surveyStream?.stats()??null,renderScale,pendingFrames:frameGate.pending});}
     }
     if (!warmedUp) {
       warmedUp = true;

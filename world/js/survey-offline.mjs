@@ -35,7 +35,7 @@ export function createOfflineTileReader({fetcher=fetch,base=new URL('./survey-ti
  }
  return async tile=>{
  const m=await getManifest(),e=m.tiles[tile.id];
- if(!e)return null;
+ if(!e){if(Array.isArray(m.emptyTiles)&&m.emptyTiles.includes(tile.id)){const error=Error('Confirmed empty prebuilt geographic tile');error.code='EMPTY_TILE';throw error;}return null;}
  if(!matches(e.bounds,tile.bounds)||!Number.isInteger(e.bytes)||e.bytes<=0||e.bytes>TILE_MAX_COMPRESSED||!Number.isInteger(e.decodedBytes)||e.decodedBytes<=0||e.decodedBytes>TILE_MAX_DECODED||!/^([a-f0-9]{64})$/.test(e.sha256)||e.file!==tile.id+'-'+e.sha256.slice(0,16)+'.json.gz')throw Error('Invalid offline tile metadata');
  const response=await fetcher(new URL(e.file,base),{signal:AbortSignal.timeout(20000)});
  if(!response.ok)throw Error('Offline tile unavailable');

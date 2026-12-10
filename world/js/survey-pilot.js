@@ -5,13 +5,24 @@ import {terrainPatch} from './nyc-terrain.mjs';
 import {facadeStyle,foundationHeights,facadeOutwardSign} from './survey-architecture.mjs';
 import {junctions,surfaceRoad} from './survey-junctions.mjs';
 import {prepareTile} from './survey-worker-client.mjs';
+import {buildInstanceTileIndex} from './survey-instance-index.mjs';
+import {tileAt} from './nyc-survey.mjs';
+const boroughIndices=new WeakMap();
+function boroughIndex(group){
+ if(!boroughIndices.has(group)){
+ const meshes=[];group.traverse(mesh=>{if(mesh.isInstancedMesh&&mesh.name.startsWith('BoroughBuildings:'))meshes.push(mesh);});
+ const promise=buildInstanceTileIndex(meshes,(x,z)=>tileAt(...toLonLat(x,z))?.id).catch(e=>{boroughIndices.delete(group);throw e;});boroughIndices.set(group,promise);
+ }
+ return boroughIndices.get(group);
+}
 import {estimateResources,detailVisible} from './ugn-gpu-budget.mjs';
 import {loadSignalLocations,signalsInTile} from './nyc-signals.mjs';
 // Opt-in survey preview; normal world unchanged on data/geometry failure.
 export async function buildSurveyPilot(scene,boroughs,name,{profile=null}={}){
- const prepared=typeof name==='string'?null:await prepareTile(name).catch(error=>{console.warn('Survey worker unavailable',error.message);return null;});
+ const prepared=typeof name==='string'?null:await prepareTile(name).catch(error=>{if(error.code==='EMPTY_TILE'||error.code==='UNRENDERABLE_TILE')throw error;console.warn('Survey worker unavailable',error.message);return null;});
  const raw=prepared?.raw??(typeof name==='string'?await loadPilot(name):await loadTile(name));
  const data=prepared?.data??(typeof name==='string'?raw:ownedTileData(raw,name));
+ const indexed=typeof name==='string'?null:(await boroughIndex(boroughs.group)).get(name.id)||[];
  const group=new THREE.Group();group.name='UGNSurveyPilot';
  const isLand=(x,z)=>{const l=boroughs.landAt(x,z);return !!l&&!l.filler&&['brooklyn','queens','bronx','si','upper'].includes(l.borough);};
  const groundAt=(x,z)=>{const y=isLand(x,z)?boroughs.surveyTerrain?.sample(x,z):null;return Number.isFinite(y)?Math.max(0,y):null;};
@@ -60,6 +71,7 @@ export async function buildSurveyPilot(scene,boroughs,name,{profile=null}={}){
  const x=wx-dz/len*.025*sign,z=wz+dx/len*.025*sign;
  facadePositions.push(x-ux,y-.72,z-uz,x+ux,y-.72,z+uz,x+ux,y+.72,z+uz,x-ux,y-.72,z-uz,x+ux,y+.72,z+uz,x-ux,y+.72,z-uz);
  wallColor.set(((f*13+j*7+i*3+style.seed)%11===0)?0x655f54:(b.height>=45?0x34464e:0x26343b));
+ wallColor.multiplyScalar(.92+((style.seed+f*3+j*5)%9)*.02);
  for(let n=0;n<6;n++)facadeColors.push(wallColor.r,wallColor.g,wallColor.b);
  }
  }
@@ -124,7 +136,7 @@ export async function buildSurveyPilot(scene,boroughs,name,{profile=null}={}){
  try{
  const locations=signalsInTile(await loadSignalLocations(),data.bounds);
  if(disposed)return;
- for(const p of locations){if(!isLand(p.x,p.z))continue;
+ for(const p of locations){await yieldIfNeeded();if(disposed)return;if(!isLand(p.x,p.z))continue;
  // Dataset points identify intersections, not individual pole locations. Place an inferred roadside pole
  // on the nearest sampled street side rather than misrepresenting the intersection centroid as a pole.
  let best=null;
@@ -159,7 +171,8 @@ export async function buildSurveyPilot(scene,boroughs,name,{profile=null}={}){
  resource.bytes+=256*1024;
  return {colliders,center,data,groundAt,resource,source:prepared?.source??'live',attach(){
  if(disposed||attached)return;attached=true;
- boroughs.group.traverse(mesh=>{
+ if(indexed){for(const [mesh,i] of indexed){mesh.getMatrixAt(i,matrix);const p=matrix.elements;if(inside(toLonLat(p[12],p[14]),data.bounds))changes.push([mesh,i,matrix.clone()]);}}
+ else boroughs.group.traverse(mesh=>{
  if(!mesh.isInstancedMesh||!mesh.name.startsWith('BoroughBuildings:'))return;
  for(let i=0;i<mesh.count;i++){mesh.getMatrixAt(i,matrix);const p=matrix.elements;if(inside(toLonLat(p[12],p[14]),data.bounds))changes.push([mesh,i,matrix.clone()]);}
  });

@@ -111,7 +111,7 @@ export async function loadTile(tile,fetcher=fetch){
  if(cache.has(tile.id))return cache.get(tile.id);
  const pending=cachedPilot(tile.id,fetcher,()=>Promise.all([fetchFeatures(SOURCES.buildings,tile.bounds,fetcher),fetchFeatures(SOURCES.streets,tile.bounds,fetcher)]).then(([b,s])=>{
  const result={...normalizeBuildings(b),streets:normalizeStreets(s),bounds:tile.bounds,center:tile.center,sourceCounts:{buildings:b.length,streets:s.length}};
- if(!result.buildings.length&&!result.streets.length)throw Error('Empty survey grid tile');
+ if(!result.buildings.length&&!result.streets.length){const e=Error('Empty survey grid tile');e.code=(b.length===0&&s.length===0)?'EMPTY_TILE':'UNRENDERABLE_TILE';throw e;}
  return result;
  })).catch(e=>{cache.delete(tile.id);throw e;});
  cache.set(tile.id,pending);
