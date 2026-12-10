@@ -219,7 +219,7 @@ function loadCitywideRoads() {
       (width>=18?major:minor).line(pts);
       if(name){for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],len=Math.hypot(b.x-a.x,b.z-a.z);if(len<15)continue;let ang=Math.atan2(b.z-a.z,b.x-a.x);if(ang>Math.PI/2)ang-=Math.PI;if(ang< -Math.PI/2)ang+=Math.PI;labels.push({text:name,lower:name.toLowerCase(),major:width>=18,a:{x:(a.x+b.x)/2,z:(a.z+b.z)/2,ang,len}});}}
     }
-    citywideRoads={minor,major,labels,count:data.sourceCount};
+    citywideRoads={minor,major,labels,records:data.records,count:data.sourceCount};
     citywideVersion++;
     return citywideRoads;
   })().catch(error=>{citywidePending=null;throw error;});
@@ -483,7 +483,7 @@ class NYCMapSystem {
     this.elHoverInfo = document.getElementById('fullmap-hover-info');
     this.elPlayerInfo = document.getElementById('fullmap-player-info');
     this.elSearchInput = document.getElementById('fullmap-search');
-    if (this.elSearchInput) this.elSearchInput.placeholder = `Search ${ROAD_NAME_COUNT} streets & landmarks…`;
+    if (this.elSearchInput) this.elSearchInput.placeholder = this.controllerManager.citywideBounds ? 'Search NYC streets & landmarks…' : `Search ${ROAD_NAME_COUNT} streets & landmarks…`;
 
     this.isFullMapOpen = false;
     // Full map viewport state (world metres; zoom in CSS pixels per metre)
@@ -537,7 +537,7 @@ class NYCMapSystem {
     }
     if (zoomOutBtn) {
       zoomOutBtn.addEventListener('click', () => {
-        this.viewZoom = Math.max(MIN_ZOOM, this.viewZoom / 1.45);
+        this.viewZoom = Math.max(this.controllerManager.citywideBounds ? 0.005 : MIN_ZOOM, this.viewZoom / 1.45);
         this.renderFullMap();
       });
     }
@@ -552,12 +552,12 @@ class NYCMapSystem {
     }
     if (fullIslandBtn) {
       fullIslandBtn.addEventListener('click', () => {
-        // Fits all of Manhattan, from the Harlem River to the Battery
-        const b = ISLAND_BOUNDS;
+        // Fit the full city when the expanded world is enabled.
+        const b = this.controllerManager.citywideBounds || ISLAND_BOUNDS;
         const { w, h } = this.fullSize();
         this.viewCenterX = (b.minX + b.maxX) * 0.5;
         this.viewCenterZ = (b.minZ + b.maxZ) * 0.5;
-        this.viewZoom = Math.max(MIN_ZOOM, Math.min(w / ((b.maxX - b.minX) * 1.15), h / ((b.maxZ - b.minZ) * 1.06)));
+        this.viewZoom = Math.max(this.controllerManager.citywideBounds ? 0.005 : MIN_ZOOM, Math.min(w / ((b.maxX - b.minX) * 1.15), h / ((b.maxZ - b.minZ) * 1.06)));
         this.renderFullMap();
       });
     }
@@ -675,6 +675,7 @@ class NYCMapSystem {
     if (q.length > 0) {
       const lmMatch = NYC_LANDMARKS.find((l) => l.name.toLowerCase().includes(q) || l.short.toLowerCase().includes(q));
       const roads = ROAD_LABELS.filter((l) => l.lower.includes(q) || l.raw.includes(q));
+      if(citywideRoads && q.length>=3){for(const [name,,type,flat] of citywideRoads.records){if(!name?.toLowerCase().includes(q))continue;const pts=[];for(let i=0;i<flat.length;i+=2)pts.push({x:flat[i],z:flat[i+1]});if(pts.length>1)roads.push({road:{pts},...boundsOf(pts)});}}
       if (roads.length) {
         this.searchPath = new Path2D();
         const b = { minX: Infinity, maxX: -Infinity, minZ: Infinity, maxZ: -Infinity };
