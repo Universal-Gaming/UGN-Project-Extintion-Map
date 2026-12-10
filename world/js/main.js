@@ -822,7 +822,7 @@ async function initApp() {
     gamepadControls.update(dt);
     controllerManager.update(dt, elapsed, cameraSystem.initialized ? cameraSystem.currentPos : null);
     cameraSystem.update(dt, elapsed);
-    if (surveyStream) surveyStream.update(controllerManager.getActiveEntity().position,now);
+    if (surveyStream) {surveyStream.setExtinction(lightingSystem.activePresetId==='extinction');surveyStream.update(controllerManager.getActiveEntity().position,now);}
     streetDetails.signalClock.value = elapsed;
     trafficSystem.update(
       dt,
