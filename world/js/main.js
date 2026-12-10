@@ -112,7 +112,6 @@ async function initApp() {
   renderer.setPixelRatio(reducedGraphics ? 0.65 : 1.0);
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = !reducedGraphics;
-  if(!reducedGraphics) renderer.lighting = new ClusteredLighting(256, 32, 28, 48);
   container.appendChild(renderer.domElement);
 
   // Start-up phase timings (logged once as "[init] ...") to keep load-time regressions traceable
@@ -136,7 +135,8 @@ async function initApp() {
   }
   const profile=deviceProfile(renderer.backend.device);
   if(!profile.core){reducedGraphics=true;renderer.shadowMap.enabled=false;}
-  let renderScale=reducedGraphics?.65:1;
+  if(!reducedGraphics)renderer.lighting=new ClusteredLighting(256,32,28,48);
+  let renderScale=reducedGraphics ? .65 : 1;
   renderer.setPixelRatio(renderScale);
   const frameGate=new FrameGate(profile.maxFrames);
   if(diagnosticsEnabled)document.documentElement.dataset.ugnGpuProfile=JSON.stringify(profile);
