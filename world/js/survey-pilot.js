@@ -1,9 +1,9 @@
 import * as THREE from 'three/webgpu';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {loadPilot,toWorld,toLonLat,inside} from './nyc-survey.mjs';
+import {loadPilot,loadTile,toWorld,toLonLat,inside} from './nyc-survey.mjs';
 // Opt-in survey preview; normal world unchanged on data/geometry failure.
 export async function buildSurveyPilot(scene,boroughs,name){
- const data=await loadPilot(name);
+ const data=typeof name==='string'?await loadPilot(name):await loadTile(name);
  const group=new THREE.Group();group.name='UGNSurveyPilot';
  const geos=[],colliders=[],roadPositions=[],sidewalkPositions=[],labels=new Set();
  try{
@@ -16,9 +16,9 @@ export async function buildSurveyPilot(scene,boroughs,name){
  const xs=outer.map(p=>p.x),zs=outer.map(p=>p.z);
  colliders.push({minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs),minY:0,maxY:b.height,polygon});
  }
- const merged=mergeGeometries(geos,false);if(!merged)throw Error('Cannot merge surveyed footprints');
+ if(geos.length){const merged=mergeGeometries(geos,false);if(!merged)throw Error('Cannot merge surveyed footprints');
  const mat=new THREE.MeshStandardMaterial({color:0x817c75,roughness:0.9});
- group.add(new THREE.Mesh(merged,mat));
+ group.add(new THREE.Mesh(merged,mat));}
  // Surveyed centerlines and widths, rendered as flat surface ribbons. Elevated roads need terrain/bridge integration first.
  function strip(target,a,b,lo,hi,y){
  const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);if(len<0.01)return;
