@@ -53,11 +53,25 @@ jobs:
           set -euo pipefail
           for f in index.html world/index.html world/LICENSE world/js/main.js world/js/building-geodata.bin.gz world/js/tree-geodata.bin.gz world/css/extinction.css; do test -s "$f"; done
           gzip -t world/js/building-geodata.bin.gz world/js/tree-geodata.bin.gz
+          node --input-type=module --check < world/js/lighting.js
+          node --input-type=module --check < world/js/main.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s = Path('recon.html').read_text()
+          scripts = re.findall(r'<script>(.*?)</script>', s, re.S)
+          assert len(scripts) == 1
+          Path('/tmp/recon-check.js').write_text(scripts[0])
+          assert all(x in s for x in ['Manhattan','Brooklyn','Queens','Bronx','Staten Island','OpenFreeMap'])
+          assert 'data-time="extinction"' in Path('world/index.html').read_text()
+          assert 'TIME_PRESETS.extinction' in Path('world/js/lighting.js').read_text()
+          PY
+          node --check /tmp/recon-check.js
           node --test world/tests/*.test.cjs
       - name: Assemble Pages artifact
         run: |
           mkdir -p dist/world
-          cp index.html dist/
+          cp index.html recon.html dist/
           cp -r world/js world/css world/index.html world/LICENSE world/README.md world/UGN-UPSTREAM.txt dist/world/
           touch dist/.nojekyll
           du -sh dist
