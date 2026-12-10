@@ -452,7 +452,7 @@ function drawWaypoint(ctx, x, y, r) {
 const overlaps = (boxes, b) => boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
 
 class NYCMapSystem {
-  constructor({ controllerManager, cameraSystem, allBlocks = [], onTeleport, onToggle }) {
+  constructor({ controllerManager, cameraSystem, allBlocks = [], onTeleport, onToggle, deferCitywideRoads = false }) {
     this.controllerManager = controllerManager;
     this.cameraSystem = cameraSystem;
     this.allBlocks = allBlocks;
@@ -479,7 +479,11 @@ class NYCMapSystem {
     this.fullDpr = 1;
     this.fullStatic = null; // the full map's ground layers & labels for the current view
     this.fullStaticKey = '';
-    if (document.baseURI && typeof fetch === 'function' && typeof DecompressionStream !== 'undefined') loadCitywideRoads().then(data=>{if(elCounts)elCounts.textContent=data.count.toLocaleString('en-US')+' NYC street records · citywide survey';this.fullStaticKey='';this.miniCache=null;}).catch(error=>{if(elCounts)elCounts.textContent='Citywide roads unavailable · original Manhattan map';console.warn(error);});
+    this.startCitywideRoads=()=>{
+      if (!document.baseURI || typeof fetch!=='function' || typeof DecompressionStream==='undefined')return;
+      return loadCitywideRoads().then(data=>{if(elCounts)elCounts.textContent=data.count.toLocaleString('en-US')+' NYC street records · citywide survey';this.fullStaticKey='';this.miniCache=null;}).catch(error=>{if(elCounts)elCounts.textContent='Citywide roads unavailable · original Manhattan map';console.warn(error);});
+    };
+    if(!deferCitywideRoads)this.startCitywideRoads();
     this.elHoverInfo = document.getElementById('fullmap-hover-info');
     this.elPlayerInfo = document.getElementById('fullmap-player-info');
     this.elSearchInput = document.getElementById('fullmap-search');
