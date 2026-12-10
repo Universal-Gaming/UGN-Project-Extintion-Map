@@ -24,6 +24,7 @@ import { setupSceneCulling, updateSceneCulling } from './scene-culling.js';
 import { CityAudioSystem } from './audio-system.js';
 import {deviceProfile,FrameGate,nextScale} from './ugn-gpu-budget.mjs';
 import {installConcreteWGSLFloats} from './ugn-wgsl-floats.mjs';
+import {FrameMetrics,rendererCounters} from './ugn-frame-metrics.mjs';
 
 // Application setup, shader warm-up and frame loop.
 
@@ -48,7 +49,8 @@ async function initApp() {
   const runtimeRevision='__UGN_PREVIEW_REVISION__';
   document.documentElement.dataset.ugnRuntimeRevision=runtimeRevision;
   window.UGNDebug?.log('info','Executing runtime '+runtimeRevision);
-  const diagnosticsEnabled=new URLSearchParams(location.search).has('diagnostics');
+  const debugParams=new URLSearchParams(location.search);
+  const diagnosticsEnabled=debugParams.has('diagnostics')||debugParams.has('debug');
   let reducedGraphics=new URLSearchParams(location.search).get('graphics')!=='high';
   const container = document.getElementById('canvas-container');
   const loadingOverlay = document.getElementById('loading-overlay');
@@ -801,12 +803,15 @@ async function initApp() {
   let firstFrameReady=false;
   let frameInFlight=false;
   let nextQualityCheck=0;
+  const frameMetrics=new FrameMetrics();
+  let nextMetrics=0;
+  document.addEventListener('visibilitychange',()=>frameMetrics.reset());
 
   if (elFps) elFps.textContent = '60';
 
   renderer.setAnimationLoop((now) => {
     try {
-    if(gpuLost||(!firstFrameReady&&frameInFlight)||!frameGate.canSubmit())return;
+    if(gpuLost||(!firstFrameReady&&frameInFlight)||!frameGate.canSubmit()){if(firstFrameReady&&diagnosticsEnabled&&!document.hidden)frameMetrics.skip();return;}
     const rawDt = (now - lastTime) * 0.001;
     lastTime = now;
     const dt = Math.min(Math.max(rawDt, 0.001), 0.05);
@@ -851,6 +856,7 @@ async function initApp() {
     frameInFlight=true;
     surveyStream?.updateLOD(cameraSystem.camera.position);
     const device=renderer.backend.device,first=!warmedUp;
+    const cpuRenderStart=performance.now();
     let validation=Promise.resolve(null);
     if(first)device.pushErrorScope('validation');
     try{
@@ -859,6 +865,10 @@ async function initApp() {
       if(first)validation=device.popErrorScope();
     }
     const submitted=frameGate.submit(device.queue.onSubmittedWorkDone());
+    if(firstFrameReady&&diagnosticsEnabled&&!document.hidden){
+      frameMetrics.record(now,performance.now()-cpuRenderStart);
+      if(now>=nextMetrics){nextMetrics=now+1000;document.documentElement.dataset.ugnPerformance=JSON.stringify({...frameMetrics.snapshot(),renderer:rendererCounters(renderer.info),terrainReady:document.documentElement.dataset.ugnTerrainReady==='true',stream:surveyStream?.stats()??null,renderScale,pendingFrames:frameGate.pending});}
+    }
     if (!warmedUp) {
       warmedUp = true;
       markInit('firstFrame');

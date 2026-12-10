@@ -76,6 +76,10 @@ try{
  await page.keyboard.down('w');
  for(let i=0;i<6;i++){await page.waitForTimeout(5000);await assertBudget();}
  }finally{await page.keyboard.up('w');}
+ const performanceReport=await page.evaluate(()=>JSON.parse(document.documentElement.dataset.ugnPerformance||'null'));
+ assert.ok(performanceReport?.samples>0&&performanceReport.fps>0&&performanceReport.frameMs.p99>=performanceReport.frameMs.p50,'Missing valid frame metrics');
+ assert.ok(Number.isFinite(performanceReport.renderer?.render?.drawCalls)&&Number.isFinite(performanceReport.renderer?.memory?.total),'Missing renderer counters');
+ console.log('Foreground performance',JSON.stringify(performanceReport));
  const explorationEnd=await pos();
  assert.ok(Math.hypot(explorationEnd.x-explorationStart.x,explorationEnd.z-explorationStart.z,explorationEnd.y-explorationStart.y)>.1,'Extended movement stalled');
  await page.screenshot({path:'ugn-extended-exploration.png'});

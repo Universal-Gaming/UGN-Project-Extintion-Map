@@ -45,7 +45,7 @@ export async function buildSurveyPilot(scene,boroughs,name,{profile=null}={}){
  g.setAttribute('color',new THREE.BufferAttribute(colors,3));geos.push(g);
  // Inferred architectural detailing: deterministic windows following actual footprint edges.
  const floorCount=Math.min(60,Math.max(0,Math.floor((b.height-1)/style.floorHeight)));
- for(const ring of [outer,...holes]){
+ facadeDetail: for(const ring of [outer,...holes]){
  const sign=facadeOutwardSign(ring,ring!==outer);if(!sign)continue;
  for(let i=0;i<ring.length;i++){
  const a=ring[i],q=ring[(i+1)%ring.length],dx=q.x-a.x,dz=q.z-a.z,len=Math.hypot(dx,dz);
@@ -54,12 +54,12 @@ export async function buildSurveyPilot(scene,boroughs,name,{profile=null}={}){
  for(let f=0;f<floorCount;f++)for(let j=0;j<bays;j++){
  const k=(j+.5)/bays,wx=a.x+dx*k,wz=a.z+dz*k,y=base+1.6+f*style.floorHeight;
  if(y+1.05>base+b.height)continue;
- const ux=dx/len*.65,uz=dz/len*.65;
+ const tall=b.height>=45,halfWindow=Math.min(len/bays*.35,tall?.88:.55+(style.seed%4)*.07),ux=dx/len*halfWindow,uz=dz/len*halfWindow;
  // Only the outward-facing offset is needed; preserve courtyards and free detail budget.
- if((facadePositions.length+facadeColors.length+36)*4>facadeLimit)break;
+ if((facadePositions.length+facadeColors.length+36)*4>facadeLimit)break facadeDetail;
  const x=wx-dz/len*.025*sign,z=wz+dx/len*.025*sign;
  facadePositions.push(x-ux,y-.72,z-uz,x+ux,y-.72,z+uz,x+ux,y+.72,z+uz,x-ux,y-.72,z-uz,x+ux,y+.72,z+uz,x-ux,y+.72,z-uz);
- wallColor.set(((f*13+j*7+i*3)%11===0)?0x655f54:0x26343b);
+ wallColor.set(((f*13+j*7+i*3+style.seed)%11===0)?0x655f54:(b.height>=45?0x34464e:0x26343b));
  for(let n=0;n<6;n++)facadeColors.push(wallColor.r,wallColor.g,wallColor.b);
  }
  }

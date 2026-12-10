@@ -12,9 +12,9 @@ for(const [region,pilot] of Object.entries(PILOTS)){
  const center=tileAt(...pilot.center);
  if(!center)throw Error('Missing tile for '+region);
  regions[region]=center.id;
- // Central tile first; then its eight geographic neighbors. Empty ocean tiles are recorded, not fabricated.
+ // Central tile first, then two rings of neighbors. Empty cells are recorded, not fabricated.
  const candidates=[center];
- for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(dx||dy){const t=tileAt(center.center[0]+dx*.004,center.center[1]+dy*.003);if(t)candidates.push(t);}
+ for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(dx||dy){const t=tileAt(center.center[0]+dx*.004,center.center[1]+dy*.003);if(t)candidates.push(t);}
  for(const tile of candidates){
  if(tiles[tile.id])continue;
  let raw,last;
@@ -34,7 +34,7 @@ for(const [region,pilot] of Object.entries(PILOTS)){
  console.log(JSON.stringify({region,tile:tile.id,...tiles[tile.id]}));
  }
 }
-const manifest={version:TILE_FORMAT,scope:'Five borough pilot neighborhoods and adjacent tiles; not citywide detailed coverage',emptyTiles:empty,coordinateFrame:'UGN Manhattan-aligned metre frame',sources:{buildings:SOURCES.buildings.url,streets:SOURCES.streets.url},generated:new Date().toISOString(),regions,tiles};
+const manifest={version:TILE_FORMAT,scope:'Five borough pilot neighborhoods and two adjacent tile rings; not citywide detailed coverage',emptyTiles:empty,coordinateFrame:'UGN Manhattan-aligned metre frame',sources:{buildings:SOURCES.buildings.url,streets:SOURCES.streets.url},generated:new Date().toISOString(),regions,tiles};
 await writeFile(join(out,'manifest.tmp'),JSON.stringify(manifest,null,2));
 await rename(join(out,'manifest.tmp'),join(out,'manifest.json'));
 console.log('Validated representative tiles:',Object.keys(tiles).length,'Empty geographic tiles:',empty.length);
