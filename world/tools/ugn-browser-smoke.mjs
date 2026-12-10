@@ -21,6 +21,10 @@ try{
  page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log('browser',m.type(),m.text().slice(0,800));});
  const errors=[];page.on('console',m=>{if(m.type()==='error'&&/GPUValidationError|device lost|render pipeline creation failed|shader validation error/i.test(m.text()))errors.push(m.text());});page.on('pageerror',e=>{errors.push(e.message);console.error('pageerror',e.message);});
  await page.goto(base+'?diagnostics=1&graphics='+graphics+'&survey=brooklyn',{waitUntil:'domcontentloaded',timeout:60000});
+ if(process.env.UGN_EXPECTED_REVISION){
+ await page.waitForFunction(()=>!!document.documentElement.dataset.ugnRuntimeRevision,{},{timeout:30000});
+ assert.equal(await page.evaluate(()=>document.documentElement.dataset.ugnRuntimeRevision),process.env.UGN_EXPECTED_REVISION,'Stale executing JavaScript');
+ }
  const gpu=await page.evaluate(async()=>!!(navigator.gpu&&await navigator.gpu.requestAdapter()));
  assert.ok(gpu,'No WebGPU adapter: gameplay was not verified');
  try{
@@ -28,6 +32,9 @@ try{
  const failure=await page.evaluate(()=>document.documentElement.dataset.ugnStartupFailure);
  assert.ok(!failure,failure||'');
  }catch(error){await page.screenshot({path:'ugn-startup-failure.png'}).catch(()=>{});throw error;}
+ const wgsl=await page.evaluate(()=>JSON.parse(document.documentElement.dataset.ugnWGSLStats||'null'));
+ assert.ok(wgsl?.builders>0&&wgsl?.literals>0,'WGSL workaround did not run in actual renderer');
+ console.log('Actual WGSL generation counts',JSON.stringify(wgsl));
  await page.waitForFunction(()=>document.documentElement.dataset.ugnTerrainReady==='true',{},{timeout:30000});
  await page.waitForFunction(()=>Number.isFinite(JSON.parse(document.documentElement.dataset.ugnPosition||'{}').terrainHeight),{},{timeout:120000});
  console.log('Survey terrain sampled under active player in Brooklyn');

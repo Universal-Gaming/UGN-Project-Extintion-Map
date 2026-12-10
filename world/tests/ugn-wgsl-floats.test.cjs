@@ -8,8 +8,10 @@ test('concretizes only requested scalar float literals, retaining values and oth
 test('scopes float workaround to WebGPU node builders and preserves receiver',async()=>{
  const {installConcreteWGSLFloats}=await import('../js/ugn-wgsl-floats.mjs');
  const backend={isWebGPUBackend:true,createNodeBuilder(obj){assert.equal(this,backend);return {obj,generateConst(type,value){assert.equal(this.obj,obj);return String(value);}};}};
- assert.equal(installConcreteWGSLFloats(backend),true);
+ const stats={builders:0,literals:0};
+ assert.equal(installConcreteWGSLFloats(backend,stats),true);
  const builder=backend.createNodeBuilder('material');
  assert.equal(builder.generateConst('float',0.22),'0.22f');assert.equal(builder.generateConst('int',2),'2');
+ assert.deepEqual(stats,{builders:1,literals:1});
  assert.equal(installConcreteWGSLFloats({isWebGPUBackend:false}),false);
 });

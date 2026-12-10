@@ -142,6 +142,9 @@ jobs:
           mv dist/world dist/preview
           sed -i 's/nyc-player-state/ugn-preview-player-state/g' dist/preview/js/main.js
           python3 world/tools/ugn-instrument-release.py dist/preview
+          # Stamp the executing module, not just a separately fetched release.txt.
+          sed -i "s/__UGN_PREVIEW_REVISION__/$GITHUB_SHA/g" dist/preview/js/main.js
+          grep -Fq "$GITHUB_SHA" dist/preview/js/main.js
           node --check dist/preview/js/ugn-debug.js
           node --input-type=module --check < dist/preview/js/main.js
           cp -a candidate71/world dist/world
@@ -208,6 +211,9 @@ jobs:
           printf '%s\n' "$REF71" > dist/baseline-71/release.txt
           printf '%s\n' "$REF72" > dist/baseline-72/release.txt
           git rev-parse HEAD > dist/preview/release.txt
+          # A new URL directory invalidates the entire relative module graph and data cache.
+          cp -a dist/preview "dist/preview-$GITHUB_SHA"
+          diff -qr dist/preview "dist/preview-$GITHUB_SHA"
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -271,7 +277,10 @@ jobs:
           node --check /tmp/debug72.js
           curl --fail --silent --show-error "$base/baseline-71/release.txt" | grep -Fx 95436037cf12d5327dd29a950e94295f36bd29e7
           curl --fail --silent --show-error "$base/baseline-72/release.txt" | grep -Fx 7fe8d03a6cd51e24fed8d9335b5e76ca143d5221
-          curl --fail --silent --show-error "$base/preview/release.txt" | grep -E "^[0-9a-f]{40}$"
+          curl --fail --silent --show-error "$base/preview/release.txt" | grep -Fx "$GITHUB_SHA"
+          curl --fail --silent --show-error "$base/preview-$GITHUB_SHA/js/main.js" -o /tmp/versioned-main.js
+          grep -Fq "$GITHUB_SHA" /tmp/versioned-main.js
+          curl --fail --silent --show-error "$base/preview-$GITHUB_SHA/release.txt" | grep -Fx "$GITHUB_SHA"
 
   browser-gameplay:
     needs: live-pages
@@ -291,7 +300,8 @@ jobs:
           google-chrome --version || npx playwright install --with-deps chromium
       - name: Verify actual rendered city and movement in development preview
         env:
-          WORLD_URL: https://universal-gaming.github.io/UGN-Project-Extintion-Map/preview/
+          WORLD_URL: https://universal-gaming.github.io/UGN-Project-Extintion-Map/preview-${{ github.sha }}/
+          UGN_EXPECTED_REVISION: ${{ github.sha }}
         run: node world/tools/ugn-browser-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()
@@ -330,7 +340,8 @@ jobs:
       - name: Require real WebGPU gameplay on the selected browser
         env:
           UGN_BROWSER: ${{ matrix.browser }}
-          WORLD_URL: https://universal-gaming.github.io/UGN-Project-Extintion-Map/preview/
+          WORLD_URL: https://universal-gaming.github.io/UGN-Project-Extintion-Map/preview-${{ github.sha }}/
+          UGN_EXPECTED_REVISION: ${{ github.sha }}
         run: node world/tools/ugn-browser-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()

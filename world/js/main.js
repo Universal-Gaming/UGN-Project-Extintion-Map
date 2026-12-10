@@ -45,6 +45,9 @@ function showStartupFailure(message) {
 }
 
 async function initApp() {
+  const runtimeRevision='__UGN_PREVIEW_REVISION__';
+  document.documentElement.dataset.ugnRuntimeRevision=runtimeRevision;
+  window.UGNDebug?.log('info','Executing runtime '+runtimeRevision);
   const diagnosticsEnabled=new URLSearchParams(location.search).has('diagnostics');
   let reducedGraphics=new URLSearchParams(location.search).get('graphics')!=='high';
   const container = document.getElementById('canvas-container');
@@ -135,7 +138,9 @@ async function initApp() {
     return;
   }
   // Preserve the material graph and renderer. Only make requested f32 constants concrete.
-  installConcreteWGSLFloats(renderer.backend);
+  const wgslStats={builders:0,literals:0};
+  const wgslInstalled=installConcreteWGSLFloats(renderer.backend,wgslStats);
+  window.UGNDebug?.log('info','Concrete WGSL float workaround installed: '+wgslInstalled);
   const profile=deviceProfile(renderer.backend.device);
   if(!profile.core){reducedGraphics=true;renderer.shadowMap.enabled=false;}
   if(!reducedGraphics)renderer.lighting=new ClusteredLighting(256,32,28,48);
@@ -823,6 +828,8 @@ async function initApp() {
     if (!warmedUp) {
       warmedUp = true;
       markInit('firstFrame');
+      window.UGNDebug?.log('gpu','Concrete WGSL generation counts',JSON.stringify(wgslStats));
+      document.documentElement.dataset.ugnWGSLStats=JSON.stringify(wgslStats);
       // The loading screen stays up until the GPU has got through the first frame (and the pipelines its warm-up
       // compiled), i.e. until the city is actually on screen
       beginLoadingStage('Waiting for graphics to finish the first frame...', 'gpu');
