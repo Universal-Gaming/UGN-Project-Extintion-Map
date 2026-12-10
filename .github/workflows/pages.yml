@@ -162,7 +162,7 @@ jobs:
       - name: Install browser test dependency
         working-directory: world/tools
         run: |
-          npm install --no-save --no-package-lock playwright@1.51.1
+          npm install --no-save --no-package-lock playwright@1.51.1 pngjs@7.0.0
           google-chrome --version || npx playwright install --with-deps chromium
       - name: Verify actual rendered city and movement
         run: node world/tools/ugn-browser-smoke.mjs
