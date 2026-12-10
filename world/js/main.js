@@ -183,6 +183,7 @@ async function initApp() {
   const {toWorld: surveyToWorld} = await import('./nyc-survey.mjs');
   const corners=[[-74.27,40.49],[-74.27,40.92],[-73.69,40.49],[-73.69,40.92]].map(p=>surveyToWorld(...p));
   controllerManager.citywideBounds={minX:Math.min(...corners.map(p=>p.x)),maxX:Math.max(...corners.map(p=>p.x)),minZ:Math.min(...corners.map(p=>p.z)),maxZ:Math.max(...corners.map(p=>p.z))};
+  controllerManager.citywideBridgeGround=boroughs.bridgeGroundAt;
   controllerManager.citywideLand=(x,z)=>{const land=boroughs.landAt(x,z);return !!land&&!land.filler&&['brooklyn','queens','bronx','si','upper'].includes(land.borough);};
   // People knocked down land on the same ground as the player and bounce off the same buildings & street furniture
   trafficSystem.setWorld({
