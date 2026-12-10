@@ -121,6 +121,13 @@ jobs:
           run-id: 48479565999
           github-token: ${{ github.token }}
           path: original-release
+      - name: Retrieve Firefox-validated Build 132 Pages archive
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 48493530402
+          github-token: ${{ github.token }}
+          path: checkpoint132
       - name: Publish exact build 71 source and preserve archived build 72
         env:
           REF71: 95436037cf12d5327dd29a950e94295f36bd29e7
@@ -214,6 +221,11 @@ jobs:
           # A new URL directory invalidates the entire relative module graph and data cache.
           cp -a dist/preview "dist/preview-$GITHUB_SHA"
           diff -qr dist/preview "dist/preview-$GITHUB_SHA"
+          mkdir -p checkpoint
+          tar -xf checkpoint132/artifact.tar -C checkpoint
+          cp -a "checkpoint/preview-47668fc68fa7453d52cc3d3cad27f27f67222e4c" dist/
+          grep -Fx "47668fc68fa7453d52cc3d3cad27f27f67222e4c" "dist/preview-47668fc68fa7453d52cc3d3cad27f27f67222e4c/release.txt"
+          diff -qr "checkpoint/preview-47668fc68fa7453d52cc3d3cad27f27f67222e4c" "dist/preview-47668fc68fa7453d52cc3d3cad27f27f67222e4c"
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -281,6 +293,7 @@ jobs:
           curl --fail --silent --show-error "$base/preview-$GITHUB_SHA/js/main.js" -o /tmp/versioned-main.js
           grep -Fq "$GITHUB_SHA" /tmp/versioned-main.js
           curl --fail --silent --show-error "$base/preview-$GITHUB_SHA/release.txt" | grep -Fx "$GITHUB_SHA"
+          curl --fail --silent --show-error "$base/preview-47668fc68fa7453d52cc3d3cad27f27f67222e4c/release.txt" | grep -Fx "47668fc68fa7453d52cc3d3cad27f27f67222e4c"
 
   browser-gameplay:
     needs: live-pages

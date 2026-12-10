@@ -755,6 +755,40 @@ async function initApp() {
   if (document.fonts) document.fonts.ready.then(placeModeIndicator);
   markInit('ui');
 
+  // Opt-in comparison: warm a limited number of visible pipelines in separate browser tasks.
+  // Default Build 132 lazy path remains unchanged. Do not globally disable culling.
+  if(!reducedGraphics&&new URLSearchParams(location.search).get('warmup')==='staged'){
+    const started=performance.now();
+    await showLoadingStage('Preparing visible shader batches...', 'warmup');
+    cameraSystem.update(0.016,0);
+    updateSceneCulling(cameraSystem.camera.position);
+    const camera=cameraSystem.camera;
+    camera.updateMatrixWorld(true);
+    const frustum=new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse),camera.coordinateSystem,camera.reversedDepth);
+    const jobs=[],seen=new Set();
+    scene.traverseVisible(o=>{
+      if(!o.isMesh||o.userData.shadowProxy||jobs.length>=96)return;
+      if(o.frustumCulled&&!frustum.intersectsObject(o))return;
+      const key=o.userData.sharesPipelineWith||o;
+      if(seen.has(key))return;seen.add(key);jobs.push(o);
+    });
+    let done=0;
+    // Initialize postFX targets as in the pinned upstream warm-up, with no city geometry.
+    const visible=scene.visible;
+    try{
+      scene.visible=false;renderPipeline.render();
+    }finally{scene.visible=visible;}
+    try{
+      renderer.setRenderTarget(scenePass.renderTarget);renderer.setMRT(sceneMRT);
+      for(const object of jobs){
+        await new Promise(resolve=>setTimeout(resolve,0));
+        await renderer.compileAsync(object,camera,scene);
+        done++;
+        if(done%8===0||done===jobs.length)loadingStatus.textContent='Preparing visible shader batches... '+done+' / '+jobs.length;
+      }
+    }finally{renderer.setMRT(null);renderer.setRenderTarget(null);}
+    window.UGNDebug?.log('gpu','Staged precompile comparison',JSON.stringify({jobs:jobs.length,done,elapsedMs:Math.round(performance.now()-started)}));
+  }
   // Lazy shader compilation through the normal culled view, never the entire city.
   await showLoadingStage('Rendering nearby streets and the first frame...', 'warmup');
   // 6. Animation Loop

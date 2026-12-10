@@ -19,6 +19,10 @@ User-provided diagnostic report, December 9, 2026: Firefox 162 on Windows, NVIDI
 
 The passive DEBUG button on Build #71 reads loading progress and captures browser errors without modifying the game renderer. Use it to copy or download diagnostic JSON. No automatic upload of reports is performed.
 
+## Build #132 — Firefox-validated development checkpoint
+
+Source revision: `47668fc68fa7453d52cc3d3cad27f27f67222e4c`. [Launch archived checkpoint](https://universal-gaming.github.io/UGN-Project-Extintion-Map/preview-47668fc68fa7453d52cc3d3cad27f27f67222e4c/?graphics=high&debug=1). User report: Firefox 162 / Windows, RTX 4060 Laptop GPU, 3399 × 1307, high graphics; executing revision matched release. Renderer ready at 14.077 s, 165 shader builders, 51,692 concrete float literals, zero reported GPU errors through the report at 263.763 s. First synchronous render was 8.087 s; heartbeat gap was 8.203 s. This confirms successful startup diagnostics on that hardware, not controlled gameplay/FPS or universal compatibility. Hosted Chromium and WebKit failed with device-instance/popErrorScope errors; Windows Firefox and Edge runners had no usable GPU adapter. Build #71 remains the Working Edition. Keep the concrete-float workaround and revision-specific module paths. Build #132's deployed directory is preserved from its Pages artifact (run 48493530402); the archive must remain available for future deployments. 
+
 ## Engineering reference
 
 Read [WebGPU engineering reference](docs/WEBGPU-ENGINEERING.md) before changing rendering, loading, GIS streaming, or graphics budgets. It records the official standards, pinned engine and upstream techniques, verified baseline evidence, known failures, and required release gates.

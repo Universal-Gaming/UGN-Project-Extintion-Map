@@ -2,7 +2,7 @@ import * as THREE from 'three/webgpu';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {loadPilot,loadTile,toWorld,toLonLat,inside,ownedTileData} from './nyc-survey.mjs';
 import {terrainPatch} from './nyc-terrain.mjs';
-import {facadeStyle,foundationHeights} from './survey-architecture.mjs';
+import {facadeStyle,foundationHeights,facadeOutwardSign} from './survey-architecture.mjs';
 import {junctions,surfaceRoad} from './survey-junctions.mjs';
 import {prepareTile} from './survey-worker-client.mjs';
 import {estimateResources,detailVisible} from './ugn-gpu-budget.mjs';
@@ -45,7 +45,9 @@ export async function buildSurveyPilot(scene,boroughs,name,{profile=null}={}){
  g.setAttribute('color',new THREE.BufferAttribute(colors,3));geos.push(g);
  // Inferred architectural detailing: deterministic windows following actual footprint edges.
  const floorCount=Math.min(60,Math.max(0,Math.floor((b.height-1)/style.floorHeight)));
- for(const ring of [outer,...holes])for(let i=0;i<ring.length;i++){
+ for(const ring of [outer,...holes]){
+ const sign=facadeOutwardSign(ring,ring!==outer);if(!sign)continue;
+ for(let i=0;i<ring.length;i++){
  const a=ring[i],q=ring[(i+1)%ring.length],dx=q.x-a.x,dz=q.z-a.z,len=Math.hypot(dx,dz);
  if(len<3)continue;
  const bays=Math.min(40,Math.floor(len/2.7));
@@ -53,9 +55,8 @@ export async function buildSurveyPilot(scene,boroughs,name,{profile=null}={}){
  const k=(j+.5)/bays,wx=a.x+dx*k,wz=a.z+dz*k,y=base+1.6+f*style.floorHeight;
  if(y+1.05>base+b.height)continue;
  const ux=dx/len*.65,uz=dz/len*.65;
- // Draw both face offsets; the building's opaque walls occlude the interior one.
- for(const sign of [-1,1]){
- if((facadePositions.length+facadeColors.length)*4>=facadeLimit)break;
+ // Only the outward-facing offset is needed; preserve courtyards and free detail budget.
+ if((facadePositions.length+facadeColors.length+36)*4>facadeLimit)break;
  const x=wx-dz/len*.025*sign,z=wz+dx/len*.025*sign;
  facadePositions.push(x-ux,y-.72,z-uz,x+ux,y-.72,z+uz,x+ux,y+.72,z+uz,x-ux,y-.72,z-uz,x+ux,y+.72,z+uz,x-ux,y+.72,z-uz);
  wallColor.set(((f*13+j*7+i*3)%11===0)?0x655f54:0x26343b);

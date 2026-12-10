@@ -7,28 +7,34 @@ import {createHash} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
 const out=process.argv[2]||'survey-tiles';
 await mkdir(out,{recursive:true});
-const tiles={},regions={};
+const tiles={},regions={},empty=[];
 for(const [region,pilot] of Object.entries(PILOTS)){
- const tile=tileAt(...pilot.center);
- if(!tile)throw Error('Missing tile for '+region);
+ const center=tileAt(...pilot.center);
+ if(!center)throw Error('Missing tile for '+region);
+ regions[region]=center.id;
+ // Central tile first; then its eight geographic neighbors. Empty ocean tiles are recorded, not fabricated.
+ const candidates=[center];
+ for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(dx||dy){const t=tileAt(center.center[0]+dx*.004,center.center[1]+dy*.003);if(t)candidates.push(t);}
+ for(const tile of candidates){
+ if(tiles[tile.id])continue;
  let raw,last;
  for(let attempt=0;attempt<3;attempt++){
  try{raw=await loadTile(tile);break;}catch(error){last=error;await new Promise(r=>setTimeout(r,1000*(attempt+1)));}
  }
- if(!raw)throw last;
+ if(!raw){if(tile.id!==center.id&&last?.message==='Empty survey grid tile'){empty.push(tile.id);continue;}throw last;}
  const payload={version:TILE_FORMAT,id:tile.id,bounds:tile.bounds,raw};
  validateTilePayload(payload,tile);
- if(!raw.buildings.length||!raw.streets.length)throw Error('Incomplete representative coverage: '+region);
+ if(tile.id===center.id&&(!raw.buildings.length||!raw.streets.length))throw Error('Incomplete representative coverage: '+region);
  const json=Buffer.from(JSON.stringify(payload)),compressed=gzipSync(json,{level:9});
  if(json.length>TILE_MAX_DECODED||compressed.length>TILE_MAX_COMPRESSED)throw Error('Tile exceeds payload budget: '+tile.id);
  const sha256=createHash('sha256').update(compressed).digest('hex'),file=tile.id+'-'+sha256.slice(0,16)+'.json.gz';
  if(!gunzipSync(compressed).equals(json))throw Error('Tile round trip failed');
  await writeFile(join(out,file),compressed);
  tiles[tile.id]={file,sha256,bytes:compressed.length,decodedBytes:json.length,bounds:tile.bounds,sourceCounts:raw.sourceCounts,renderableBuildings:raw.buildings.length,streetLines:raw.streets.length,missingHeights:raw.missingHeights};
- regions[region]=tile.id;
  console.log(JSON.stringify({region,tile:tile.id,...tiles[tile.id]}));
+ }
 }
-const manifest={version:TILE_FORMAT,scope:'Five representative grid tiles; not citywide detailed coverage',coordinateFrame:'UGN Manhattan-aligned metre frame',sources:{buildings:SOURCES.buildings.url,streets:SOURCES.streets.url},generated:new Date().toISOString(),regions,tiles};
+const manifest={version:TILE_FORMAT,scope:'Five borough pilot neighborhoods and adjacent tiles; not citywide detailed coverage',emptyTiles:empty,coordinateFrame:'UGN Manhattan-aligned metre frame',sources:{buildings:SOURCES.buildings.url,streets:SOURCES.streets.url},generated:new Date().toISOString(),regions,tiles};
 await writeFile(join(out,'manifest.tmp'),JSON.stringify(manifest,null,2));
 await rename(join(out,'manifest.tmp'),join(out,'manifest.json'));
-console.log('Validated representative tiles:',Object.keys(tiles).length);
+console.log('Validated representative tiles:',Object.keys(tiles).length,'Empty geographic tiles:',empty.length);

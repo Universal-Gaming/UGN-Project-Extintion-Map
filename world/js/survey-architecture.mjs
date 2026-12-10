@@ -16,3 +16,13 @@ export function foundationHeights(samples){
  const low=Math.min(...valid),high=Math.max(...valid);
  return {base:high,bottom:low-.3};
 }
+
+// The left normal (-dz,dx) points inward for a counterclockwise x/z ring.
+// For a courtyard hole, the visible surface faces the hole's interior.
+export function facadeOutwardSign(ring,hole=false){
+ if(!Array.isArray(ring)||ring.length<3)return 0;
+ const ox=ring[0].x,oz=ring[0].z;let area=0;
+ for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length];area+=(a.x-ox)*(b.z-oz)-(b.x-ox)*(a.z-oz);}
+ if(!Number.isFinite(area)||Math.abs(area)<1e-8)return 0;
+ return Math.sign(area)*(hole?1:-1);
+}
