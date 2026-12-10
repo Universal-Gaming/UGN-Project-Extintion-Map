@@ -574,7 +574,6 @@ async function initApp() {
   }
 
   function teleportTo(x, z, heading = Math.PI) {
-    if (controllerManager.citywideLand?.(x,z) && controllerManager.activeMode!=='helicopter') { selectMode('helicopter'); }
 
     const destination = controllerManager.teleportActiveTo(x, z, heading);
     touchControls.reset();
