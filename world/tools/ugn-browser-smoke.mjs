@@ -1,10 +1,21 @@
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {PNG} from 'pngjs';
 const graphics=process.env.UGN_GRAPHICS||'low';
 const base=process.env.WORLD_URL||'https://universal-gaming.github.io/UGN-Project-Extintion-Map/world/';
-const browser=await chromium.launch({headless:true,...(existsSync('/usr/bin/google-chrome')?{channel:'chrome'}:{}),args:['--enable-unsafe-webgpu','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-vulkan-surface','--no-sandbox']});
+const engine=process.env.UGN_BROWSER||'chromium';
+const types={chromium,firefox,webkit,chrome:chromium,edge:chromium};
+assert.ok(types[engine],'Unknown browser engine');
+const options={headless:true};
+if(engine==='chrome')options.channel='chrome';
+if(engine==='edge')options.channel='msedge';
+if(engine==='chromium'&&process.platform==='linux'){
+ if(existsSync('/usr/bin/google-chrome'))options.channel='chrome';
+ options.args=['--enable-unsafe-webgpu','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-vulkan-surface','--no-sandbox'];
+}
+console.log('Testing browser:',engine,process.platform);
+const browser=await types[engine].launch(options);
 try{
  const page=await browser.newPage({viewport:{width:1280,height:800}});
  page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log('browser',m.type(),m.text().slice(0,800));});
