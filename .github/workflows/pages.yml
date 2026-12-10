@@ -112,30 +112,40 @@ jobs:
           run-id: 48479565999
           github-token: ${{ github.token }}
           path: original-release
-      - name: Restore original release byte for byte and isolate preview
+      - name: Publish exact build 71 source and preserve archived build 72
         env:
-          STABLE_REF: 7fe8d03a6cd51e24fed8d9335b5e76ca143d5221
+          REF71: 95436037cf12d5327dd29a950e94295f36bd29e7
+          REF72: 7fe8d03a6cd51e24fed8d9335b5e76ca143d5221
         run: |
           set -euo pipefail
-          mkdir -p restored
+          mkdir -p restored candidate71
           tar -xf original-release/artifact.tar -C restored
           test -s restored/world/index.html
-          git show "$STABLE_REF:world/js/main.js" | cmp - restored/world/js/main.js
-          git show "$STABLE_REF:world/index.html" | cmp - restored/world/index.html
+          git show "$REF72:world/js/main.js" | cmp - restored/world/js/main.js
+          git show "$REF72:world/index.html" | cmp - restored/world/index.html
           gzip -t restored/world/js/citywide-streets.json.gz restored/world/js/terrain/nyc-dem.f32.gz
+          git archive "$REF71" world/js world/css world/index.html world/LICENSE world/README.md world/UGN-UPSTREAM.txt | tar -x -C candidate71
+          cp restored/world/js/citywide-streets.json.gz candidate71/world/js/
+          cp -a restored/world/js/terrain candidate71/world/js/
+          git show "$REF71:world/js/main.js" | cmp - candidate71/world/js/main.js
+          git show "$REF71:world/index.html" | cmp - candidate71/world/index.html
+          node --input-type=module --check < candidate71/world/js/main.js
           mv dist/world dist/preview
           sed -i 's/nyc-player-state/ugn-preview-player-state/g' dist/preview/js/main.js
           python3 world/tools/ugn-instrument-release.py dist/preview
           node --check dist/preview/js/ugn-debug.js
           node --input-type=module --check < dist/preview/js/main.js
-          cp -a restored/world dist/world
+          cp -a candidate71/world dist/world
+          cp -a candidate71/world dist/baseline-71
           cp -a restored/world dist/baseline-72
-          diff -qr restored/world dist/world
+          diff -qr candidate71/world dist/world
+          diff -qr candidate71/world dist/baseline-71
           diff -qr restored/world dist/baseline-72
           cp restored/index.html dist/index.html
           cp restored/recon.html dist/recon.html
-          printf '%s\n' "$STABLE_REF" > dist/world/release.txt
-          printf '%s\n' "$STABLE_REF" > dist/baseline-72/release.txt
+          printf '%s\n' "$REF71" > dist/world/release.txt
+          printf '%s\n' "$REF71" > dist/baseline-71/release.txt
+          printf '%s\n' "$REF72" > dist/baseline-72/release.txt
           git rev-parse HEAD > dist/preview/release.txt
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
@@ -183,10 +193,11 @@ jobs:
           grep -q createSurveyStream /tmp/survey-stream.js
           curl --fail --silent --show-error "$base/world/js/citywide-streets.json.gz" -o /tmp/citywide-streets.json.gz
           gzip -t /tmp/citywide-streets.json.gz
-          curl --fail --silent --show-error "$base/world/release.txt" | grep -Fx 7fe8d03a6cd51e24fed8d9335b5e76ca143d5221
+          curl --fail --silent --show-error "$base/world/release.txt" | grep -Fx 95436037cf12d5327dd29a950e94295f36bd29e7
           curl --fail --silent --show-error "$base/world/js/main.js" -o /tmp/restored-main.js
-          curl --fail --silent --show-error "$base/baseline-72/js/main.js" -o /tmp/baseline-main.js
+          curl --fail --silent --show-error "$base/baseline-71/js/main.js" -o /tmp/baseline-main.js
           cmp /tmp/restored-main.js /tmp/baseline-main.js
+          curl --fail --silent --show-error "$base/baseline-71/release.txt" | grep -Fx 95436037cf12d5327dd29a950e94295f36bd29e7
           curl --fail --silent --show-error "$base/baseline-72/release.txt" | grep -Fx 7fe8d03a6cd51e24fed8d9335b5e76ca143d5221
           curl --fail --silent --show-error "$base/preview/release.txt" | grep -E "^[0-9a-f]{40}$"
 
