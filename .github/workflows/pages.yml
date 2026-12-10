@@ -221,6 +221,45 @@ jobs:
           path: ugn-*.png
           if-no-files-found: warn
 
+  cross-browser-gameplay:
+    needs: live-pages
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            browser: firefox
+          - os: windows-latest
+            browser: edge
+          - os: macos-latest
+            browser: webkit
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install current browser automation dependencies
+        working-directory: world/tools
+        run: npm install --no-save --no-package-lock playwright@latest pngjs@7.0.0
+      - name: Install test browser
+        working-directory: world/tools
+        run: npx playwright install ${{ matrix.browser == 'edge' && 'msedge' || matrix.browser }}
+      - name: Require real WebGPU gameplay on the selected browser
+        env:
+          UGN_BROWSER: ${{ matrix.browser }}
+          WORLD_URL: https://universal-gaming.github.io/UGN-Project-Extintion-Map/preview/
+        run: node world/tools/ugn-browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ugn-browser-evidence-${{ matrix.browser }}
+          path: ugn-*.png
+          if-no-files-found: warn
+
   terrain-survey:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
