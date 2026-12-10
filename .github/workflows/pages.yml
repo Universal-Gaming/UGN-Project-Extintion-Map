@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -104,42 +105,39 @@ jobs:
           fi
           gzip -t .ugn-citywide-cache/citywide-streets.json.gz
           cp .ugn-citywide-cache/citywide-streets.json.gz dist/world/js/
-      - name: Preserve user-tested WebGPU release and publish development preview
+      - name: Retrieve original user-tested Pages artifact from build 72
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 48479565999
+          github-token: ${{ github.token }}
+          path: original-release
+      - name: Restore original release byte for byte and isolate preview
         env:
           STABLE_REF: 7fe8d03a6cd51e24fed8d9335b5e76ca143d5221
         run: |
           set -euo pipefail
+          mkdir -p restored
+          tar -xf original-release/artifact.tar -C restored
+          test -s restored/world/index.html
+          git show "$STABLE_REF:world/js/main.js" | cmp - restored/world/js/main.js
+          git show "$STABLE_REF:world/index.html" | cmp - restored/world/index.html
+          gzip -t restored/world/js/citywide-streets.json.gz restored/world/js/terrain/nyc-dem.f32.gz
           mv dist/world dist/preview
-          git archive "$STABLE_REF" world/js world/css world/index.html world/LICENSE world/README.md world/UGN-UPSTREAM.txt | tar -x -C dist
-          cp dist/preview/js/citywide-streets.json.gz dist/world/js/
-          if [ -d dist/preview/js/terrain ]; then
-            cp -r dist/preview/js/terrain dist/world/js/
-          fi
-          # Keep preview player saves from changing the stable release's starting position.
           sed -i 's/nyc-player-state/ugn-preview-player-state/g' dist/preview/js/main.js
-          git show "$STABLE_REF:world/js/main.js" | cmp - dist/world/js/main.js
-          git show "$STABLE_REF:world/js/nyc-map.js" | cmp - dist/world/js/nyc-map.js
-          python3 world/tools/ugn-recovery-release.py dist/world
-          cp world/js/ugn-debug.js dist/world/js/ugn-debug.js
-          python3 world/tools/ugn-instrument-release.py dist/world dist/preview
-          node --check dist/world/js/ugn-debug.js
+          python3 world/tools/ugn-instrument-release.py dist/preview
+          node --check dist/preview/js/ugn-debug.js
           node --input-type=module --check < dist/preview/js/main.js
-          grep -q ugn-debug.js dist/world/index.html
-          grep -q ugn-debug.js dist/preview/index.html
-          node --input-type=module --check < dist/world/js/main.js
-          node --input-type=module --check < dist/world/js/nyc-map.js
-          grep -q ugn-recovery-player-state dist/world/js/main.js
+          cp -a restored/world dist/world
+          cp -a restored/world dist/baseline-72
+          diff -qr restored/world dist/world
+          diff -qr restored/world dist/baseline-72
+          cp restored/index.html dist/index.html
+          cp restored/recon.html dist/recon.html
           printf '%s\n' "$STABLE_REF" > dist/world/release.txt
+          printf '%s\n' "$STABLE_REF" > dist/baseline-72/release.txt
           git rev-parse HEAD > dist/preview/release.txt
-          gzip -t dist/world/js/citywide-streets.json.gz
-          cmp dist/world/js/citywide-streets.json.gz dist/preview/js/citywide-streets.json.gz
-          python3 - <<'PY'
-          from pathlib import Path
-          p=Path('dist/index.html')
-          s=p.read_text()
-          s=s.replace('ENTER THE CITY →</a>', 'ENTER THE CITY →</a><p class="notice">Stable WebGPU release · newer features are tested separately.</p><a href="./preview/">Experimental development preview</a>')
-          p.write_text(s)
-          PY
+          touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -186,12 +184,10 @@ jobs:
           curl --fail --silent --show-error "$base/world/js/citywide-streets.json.gz" -o /tmp/citywide-streets.json.gz
           gzip -t /tmp/citywide-streets.json.gz
           curl --fail --silent --show-error "$base/world/release.txt" | grep -Fx 7fe8d03a6cd51e24fed8d9335b5e76ca143d5221
-          curl --fail --silent --show-error "$base/world/js/main.js" -o /tmp/recovery-main.js
-          grep -q ugn-recovery-player-state /tmp/recovery-main.js
-          grep -q UGNDebug /tmp/recovery-main.js
-          grep -q ugn-debug.js /tmp/world.html
-          curl --fail --silent --show-error "$base/world/js/ugn-debug.js" -o /tmp/ugn-debug.js
-          node --check /tmp/ugn-debug.js
+          curl --fail --silent --show-error "$base/world/js/main.js" -o /tmp/restored-main.js
+          curl --fail --silent --show-error "$base/baseline-72/js/main.js" -o /tmp/baseline-main.js
+          cmp /tmp/restored-main.js /tmp/baseline-main.js
+          curl --fail --silent --show-error "$base/baseline-72/release.txt" | grep -Fx 7fe8d03a6cd51e24fed8d9335b5e76ca143d5221
           curl --fail --silent --show-error "$base/preview/release.txt" | grep -E "^[0-9a-f]{40}$"
 
   browser-gameplay:
