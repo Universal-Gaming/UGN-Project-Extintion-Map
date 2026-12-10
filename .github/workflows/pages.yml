@@ -119,6 +119,10 @@ jobs:
           sed -i 's/nyc-player-state/ugn-preview-player-state/g' dist/preview/js/main.js
           git show "$STABLE_REF:world/js/main.js" | cmp - dist/world/js/main.js
           git show "$STABLE_REF:world/js/nyc-map.js" | cmp - dist/world/js/nyc-map.js
+          python3 world/tools/ugn-recovery-release.py dist/world
+          node --input-type=module --check < dist/world/js/main.js
+          node --input-type=module --check < dist/world/js/nyc-map.js
+          grep -q ugn-recovery-player-state dist/world/js/main.js
           printf '%s\n' "$STABLE_REF" > dist/world/release.txt
           git rev-parse HEAD > dist/preview/release.txt
           gzip -t dist/world/js/citywide-streets.json.gz
@@ -176,6 +180,8 @@ jobs:
           curl --fail --silent --show-error "$base/world/js/citywide-streets.json.gz" -o /tmp/citywide-streets.json.gz
           gzip -t /tmp/citywide-streets.json.gz
           curl --fail --silent --show-error "$base/world/release.txt" | grep -Fx 7fe8d03a6cd51e24fed8d9335b5e76ca143d5221
+          curl --fail --silent --show-error "$base/world/js/main.js" -o /tmp/recovery-main.js
+          grep -q ugn-recovery-player-state /tmp/recovery-main.js
           curl --fail --silent --show-error "$base/preview/release.txt" | grep -E "^[0-9a-f]{40}$"
 
   browser-gameplay:
