@@ -17,8 +17,11 @@ export async function buildSurveyPilot(scene,boroughs,name){
  const lampPoles=[],lampHeads=[],bins=[],markings=[],signalPoles=[],signalHeads=[],debris=[];
  const aftermath=new THREE.Group();aftermath.name='ExtinctionDebris';aftermath.visible=false;group.add(aftermath);
  const wallColor=new THREE.Color();
+ let lastYield=performance.now();
+ async function yieldIfNeeded(){if(performance.now()-lastYield>8){await new Promise(resolve=>setTimeout(resolve,0));lastYield=performance.now();}}
  try{
  for(const b of data.buildings)for(const polygon of b.polygons){
+ await yieldIfNeeded();
  const {outer,holes}=polygon;
  const base=baseAt(outer[0].x,outer[0].z);
  const shape=new THREE.Shape(outer.map(p=>new THREE.Vector2(p.x,-p.z)));
@@ -59,6 +62,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  const steps=Math.max(1,Math.ceil(len/8));for(let k=0;k<steps;k++){const at=t=>({x:a.x+dx*t,z:a.z+dz*t});const u=at(k/steps),v=at((k+1)/steps);target.push(...p(u,lo),...p(v,lo),...p(v,hi),...p(u,lo),...p(v,hi),...p(u,hi));}
  }
  for(const road of data.streets){
+ await yieldIfNeeded();
  if(!Number.isFinite(road.width)||road.width<2||road.width>80||road.levels.some(v=>v!==null&&Number(v)!==0))continue;
  const half=road.width/2;
  for(let i=1;i<road.points.length;i++){const a=road.points[i-1],b=road.points[i];
