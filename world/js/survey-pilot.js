@@ -28,7 +28,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  if(!mesh.isInstancedMesh||!mesh.name.startsWith('BoroughBuildings:'))return;
  for(let i=0;i<mesh.count;i++){mesh.getMatrixAt(i,matrix);const p=matrix.elements;if(inside(toLonLat(p[12],p[14]),data.bounds))changes.push([mesh,i]);}
  });
- const zero=new THREE.Matrix4().makeScale(0,0,0);
+ const zero=new THREE.Matrix4().makeScale(0.001,0.001,0.001);zero.setPosition(0,-10000,0);
  for(const [mesh,i] of changes){mesh.setMatrixAt(i,zero);mesh.instanceMatrix.needsUpdate=true;}
  scene.add(group);
  // Ground elevations are retained in data but not applied to the upstream flat outer-borough terrain.
