@@ -1,31 +1,44 @@
-import {PILOTS,toWorld} from './nyc-survey.mjs';
+import {tileAt,toLonLat,toWorld} from './nyc-survey.mjs';
 import {buildSurveyPilot} from './survey-pilot.js';
+// Citywide opt-in/default streaming: at most nine nearby outer-borough tiles, one request in flight.
 export function createSurveyStream(scene,boroughs,controller,{name,initial,report=()=>{}}){
- const centers=Object.entries(PILOTS).map(([id,p])=>({id,...toWorld(...p.center)}));
- let active=initial?{id:name,value:initial}:null,busy=false,next=0;
- const retry=new Map();
- const distance=(p,c)=>Math.hypot(p.x-c.x,p.z-c.z);
- function remove(){
- if(!active)return;
- const gone=new Set(active.value.colliders),list=controller.colliders;
+ const active=new Map(),retry=new Map();let busy=false,next=0,desired=new Map();
+ if(initial)active.set(name,initial);
+ function remove(id,value){
+ const gone=new Set(value.colliders),list=controller.colliders;
  for(let i=list.length-1;i>=0;i--)if(gone.has(list[i]))list.splice(i,1);
- controller._colliderCells=null;active.value.dispose();active=null;
+ controller._colliderCells=null;value.dispose();active.delete(id);
  }
- async function load(id){
+ function isOuter(x,z){const land=boroughs.landAt(x,z);return !!land&&!land.filler&&['brooklyn','queens','bronx','si','upper'].includes(land.borough);}
+ async function load(tile){
  busy=true;
- try{const value=await buildSurveyPilot(scene,boroughs,id);
- if(active)remove();
- controller.colliders.push(...value.colliders);controller._colliderCells=null;
- active={id,value};
- report('Survey '+id+' · '+value.data.buildings.length+' buildings · '+value.data.streets.length+' street records · flat-terrain preview');
- }catch(error){retry.set(id,performance.now()+60000);report('Survey temporarily unavailable; original city retained.');console.warn('Survey stream',error);}
+ try{
+ const value=await buildSurveyPilot(scene,boroughs,tile);
+ if(!desired.has(tile.id)){value.dispose();return;}
+ controller.colliders.push(...value.colliders);controller._colliderCells=null;active.set(tile.id,value);
+ report('NYC survey · '+active.size+' nearby tiles · '+[...active.values()].reduce((n,v)=>n+v.colliders.length,0)+' building polygons · simplified terrain');
+ }catch(error){retry.set(tile.id,performance.now()+60000);report('Some NYC survey tiles unavailable; original scenery retained.');console.warn('Survey stream',error);}
  finally{busy=false;}
  }
  return {update(pos,now){
- if(busy||now<next)return;next=now+1000;
- if(active&&distance(pos,active.value.center)>950){remove();report('Survey mode · outside loaded neighborhoods');}
- if(active)return;
- const nearest=centers.map(c=>({...c,d:distance(pos,c)})).sort((a,b)=>a.d-b.d)[0];
- if(nearest.d<500&&now>=(retry.get(nearest.id)||0))void load(nearest.id);
+ if(now<next)return;next=now+1000;
+ const [lon,lat]=toLonLat(pos.x,pos.z),center=tileAt(lon,lat);
+ const wanted=new Map();
+ if(center&&isOuter(pos.x,pos.z)){
+ for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){
+ const tile=tileAt(center.center[0]+dx*.004,center.center[1]+dz*.003);
+ if(!tile)continue;
+ const p=toWorld(...tile.center);
+ if(tile.id===center.id||isOuter(p.x,p.z))wanted.set(tile.id,tile);
+ }
+ }
+ desired=wanted;
+ // An explicit pilot is retained until the player moves out of its vicinity, then continuous tiles take over.
+ for(const [id,v] of active){if(!id.startsWith('grid-')&&Math.hypot(pos.x-v.center.x,pos.z-v.center.z)<450)return;}
+ for(const [id,v] of active)if(!desired.has(id))remove(id,v);
+ if(busy||!desired.size)return;
+ const missing=[...desired.values()].filter(t=>!active.has(t.id)&&now>=(retry.get(t.id)||0));
+ missing.sort((a,b)=>{const aa=toWorld(...a.center),bb=toWorld(...b.center);return Math.hypot(pos.x-aa.x,pos.z-aa.z)-Math.hypot(pos.x-bb.x,pos.z-bb.z);});
+ if(missing.length)void load(missing[0]);
  }};
 }
