@@ -136,10 +136,13 @@ async function initApp() {
   const cityBlocks = buildCityBlocks(scene, landmarkColliders);
   markInit('blocks');
   let surveyPilot = null;
+  let surveyBadge = null;
+  const surveyNames = ['brooklyn','queens','bronx','staten','manhattan'];
   const requestedPilot = new URLSearchParams(location.search).get('survey');
-  if (requestedPilot === 'brooklyn' || requestedPilot === 'queens') {
+  if (surveyNames.includes(requestedPilot)) {
     const badge = document.createElement('div');
     badge.style.cssText = 'position:fixed;bottom:12px;left:12px;z-index:10000;background:#111c;color:#fff;padding:8px 12px;max-width:280px;font:12px system-ui;pointer-events:none';
+    surveyBadge = badge;
     badge.setAttribute('role','status');
     badge.textContent = 'Loading NYC survey: '+requestedPilot;
     document.body.append(badge);
@@ -147,7 +150,7 @@ async function initApp() {
     try {
       const {buildSurveyPilot} = await import('./survey-pilot.js');
       surveyPilot = await buildSurveyPilot(scene, boroughs, requestedPilot);
-      badge.textContent = 'GIS pilot: '+requestedPilot+' · '+surveyPilot.data.buildings.length+' buildings · '+surveyPilot.data.streets.length+' centerlines · '+surveyPilot.data.missingHeights+' heights missing · experimental flat terrain';
+      badge.textContent = 'GIS pilot: '+requestedPilot+' · '+surveyPilot.data.buildings.length+' buildings · '+surveyPilot.data.streets.length+' street records · '+surveyPilot.data.missingHeights+' heights missing · experimental flat terrain';
     } catch (error) {
       badge.textContent = 'Survey unavailable; original world retained.';
       console.warn('NYC survey pilot failed',error);
@@ -200,6 +203,17 @@ async function initApp() {
     // Survey starts in helicopter mode above the surveyed neighborhood to avoid spawning inside buildings.
     controllerManager.setMode('helicopter');
     controllerManager.teleportActiveTo(surveyPilot.center.x,surveyPilot.center.z,0,250);
+  }
+
+  // Only opt-in survey mode streams the five bounded survey neighborhoods.
+  // Keep original city geometry outside them. Collision index is invalidated only when a chunk changes.
+  let surveyStream = null;
+  if (surveyNames.includes(requestedPilot)) {
+    const {createSurveyStream} = await import('./survey-stream.js');
+    surveyStream = createSurveyStream(scene, boroughs, controllerManager, {
+      name: requestedPilot, initial: surveyPilot,
+      report: message => { if (surveyBadge) surveyBadge.textContent = message; }
+    });
   }
 
   function savePlayerState() {
@@ -776,6 +790,7 @@ async function initApp() {
     gamepadControls.update(dt);
     controllerManager.update(dt, elapsed, cameraSystem.initialized ? cameraSystem.currentPos : null);
     cameraSystem.update(dt, elapsed);
+    if (surveyStream) surveyStream.update(controllerManager.getActiveEntity().position,now);
     streetDetails.signalClock.value = elapsed;
     trafficSystem.update(
       dt,
