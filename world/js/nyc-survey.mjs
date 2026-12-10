@@ -1,0 +1,82 @@
+// NYC public GIS adapter. Coordinates are WGS84 longitude/latitude, heights are source feet.
+export const SOURCES = Object.freeze({
+ buildings: { url:'https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0', fields:'FID,DOITT_ID,NAME,BIN,HEIGHTROOF,GROUNDELEV', id:'FID' },
+ streets: { url:'https://services9.arcgis.com/1MbK4fp7GOXPpnXP/ArcGIS/rest/services/SDE_CSCL_Street_Segments/FeatureServer/5', fields:'OBJECTID,PHYSICALID,ST_NAME,FULL_STREE,ST_LABEL,ST_WIDTH,TRAFDIR,RW_TYPE,FRM_LVL_CO,TO_LVL_CO', id:'OBJECTID' }
+});
+export const PILOTS=Object.freeze({
+ brooklyn:{center:[-73.985,40.6915],bounds:[-73.987,40.690,-73.983,40.693]},
+ queens:{center:[-73.9435,40.747],bounds:[-73.9455,40.7455,-73.9415,40.7485]}
+});
+// Same published affine world frame as boroughs.js LL().
+export function toWorld(lon,lat){
+ const dl=lon+73.98185,dp=lat-40.75318;
+ return {x:-54.351+73845.537*dl-53872.251*dp,z:69.424-40967.61*dl-97106.601*dp};
+}
+export function toLonLat(x,z){
+ const a=73845.537,b=-53872.251,c=-40967.61,d=-97106.601,det=a*d-b*c;
+ const u=x+54.351,v=z-69.424;
+ return [(d*u-b*v)/det-73.98185,(-c*u+a*v)/det+40.75318];
+}
+export function inside(point,bounds){return point[0]>=bounds[0]&&point[0]<bounds[2]&&point[1]>=bounds[1]&&point[1]<bounds[3];}
+export function feet(v){return v!==null&&v!==''&&Number.isFinite(Number(v))?Number(v)*0.3048:null;}
+async function request(url,params,fetcher){
+ const response=await fetcher(url+'/query?'+new URLSearchParams(params),{signal:AbortSignal.timeout(25000)});
+ if(!response.ok)throw Error('GIS HTTP '+response.status);
+ const body=await response.json();if(body.error)throw Error(body.error.message||'GIS query failed');return body;
+}
+export async function fetchFeatures(source,bounds,fetcher=fetch){
+ const ids=await request(source.url,{f:'json',where:'1=1',geometry:bounds.join(','),geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',returnIdsOnly:'true'},fetcher);
+ if(!Array.isArray(ids.objectIds))throw Error('Invalid object ID response');
+ const unique=[...new Set(ids.objectIds)].sort((a,b)=>a-b);
+ if(unique.length>10000)throw Error('Chunk exceeds safety limit; subdivide');
+ const features=[];
+ for(let i=0;i<unique.length;i+=200){
+ const batch=unique.slice(i,i+200);
+ const body=await request(source.url,{f:'geojson',objectIds:batch.join(','),outFields:source.fields,outSR:'4326',returnGeometry:'true'},fetcher);
+ if(body.type!=='FeatureCollection'||!Array.isArray(body.features)||body.features.length!==batch.length||body.exceededTransferLimit||body.properties?.exceededTransferLimit)throw Error('Incomplete GIS feature batch');
+ const returned=new Set(body.features.map(f=>String(f.properties?.[source.id]??f.id)));
+ if(batch.some(id=>!returned.has(String(id))))throw Error('GIS feature identity mismatch');
+ features.push(...body.features);
+ }
+ return features;
+}
+function ring(coords){
+ if(!Array.isArray(coords)||coords.length<4||coords.some(p=>!Array.isArray(p)||!p.slice(0,2).every(Number.isFinite)))return null;
+ const pts=coords.map(([lon,lat])=>toWorld(lon,lat));
+ const first=pts[0],last=pts.at(-1);if(first.x===last.x&&first.z===last.z)pts.pop();
+ return pts.length>=3?pts:null;
+}
+export function normalizeBuildings(features){
+ const buildings=[];let missingHeights=0,invalid=0;
+ for(const f of features){
+ const p=f.properties||{},h=feet(p.HEIGHTROOF),ground=feet(p.GROUNDELEV);
+ if(h===null||h<=0){missingHeights++;continue;}
+ const polys=f.geometry?.type==='Polygon'?[f.geometry.coordinates]:f.geometry?.type==='MultiPolygon'?f.geometry.coordinates:[];
+ const polygons=[];
+ for(const rings of polys){
+ const outer=ring(rings[0]),holes=rings.slice(1).map(ring);
+ if(!outer||holes.some(v=>!v)){invalid++;continue;}
+ polygons.push({outer,holes});
+ }
+ if(polygons.length)buildings.push({id:p.DOITT_ID??p.FID,name:p.NAME??null,bin:p.BIN??null,height:h,groundElevation:ground,polygons});
+ }
+ return {buildings,missingHeights,invalid};
+}
+export function normalizeStreets(features){
+ return features.flatMap(f=>{
+ const p=f.properties||{},lines=f.geometry?.type==='LineString'?[f.geometry.coordinates]:f.geometry?.type==='MultiLineString'?f.geometry.coordinates:[];
+ return lines.filter(line=>line.length>=2&&line.every(pt=>pt.slice(0,2).every(Number.isFinite))).map(line=>({id:p.PHYSICALID??p.OBJECTID,name:p.FULL_STREE||p.ST_LABEL||p.ST_NAME||null,width:feet(p.ST_WIDTH),direction:p.TRAFDIR??null,roadType:p.RW_TYPE??null,levels:[p.FRM_LVL_CO??null,p.TO_LVL_CO??null],points:line.map(pt=>toWorld(...pt.slice(0,2)))}));
+ });
+}
+const cache=new Map();
+export async function loadPilot(name,fetcher=fetch){
+ if(!Object.hasOwn(PILOTS,name))throw Error('Unknown pilot');
+ if(cache.has(name))return cache.get(name);
+ const {bounds,center}=PILOTS[name];
+ const pending=Promise.all([fetchFeatures(SOURCES.buildings,bounds,fetcher),fetchFeatures(SOURCES.streets,bounds,fetcher)]).then(([b,s])=>{
+ const result={...normalizeBuildings(b),streets:normalizeStreets(s),bounds,center,sourceCounts:{buildings:b.length,streets:s.length}};
+ if(!result.buildings.length||!result.streets.length)throw Error('Empty GIS pilot');
+ return result;
+ }).catch(e=>{cache.delete(name);throw e;});
+ cache.set(name,pending);return pending;
+}
