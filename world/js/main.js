@@ -150,6 +150,7 @@ async function initApp() {
     const {loadTerrain} = await import('./nyc-terrain.mjs');
     boroughs.surveyTerrain=await loadTerrain();
     console.info('Verified DEM loaded',boroughs.surveyTerrain.meta.source);
+    document.documentElement.dataset.ugnTerrainReady='true';
   } catch(error) { console.warn('Survey terrain unavailable; original terrain retained',error.message); }
   let surveyPilot = null;
   let surveyBadge = null;
@@ -846,7 +847,7 @@ async function initApp() {
     mapSystem.update();
     if (diagnosticsEnabled) {
       const p=controllerManager.getActiveEntity().position;
-      document.documentElement.dataset.ugnPosition=JSON.stringify({x:p.x,y:p.y,z:p.z,mode:controllerManager.activeMode});
+      document.documentElement.dataset.ugnPosition=JSON.stringify({x:p.x,y:p.y,z:p.z,mode:controllerManager.activeMode,terrainHeight:surveyStream?.groundAt(p.x,p.z)??null});
     }
     audioSystem.update(dt, elapsed, cameraSystem.camera, lightingSystem.activePresetId === 'midnight');
     if (warmedUp) updateSceneCulling(cameraSystem.camera.position); // the warm-up frame draws every chunk
