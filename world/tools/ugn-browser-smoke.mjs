@@ -12,7 +12,11 @@ try{
  await page.goto(base+'?diagnostics=1&graphics='+graphics+'&survey=brooklyn',{waitUntil:'domcontentloaded',timeout:60000});
  const gpu=await page.evaluate(async()=>!!(navigator.gpu&&await navigator.gpu.requestAdapter()));
  assert.ok(gpu,'No WebGPU adapter: gameplay was not verified');
- await page.waitForFunction(()=>document.documentElement.dataset.ugnWorldReady==='true',{},{timeout:420000});
+ try{
+ await page.waitForFunction(()=>document.documentElement.dataset.ugnWorldReady==='true'||!!document.documentElement.dataset.ugnStartupFailure,{},{timeout:180000});
+ const failure=await page.evaluate(()=>document.documentElement.dataset.ugnStartupFailure);
+ assert.ok(!failure,failure||'');
+ }catch(error){await page.screenshot({path:'ugn-startup-failure.png'}).catch(()=>{});throw error;}
  await page.waitForFunction(()=>document.documentElement.dataset.ugnTerrainReady==='true',{},{timeout:30000});
  await page.waitForFunction(()=>Number.isFinite(JSON.parse(document.documentElement.dataset.ugnPosition||'{}').terrainHeight),{},{timeout:120000});
  console.log('Survey terrain sampled under active player in Brooklyn');
