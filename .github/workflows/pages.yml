@@ -161,6 +161,38 @@ jobs:
           diff -qr --exclude=index.html --exclude=ugn-baseline-debug.js candidate71/world dist/world
           diff -qr --exclude=index.html --exclude=ugn-baseline-debug.js candidate71/world dist/baseline-71
           diff -qr candidate71/world dist/baseline-71-clean
+          # Build 72 is the debug edition; keep its archived renderer behavior.
+          # Instrument only this copy, never the confirmed working edition.
+          cp -a restored/world dist/baseline-72-clean
+          cp world/js/ugn-debug.js dist/baseline-72/js/ugn-debug.js
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path('dist/baseline-72')
+          html=root/'index.html'
+          original=html.read_text()
+          anchor='<script type="module" src="./js/main.js"></script>'
+          assert original.count(anchor)==1
+          html.write_text(original.replace(anchor,'<script src="./js/ugn-debug.js"></script>\n  '+anchor,1))
+          main=root/'js/main.js'
+          s=main.read_text()
+          def instrument(old,new):
+              global s
+              assert s.count(old)==1, old
+              s=s.replace(old,new,1)
+          instrument('  await renderer.init();','  window.UGNDebug?.log("gpu","renderer.init begin");\n  await renderer.init();\n  window.UGNDebug?.device(renderer.backend.device);\n  window.UGNDebug?.log("gpu","renderer.init returned");')
+          instrument('function beginLoadingStage(message, name, glide = true) {','function beginLoadingStage(message, name, glide = true) {\n    window.UGNDebug?.stage(name,message);')
+          instrument('  renderer.setAnimationLoop((now) => {','  renderer.setAnimationLoop((now) => {\n    if(!window.UGNDebugFirstTick){window.UGNDebugFirstTick=true;window.UGNDebug?.log("gpu","First animation callback");}')
+          instrument('    if (!warmedUp && !reducedGraphics) {','    if(!warmedUp)window.UGNDebug?.log("gpu","First scene rendering begins");\n    if (!warmedUp && !reducedGraphics) {')
+          instrument('    if (!warmedUp) {\n      warmedUp = true;','    if (!warmedUp) {\n      window.UGNDebug?.log("gpu","First scene rendering returned");\n      warmedUp = true;')
+          instrument("document.documentElement.dataset.ugnWorldReady='true';","document.documentElement.dataset.ugnWorldReady='true';\n        window.UGNDebug?.log('gpu','First frame ready; loading overlay dismissed');")
+          main.write_text(s)
+          PY
+          node --check dist/baseline-72/js/ugn-debug.js
+          node --input-type=module --check < dist/baseline-72/js/main.js
+          diff -qr restored/world dist/baseline-72-clean
+          diff -qr --exclude=index.html --exclude=main.js --exclude=ugn-debug.js restored/world dist/baseline-72
+          git show "$REF71:world/js/main.js" | cmp - dist/world/js/main.js
+          git show "$REF71:world/js/main.js" | cmp - dist/baseline-71/js/main.js
           cp restored/index.html dist/index.html
           cp restored/recon.html dist/recon.html
           printf '%s\n' "$REF71" > dist/world/release.txt
@@ -222,6 +254,12 @@ jobs:
           grep -q ugn-baseline-debug.js /tmp/world.html
           curl --fail --silent --show-error "$base/baseline-71/js/ugn-baseline-debug.js" -o /tmp/ugn-baseline-debug.js
           node --check /tmp/ugn-baseline-debug.js
+          curl --fail --silent --show-error "$base/baseline-72/" -o /tmp/debug72.html
+          grep -q ugn-debug.js /tmp/debug72.html
+          curl --fail --silent --show-error "$base/baseline-72/js/main.js" -o /tmp/debug72-main.js
+          grep -q 'First scene rendering begins' /tmp/debug72-main.js
+          curl --fail --silent --show-error "$base/baseline-72/js/ugn-debug.js" -o /tmp/debug72.js
+          node --check /tmp/debug72.js
           curl --fail --silent --show-error "$base/baseline-71/release.txt" | grep -Fx 95436037cf12d5327dd29a950e94295f36bd29e7
           curl --fail --silent --show-error "$base/baseline-72/release.txt" | grep -Fx 7fe8d03a6cd51e24fed8d9335b5e76ca143d5221
           curl --fail --silent --show-error "$base/preview/release.txt" | grep -E "^[0-9a-f]{40}$"
