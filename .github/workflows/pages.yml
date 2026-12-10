@@ -120,6 +120,12 @@ jobs:
           git show "$STABLE_REF:world/js/main.js" | cmp - dist/world/js/main.js
           git show "$STABLE_REF:world/js/nyc-map.js" | cmp - dist/world/js/nyc-map.js
           python3 world/tools/ugn-recovery-release.py dist/world
+          cp world/js/ugn-debug.js dist/world/js/ugn-debug.js
+          python3 world/tools/ugn-instrument-release.py dist/world dist/preview
+          node --check dist/world/js/ugn-debug.js
+          node --input-type=module --check < dist/preview/js/main.js
+          grep -q ugn-debug.js dist/world/index.html
+          grep -q ugn-debug.js dist/preview/index.html
           node --input-type=module --check < dist/world/js/main.js
           node --input-type=module --check < dist/world/js/nyc-map.js
           grep -q ugn-recovery-player-state dist/world/js/main.js
@@ -182,6 +188,10 @@ jobs:
           curl --fail --silent --show-error "$base/world/release.txt" | grep -Fx 7fe8d03a6cd51e24fed8d9335b5e76ca143d5221
           curl --fail --silent --show-error "$base/world/js/main.js" -o /tmp/recovery-main.js
           grep -q ugn-recovery-player-state /tmp/recovery-main.js
+          grep -q UGNDebug /tmp/recovery-main.js
+          grep -q ugn-debug.js /tmp/world.html
+          curl --fail --silent --show-error "$base/world/js/ugn-debug.js" -o /tmp/ugn-debug.js
+          node --check /tmp/ugn-debug.js
           curl --fail --silent --show-error "$base/preview/release.txt" | grep -E "^[0-9a-f]{40}$"
 
   browser-gameplay:
