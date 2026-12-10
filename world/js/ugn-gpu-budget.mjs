@@ -33,9 +33,10 @@ export function estimateResources(root){
 export class TileBudget{
  constructor(profile){this.profile=profile;this.entries=new Map();}
  get bytes(){return [...this.entries.values()].reduce((a,b)=>a+b,0);}
- admits(id,r){
+ admits(id,r,replacing=null){
  if(r.bytes>this.profile.maxTileBytes||r.largestBuffer>this.profile.maxBufferBytes||r.maxTextureDimension>(this.profile.limits.maxTextureDimension2D||4096))return false;
- return this.bytes-(this.entries.get(id)||0)+r.bytes<=this.profile.tileBudgetBytes&&(this.entries.has(id)||this.entries.size<this.profile.maxTiles);
+ const victim=replacing!==null&&replacing!==id&&this.entries.has(replacing);
+ return this.bytes-(this.entries.get(id)||0)-(victim?this.entries.get(replacing):0)+r.bytes<=this.profile.tileBudgetBytes&&(this.entries.has(id)||this.entries.size-(victim?1:0)<this.profile.maxTiles);
  }
  reserve(id,r){if(!this.admits(id,r))return false;this.entries.set(id,r.bytes);return true;}
  release(id){this.entries.delete(id);}

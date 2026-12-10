@@ -69,7 +69,9 @@ export async function buildSurveyPilot(scene,boroughs,name,{profile=null}={}){
  // Only the outward-facing offset is needed; preserve courtyards and free detail budget.
  if((facadePositions.length+facadeColors.length+36)*4>facadeLimit)break facadeDetail;
  const x=wx-dz/len*.025*sign,z=wz+dx/len*.025*sign;
- facadePositions.push(x-ux,y-.72,z-uz,x+ux,y-.72,z+uz,x+ux,y+.72,z+uz,x-ux,y-.72,z-uz,x+ux,y+.72,z+uz,x-ux,y+.72,z-uz);
+ // Inferred commercial/residential window proportions; no extra geometry or material.
+ const halfHeight=tall?.92:(f===0?.83:.62+(style.seed%5)*.045);
+ facadePositions.push(x-ux,y-halfHeight,z-uz,x+ux,y-halfHeight,z+uz,x+ux,y+halfHeight,z+uz,x-ux,y-halfHeight,z-uz,x+ux,y+halfHeight,z+uz,x-ux,y+halfHeight,z-uz);
  wallColor.set(((f*13+j*7+i*3+style.seed)%11===0)?0x655f54:(b.height>=45?0x34464e:0x26343b));
  wallColor.multiplyScalar(.92+((style.seed+f*3+j*5)%9)*.02);
  for(let n=0;n<6;n++)facadeColors.push(wallColor.r,wallColor.g,wallColor.b);
@@ -160,7 +162,7 @@ export async function buildSurveyPilot(scene,boroughs,name,{profile=null}={}){
  let disposed=false,attached=false;
  function dispose(){
  if(disposed)return;disposed=true;
- for(const [mesh,i,original] of changes){mesh.setMatrixAt(i,original);mesh.instanceMatrix.needsUpdate=true;}
+ const dirty=new Set();for(const [mesh,i,original] of changes){mesh.setMatrixAt(i,original);dirty.add(mesh);}for(const mesh of dirty)mesh.instanceMatrix.needsUpdate=true;
  if(attached)scene.remove(group);
  const geometries=new Set(),materials=new Set(),textures=new Set();
  group.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.isInstancedMesh)o.dispose?.();for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m){materials.add(m);for(const t of Object.values(m))if(t?.isTexture)textures.add(t);}});
@@ -177,7 +179,7 @@ export async function buildSurveyPilot(scene,boroughs,name,{profile=null}={}){
  for(let i=0;i<mesh.count;i++){mesh.getMatrixAt(i,matrix);const p=matrix.elements;if(inside(toLonLat(p[12],p[14]),data.bounds))changes.push([mesh,i,matrix.clone()]);}
  });
  const zero=new THREE.Matrix4().makeScale(0.001,0.001,0.001);zero.setPosition(0,-10000,0);
- for(const [mesh,i] of changes){mesh.setMatrixAt(i,zero);mesh.instanceMatrix.needsUpdate=true;}
+ const dirty=new Set();for(const [mesh,i] of changes){mesh.setMatrixAt(i,zero);dirty.add(mesh);}for(const mesh of dirty)mesh.instanceMatrix.needsUpdate=true;
  scene.add(group);group.updateMatrixWorld(true);void addSignals();
  },setLOD(pos){if(detailMesh)detailMesh.visible=detailVisible(Math.hypot(pos.x-center.x,pos.y||0,pos.z-center.z),detailMesh.visible);},setExtinction(enabled){aftermath.visible=enabled;},dispose};
  }finally{for(const geo of geos)geo.dispose();}

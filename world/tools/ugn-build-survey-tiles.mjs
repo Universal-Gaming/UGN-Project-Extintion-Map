@@ -8,13 +8,16 @@ import {gzipSync,gunzipSync} from 'node:zlib';
 const out=process.argv[2]||'survey-tiles';
 await mkdir(out,{recursive:true});
 const tiles={},regions={},empty=[],unrenderable={};
-for(const [region,pilot] of Object.entries(PILOTS)){
+// Add real-data neighborhoods on the user's observed southern Brooklyn flight corridor.
+const neighborhoods={...PILOTS,brooklyn_south:{center:[-73.980,40.6595],radius:3},brooklyn_link:{center:[-73.980,40.6745],radius:2}};
+for(const [region,pilot] of Object.entries(neighborhoods)){
  const center=tileAt(...pilot.center);
  if(!center)throw Error('Missing tile for '+region);
  regions[region]=center.id;
- // Central tile first, then four rings of neighbors. Empty cells are recorded, not fabricated.
+ // Central tile first, then five rings for borough pilots and smaller targeted corridor neighborhoods.
  const candidates=[center];
- for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++)if(dx||dy){const t=tileAt(center.center[0]+dx*.004,center.center[1]+dy*.003);if(t)candidates.push(t);}
+ const radius=pilot.radius??5;
+ for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++)if(dx||dy){const t=tileAt(center.center[0]+dx*.004,center.center[1]+dy*.003);if(t)candidates.push(t);}
  for(const tile of candidates){
  if(tiles[tile.id]||empty.includes(tile.id)||Object.hasOwn(unrenderable,tile.id))continue;
  let raw,last;
@@ -34,7 +37,7 @@ for(const [region,pilot] of Object.entries(PILOTS)){
  console.log(JSON.stringify({region,tile:tile.id,...tiles[tile.id]}));
  }
 }
-const manifest={version:TILE_FORMAT,scope:'Five borough pilot neighborhoods and four adjacent tile rings; not citywide detailed coverage',emptyTiles:empty,unrenderableTiles:unrenderable,coordinateFrame:'UGN Manhattan-aligned metre frame',sources:{buildings:SOURCES.buildings.url,streets:SOURCES.streets.url},generated:new Date().toISOString(),regions,tiles};
+const manifest={version:TILE_FORMAT,scope:'Five borough pilot neighborhoods with five rings plus southern Brooklyn flight corridor; not citywide detailed coverage',emptyTiles:empty,unrenderableTiles:unrenderable,coordinateFrame:'UGN Manhattan-aligned metre frame',sources:{buildings:SOURCES.buildings.url,streets:SOURCES.streets.url},generated:new Date().toISOString(),regions,tiles};
 await writeFile(join(out,'manifest.tmp'),JSON.stringify(manifest,null,2));
 await rename(join(out,'manifest.tmp'),join(out,'manifest.json'));
 console.log('Validated representative tiles:',Object.keys(tiles).length,'Empty geographic tiles:',empty.length,'Unrenderable geographic tiles:',Object.keys(unrenderable).length);

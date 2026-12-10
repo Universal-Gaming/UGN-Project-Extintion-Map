@@ -49,6 +49,19 @@ Revision `21ffaee746e508d10adcfeab7a1a5b45a7d76e1d`, [archived preview](https://
 
 Control ended at (-3870.813, 0.25, -1593.553), wide at (-0.522, 0, 1024.726), compact at (615.025, 0, 474.984), Brooklyn at (4305.076, 40.398656, 9788.467). Different locations/modes invalidate a batching or shadow winner. Highest measured session average 71.60 FPS, not instantaneous peak. Brooklyn ground 40.148599 m, clearance 0.250057 m validates terrain correction in that sample. Streaming: 77 requests, 74 attachments, 71 evictions, 2 empty-cell failures, 1 in flight, 3 active live tiles, 3251592 estimated bytes, latest preparation 29 ms, maximum submitted-frame interval 570 ms. WGSL builders/literals 161/48927 for first three, 95/30420 for Brooklyn. 226 populated tiles and 19 empty cells; 21579 building and 7748 street records (overlap possible). 262/262 regression tests; hosted Chromium/WebKit failed with device errors; Windows runners had no adapters. No universal gameplay verification or release promotion.
 
+## Build #138 — Fixed-camera and Brooklyn checkpoint
+
+Revision `ddafa7d1e47f5751aa80c3e4019f82b29cd7c6f1`, [archived preview](https://universal-gaming.github.io/UGN-Project-Extintion-Map/preview-ddafa7d1e47f5751aa80c3e4019f82b29cd7c6f1/?graphics=high&debug=1), workflow 48519774490. Four matching revision reports on Firefox 162 / Windows / RTX 4060 Laptop GPU, 3399 × 1307, high graphics, lazy warmup. All have zero reported GPU errors. Midtown camera position (-11.02, 2.4985060973187303, 186.4325967519516), look (-11.02, 3.32, 176.95), person at (-11.02, 0.22, 182.15) identical across first three reports; traffic remains dynamic. FPS values are rolling 600-frame averages, not universal results.
+
+| Session | Startup s | Heartbeat gap s | FPS | Frame p50/p95/p99/max ms | CPU p50/p95/p99 ms | Last-frame draws / triangles | Renderer bytes |
+|---|---:|---:|---:|---|---|---|---:|
+| Control 1000/500 | 20.329 | 14.030 | 42.164 | 30/40/40.02/50 | 16/18/23 | 1408 / 5067969 | 510827032 |
+| Wide 1500/500 | 19.708 | 14.736 | 45.214 | 30/30.02/40/50 | 16/17/22 | 1328 / 5084304 | 510885832 |
+| Compact 1000/250 | 20.616 | 14.507 | 34.601 | 30/40/170/210.02 | 19/21/25 | 1507 / 4947425 | 510095752 |
+| Brooklyn helicopter | 10.014 | 4.174 | 66.665 | 10/20/50/219.98 | 5/6/10 | 87 / 195772 | 584188729 |
+
+Wide batching improved this one fixed-camera FPS comparison by 7.23%, with 5.68% fewer last-frame draws, but needs repeat and moving tests. Keep default 1000 m static batches, 500 m shadow cells; wide remains opt-in. Brooklyn ended at (5116.953421, 252.724159, 9106.809973), sampled ground 49.766727 m. 70 requests and attachments, 61 evictions, 9 resident live tiles, zero failed/deferred/discarded/empty requests, 22935912 estimated bytes against 201326592 budget, last preparation 580 ms. Known-empty cache not exercised. Compared to #136 Brooklyn, observed max interval 220 vs 570 ms and FPS 66.67 vs 50.50, but flight paths and altitude differ. WGSL builders/literals 173/52960 Midtown, 95/30420 Brooklyn. 356 populated, 42 empty, 1 unrenderable cell; 34923 building and 11020 street records including overlaps; 264/264 unit tests. Deployment and archive checks passed; hosted gameplay jobs failed. Preserve exact #138 archive and all earlier checkpoints. Do not promote over #71.
+
 ## Standards and actual limits
 
 W3C WebGPU Candidate Recommendation Draft 2026-11-16, sections 3.6.2, 4.2, 5–15 and 25: https://www.w3.org/TR/2026/CRD-webgpu-20261116/ (living URL https://www.w3.org/TR/webgpu/).
