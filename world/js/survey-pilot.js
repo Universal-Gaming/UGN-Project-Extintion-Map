@@ -1,11 +1,14 @@
 import * as THREE from 'three/webgpu';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {loadPilot,loadTile,toWorld,toLonLat,inside} from './nyc-survey.mjs';
+import {loadPilot,loadTile,toWorld,toLonLat,inside,ownedTileData} from './nyc-survey.mjs';
 // Opt-in survey preview; normal world unchanged on data/geometry failure.
 export async function buildSurveyPilot(scene,boroughs,name){
- const data=typeof name==='string'?await loadPilot(name):await loadTile(name);
+ const raw=typeof name==='string'?await loadPilot(name):await loadTile(name);
+ const data=typeof name==='string'?raw:ownedTileData(raw,name);
  const group=new THREE.Group();group.name='UGNSurveyPilot';
  const geos=[],colliders=[],roadPositions=[],sidewalkPositions=[],labels=new Set();
+ const facadePositions=[],facadeColors=[];
+ const wallColor=new THREE.Color();
  try{
  for(const b of data.buildings)for(const polygon of b.polygons){
  const {outer,holes}=polygon;
@@ -13,12 +16,32 @@ export async function buildSurveyPilot(scene,boroughs,name){
  for(const h of holes)shape.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(p.x,-p.z))));
  const g=new THREE.ExtrudeGeometry(shape,{depth:b.height,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);
  geos.push(g);
+ // Inferred architectural detailing: deterministic windows following actual footprint edges.
+ const floorCount=Math.min(60,Math.max(0,Math.floor((b.height-1)/3.25)));
+ for(const ring of [outer,...holes])for(let i=0;i<ring.length;i++){
+ const a=ring[i],q=ring[(i+1)%ring.length],dx=q.x-a.x,dz=q.z-a.z,len=Math.hypot(dx,dz);
+ if(len<3)continue;
+ const bays=Math.min(40,Math.floor(len/2.7));
+ for(let f=0;f<floorCount;f++)for(let j=0;j<bays;j++){
+ const k=(j+.5)/bays,wx=a.x+dx*k,wz=a.z+dz*k,y=1.6+f*3.25;
+ if(y+1.05>b.height)continue;
+ const ux=dx/len*.65,uz=dz/len*.65;
+ // Draw both face offsets; the building's opaque walls occlude the interior one.
+ for(const sign of [-1,1]){
+ const x=wx-dz/len*.025*sign,z=wz+dx/len*.025*sign;
+ facadePositions.push(x-ux,y-.72,z-uz,x+ux,y-.72,z+uz,x+ux,y+.72,z+uz,x-ux,y-.72,z-uz,x+ux,y+.72,z+uz,x-ux,y+.72,z-uz);
+ wallColor.set(((f*13+j*7+i*3)%11===0)?0x655f54:0x26343b);
+ for(let n=0;n<6;n++)facadeColors.push(wallColor.r,wallColor.g,wallColor.b);
+ }
+ }
+ }
  const xs=outer.map(p=>p.x),zs=outer.map(p=>p.z);
  colliders.push({minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs),minY:0,maxY:b.height,polygon});
  }
  if(geos.length){const merged=mergeGeometries(geos,false);if(!merged)throw Error('Cannot merge surveyed footprints');
  const mat=new THREE.MeshStandardMaterial({color:0x817c75,roughness:0.9});
  group.add(new THREE.Mesh(merged,mat));}
+ if(facadePositions.length){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(facadePositions,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(facadeColors,3));group.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}))); }
  // Surveyed centerlines and widths, rendered as flat surface ribbons. Elevated roads need terrain/bridge integration first.
  function strip(target,a,b,lo,hi,y){
  const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);if(len<0.01)return;
