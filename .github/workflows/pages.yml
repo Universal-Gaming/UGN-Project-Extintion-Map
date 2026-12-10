@@ -68,6 +68,8 @@ jobs:
           PY
           node --check /tmp/recon-check.js
           node --check world/js/nyc-survey.mjs
+          node --input-type=module --check < world/js/nyc-map.js
+          node --check world/tools/ugn-citywide-streets.mjs
           node --input-type=module --check < world/js/survey-pilot.js
           node --input-type=module --check < world/js/survey-stream.js
           node --test world/tests/*.test.cjs
@@ -78,6 +80,19 @@ jobs:
           cp -r world/js world/css world/index.html world/LICENSE world/README.md world/UGN-UPSTREAM.txt dist/world/
           touch dist/.nojekyll
           du -sh dist
+      - uses: actions/cache@v4
+        with:
+          path: .ugn-citywide-cache
+          key: citywide-streets-v1-${{ hashFiles('world/tools/ugn-citywide-streets.mjs', 'world/js/nyc-survey.mjs') }}
+      - name: Generate and validate full NYC navigation dataset
+        timeout-minutes: 20
+        run: |
+          mkdir -p .ugn-citywide-cache
+          if [ ! -s .ugn-citywide-cache/citywide-streets.json.gz ]; then
+            node world/tools/ugn-citywide-streets.mjs .ugn-citywide-cache/citywide-streets.json.gz
+          fi
+          gzip -t .ugn-citywide-cache/citywide-streets.json.gz
+          cp .ugn-citywide-cache/citywide-streets.json.gz dist/world/js/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -121,3 +136,5 @@ jobs:
           grep -q 'Project: Extinction' /tmp/world.html
           curl --fail --silent --show-error "$base/world/js/survey-stream.js" -o /tmp/survey-stream.js
           grep -q createSurveyStream /tmp/survey-stream.js
+          curl --fail --silent --show-error "$base/world/js/citywide-streets.json.gz" -o /tmp/citywide-streets.json.gz
+          gzip -t /tmp/citywide-streets.json.gz
