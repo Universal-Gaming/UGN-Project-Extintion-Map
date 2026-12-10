@@ -23,4 +23,22 @@ for arg in sys.argv[1:]:
     s=s.replace("document.documentElement.dataset.ugnWorldReady='true';","document.documentElement.dataset.ugnWorldReady='true';\n        window.UGNDebug?.log('gpu','First frame ready; overlay dismissed');")
     # Expose first callback entry separately from synchronous render submission.
     replace('renderer.setAnimationLoop((now) => {','renderer.setAnimationLoop((now) => {\n    if(!window.UGNDebugFirstTick){window.UGNDebugFirstTick=true;window.UGNDebug?.log("gpu","Animation loop first callback");}')
+    # Reduced rendering uses the standard per-light shader path, not clustered lighting.
+    # Keep a fixed small light set so pipeline layouts are stable across frames and browsers.
+    replace('  scene.updateMatrixWorld(true);', '''  if(reducedGraphics){
+    let retained=0,disabled=0;
+    for(const name of ['StoreClusteredLights','StreetClusteredLights']){
+      const root=scene.getObjectByName(name);if(!root)continue;
+      let spots=0,points=0;
+      root.traverse(o=>{
+        if(o.isSpotLight){o.visible=spots++<4;}
+        else if(o.isPointLight){o.visible=points++<4;}
+        else return;
+        if(o.visible)retained++;else disabled++;
+      });
+    }
+    window.UGNDebug?.log('gpu','Reduced lighting pool',JSON.stringify({retained,disabled}));
+    console.info('UGN reduced lighting pool',{retained,disabled});
+  }
+  scene.updateMatrixWorld(true);''')
     path.write_text(s)
