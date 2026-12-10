@@ -6,6 +6,7 @@ const { loadModule } = require('./helpers/module.cjs');
 
 const source = readFileSync(join(__dirname, '../js/controllers.js'), 'utf8');
 const polygonCollision = loadModule(readFileSync(join(__dirname, '../js/building-collision.js'), 'utf8'));
+const renderExperiment = loadModule(readFileSync(join(__dirname, '../js/ugn-render-experiment.mjs'), 'utf8'));
 
 function eventTarget() {
   const listeners = new Map();
@@ -39,6 +40,7 @@ function keyboardHarness(nyc = {}) {
       './pedestrians.js': {},
       './vehicle-lights.js': {},
       './landmarks.js': {},
+      './ugn-render-experiment.mjs': renderExperiment,
       './building-collision.js': polygonCollision
     }
   });
@@ -829,4 +831,23 @@ test('cyclist braking stops briskly, pauses at zero before reversing, and suppor
   blocked.controller.keys.forward = true;
   for (let i = 0; i < 120; i++) blocked.controller.updateCyclist(1 / 60);
   assert.ok(blocked.cyclist.speed < 0.05, `wall-blocked cyclist clamps phantom speed (got ${blocked.cyclist.speed})`);
+});
+
+
+test('helicopter landing respects surveyed elevation and clears downward velocity', () => {
+  const { controller } = keyboardHarness();
+  const h = { position: { x: 10, y: 0.25, z: 20 }, heading: 0, speed: 0,
+    verticalSpeed: -3, pitchAngle: 0, rollAngle: 0,
+    tiltPivot: { rotation: { x: 0, z: 0 }, position: { y: 0 } } };
+  controller.entities = { helicopter: h };
+  controller.getGroundHeight = () => 17.598908390486248;
+  controller.resolveHorizontalCollision = () => {};
+  const collisions = [];
+  controller.reportCollision = (...args) => collisions.push(args);
+  controller.updateHelicopter(0.1, 0);
+  assert.equal(h.position.y, 17.848908390486248);
+  assert.equal(h.verticalSpeed, 0);
+  assert.equal(collisions.length, 1);
+  controller.updateHelicopter(0.1, 0);
+  assert.equal(collisions.length, 1, 'resting on surveyed ground is not a repeated impact');
 });
