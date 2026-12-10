@@ -217,7 +217,7 @@ function loadCitywideRoads() {
       for(let i=0;i<flat.length;i+=2)pts.push({x:flat[i],z:flat[i+1]});
       if(pts.length<2)continue;
       (width>=18?major:minor).line(pts);
-      if(name){const a=pts[0],b=pts.at(-1);labels.push({name,x:(a.x+b.x)/2,z:(a.z+b.z)/2});}
+      if(name){for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],len=Math.hypot(b.x-a.x,b.z-a.z);if(len<15)continue;let ang=Math.atan2(b.z-a.z,b.x-a.x);if(ang>Math.PI/2)ang-=Math.PI;if(ang< -Math.PI/2)ang+=Math.PI;labels.push({text:name,lower:name.toLowerCase(),major:width>=18,a:{x:(a.x+b.x)/2,z:(a.z+b.z)/2,ang,len}});}}
     }
     citywideRoads={minor,major,labels,count:data.sourceCount};
     citywideVersion++;
@@ -929,6 +929,16 @@ class NYCMapSystem {
         if (a.len < need || a.x < minX || a.x > maxX || a.z < minZ || a.z > maxZ) continue;
         const d = Math.hypot(a.x - v.cx, a.z - v.cz) * s;
         cands.push({ l, a, width, hit, score: (hit ? 1e6 : 0) + (l.highway ? 3000 : 0) + (l.major ? 2000 : 0) + Math.min(a.len * s, 400) - d * 0.5 });
+      }
+    }
+    if(citywideRoads && s>=0.10){
+      for(const l of citywideRoads.labels){
+        const a=l.a;if(a.x<minX||a.x>maxX||a.z<minZ||a.z>maxZ)continue;
+        const hit=q.length>0&&l.lower.includes(q);
+        if(majorOnly&&!l.major&&!hit)continue;
+        const width=this.textWidth(ctx,l.text);
+        if(a.len*s<width+14)continue;
+        cands.push({l,a,width,hit,score:(hit?1e6:0)+(l.major?1800:0)+Math.min(a.len*s,400)-Math.hypot(a.x-v.cx,a.z-v.cz)*s*.5});
       }
     }
     cands.sort((a, b) => b.score - a.score);
