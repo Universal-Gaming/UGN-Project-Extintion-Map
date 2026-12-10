@@ -5,7 +5,10 @@ export const SOURCES = Object.freeze({
 });
 export const PILOTS=Object.freeze({
  brooklyn:{center:[-73.985,40.6915],bounds:[-73.987,40.690,-73.983,40.693]},
- queens:{center:[-73.9435,40.747],bounds:[-73.9455,40.7455,-73.9415,40.7485]}
+ queens:{center:[-73.9435,40.747],bounds:[-73.9455,40.7455,-73.9415,40.7485]},
+ bronx:{center:[-73.925,40.826],bounds:[-73.927,40.8245,-73.923,40.8275]},
+ staten:{center:[-74.076,40.636],bounds:[-74.078,40.6345,-74.074,40.6375]},
+ manhattan:{center:[-73.938,40.852],bounds:[-73.940,40.8505,-73.936,40.8535]}
 });
 // Same published affine world frame as boroughs.js LL().
 export function toWorld(lon,lat){
@@ -68,15 +71,29 @@ export function normalizeStreets(features){
  return lines.filter(line=>line.length>=2&&line.every(pt=>pt.slice(0,2).every(Number.isFinite))).map(line=>({id:p.PHYSICALID??p.OBJECTID,name:p.FULL_STREE||p.ST_LABEL||p.ST_NAME||null,width:feet(p.ST_WIDTH),direction:p.TRAFDIR??null,roadType:p.RW_TYPE??null,levels:[p.FRM_LVL_CO??null,p.TO_LVL_CO??null],points:line.map(pt=>toWorld(...pt.slice(0,2)))}));
  });
 }
+// Cache only complete normalized tiles, never failed or partial requests.
+// Browser cache storage is optional; tests and private browsing still work.
+const CACHE_NAME='ugn-nyc-survey-v2';
+const MAX_AGE=7*24*60*60*1000;
+async function openCache(){try{return typeof caches==='undefined'?null:await caches.open(CACHE_NAME);}catch{return null;}}
+async function cachedPilot(name,fetcher,load){
+ if(fetcher!==globalThis.fetch)return load();
+ const store=await openCache();
+ const key=new URL('./survey-cache/'+name+'.json',import.meta.url).href;
+ try{const entry=await store?.match(key);if(entry){const value=await entry.json();if(Date.now()-value.saved<MAX_AGE&&value.data?.buildings?.length&&value.data?.streets?.length)return value.data;await store.delete(key);}}catch{}
+ const data=await load();
+ try{await store?.put(key,new Response(JSON.stringify({saved:Date.now(),data}),{headers:{'Content-Type':'application/json'}}));}catch{}
+ return data;
+}
 const cache=new Map();
 export async function loadPilot(name,fetcher=fetch){
  if(!Object.hasOwn(PILOTS,name))throw Error('Unknown pilot');
  if(cache.has(name))return cache.get(name);
  const {bounds,center}=PILOTS[name];
- const pending=Promise.all([fetchFeatures(SOURCES.buildings,bounds,fetcher),fetchFeatures(SOURCES.streets,bounds,fetcher)]).then(([b,s])=>{
+ const pending=cachedPilot(name,fetcher,()=>Promise.all([fetchFeatures(SOURCES.buildings,bounds,fetcher),fetchFeatures(SOURCES.streets,bounds,fetcher)]).then(([b,s])=>{
  const result={...normalizeBuildings(b),streets:normalizeStreets(s),bounds,center,sourceCounts:{buildings:b.length,streets:s.length}};
  if(!result.buildings.length||!result.streets.length)throw Error('Empty GIS pilot');
  return result;
- }).catch(e=>{cache.delete(name);throw e;});
+ })).catch(e=>{cache.delete(name);throw e;});
  cache.set(name,pending);return pending;
 }
