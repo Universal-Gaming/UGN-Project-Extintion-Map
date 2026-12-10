@@ -19,9 +19,7 @@ s=replace(s,"  const diagnosticsEnabled=new URLSearchParams(location.search).has
   const playerSaveKey=recovery?'ugn-recovery-player-state':'nyc-player-state';
   let terrainSettled=!recovery;
   let firstFrameReady=false;""")
-s=replace(s,"    url.searchParams.set('graphics','low');","    url.searchParams.set('graphics','low');") if False else s
 s=replace(s,"const url=new URL(location.href);url.searchParams.set('graphics','low');","const url=new URL(location.href);url.searchParams.set('graphics','low');url.searchParams.set('fresh','1');url.searchParams.delete('survey');")
-s=replace(s,"  if(loadingOverlay)","  if(loadingOverlay)") if False else s
 s=replace(s,"  try {\n    const {loadTerrain} = await import('./nyc-terrain.mjs');",
 """  async function acquireTerrain(){
   try {
@@ -37,7 +35,7 @@ s=replace(s,"const saved = JSON.parse(localStorage.getItem('nyc-player-state'));
 s=replace(s,"localStorage.setItem('nyc-player-state',","localStorage.setItem(playerSaveKey,")
 s=replace(s,"setupSceneCulling(scene, cullingRoots, lightingSystem.sunLight.shadow);","setupSceneCulling(scene, cullingRoots, recovery?null:lightingSystem.sunLight.shadow);")
 s=replace(s,"    allBlocks: cityBlocks.allBlocks,","    allBlocks: cityBlocks.allBlocks,\n    deferCitywideRoads: recovery,")
-s=replace(s,"    if(gpuLost)return;","    if(gpuLost||(recovery&&warmedUp&&!firstFrameReady))return;")
+s=replace(s,"    if(gpuLost)return;\n    const rawDt","    if(gpuLost||(recovery&&warmedUp&&!firstFrameReady))return;\n    const rawDt")
 s=replace(s,"if (surveyStream) {surveyStream.setExtinction","if (surveyStream && (!recovery||(firstFrameReady&&terrainSettled))) {surveyStream.setExtinction")
 s=replace(s,"if (warmedUp) updateSceneCulling(cameraSystem.camera.position);","if (warmedUp||recovery) updateSceneCulling(cameraSystem.camera.position);")
 s=replace(s,"for (const root of dynamicRoots) root.updateMatrixWorld();","for (const root of dynamicRoots) root?.updateMatrixWorld();")
