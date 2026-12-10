@@ -1,0 +1,79 @@
+name: Extinction World Explorer
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: extinction-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import pinned upstream source
+        if: ${{ hashFiles('world/LICENSE') == '' }}
+        uses: actions/checkout@v4
+        with:
+          repository: mrdoob/slop-newyork
+          ref: c6426ce6d943a8309edc36e78bcecfc77fe35495
+          path: upstream-import
+          persist-credentials: false
+      - name: Vendor and brand original engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f world/LICENSE ]; then
+            mkdir -p world
+            rsync -a --exclude=.git --exclude=.github upstream-import/ world/
+            rm -rf upstream-import
+            python3 - <<'PY'
+          from pathlib import Path
+          p = Path('world/index.html')
+          s = p.read_text()
+          assert '<title>Slop New York</title>' in s
+          s = s.replace('<title>Slop New York</title>', '<title>Project: Extinction | UGN City Explorer</title>', 1)
+          s = s.replace('</head>', '<link rel="stylesheet" href="./css/extinction.css">\n</head>', 1)
+          s = s.replace('</body>', '<a class="ugn-exit" href="../">UGN / EXTINCTION · EXIT</a>\n</body>', 1)
+          p.write_text(s)
+          Path('world/css/extinction.css').write_text('.ugn-exit{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:10000;background:#12151be8;border:1px solid #ad514b;color:#ffe0db!important;padding:7px 12px;text-decoration:none;font:700 10px system-ui;letter-spacing:.08em;border-radius:4px}.ugn-exit:focus-visible{outline:2px solid white}')
+          Path('world/UGN-UPSTREAM.txt').write_text('Upstream: https://github.com/mrdoob/slop-newyork\nCommit: c6426ce6d943a8309edc36e78bcecfc77fe35495\nMIT code license; original data and dependency licenses remain applicable.\nUGN changes: page title and return navigation.\n')
+          PY
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -f world
+            git commit -m "Import pinned Slop New York source and UGN explorer branding"
+            git push origin HEAD:main
+          fi
+      - name: Validate runtime files and data
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in index.html world/index.html world/LICENSE world/js/main.js world/js/building-geodata.bin.gz world/js/tree-geodata.bin.gz world/css/extinction.css; do test -s "$f"; done
+          gzip -t world/js/building-geodata.bin.gz world/js/tree-geodata.bin.gz
+          node --test world/tests/*.test.cjs
+      - name: Assemble Pages artifact
+        run: |
+          mkdir -p dist/world
+          cp index.html dist/
+          cp -r world/js world/css world/index.html world/LICENSE world/README.md world/UGN-UPSTREAM.txt dist/world/
+          touch dist/.nojekyll
+          du -sh dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
