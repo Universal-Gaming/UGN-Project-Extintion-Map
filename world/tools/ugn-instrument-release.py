@@ -26,19 +26,26 @@ for arg in sys.argv[1:]:
     # Reduced rendering uses the standard per-light shader path, not clustered lighting.
     # Keep a fixed small light set so pipeline layouts are stable across frames and browsers.
     replace('  scene.updateMatrixWorld(true);', '''  if(reducedGraphics){
-    let retained=0,disabled=0;
-    for(const name of ['StoreClusteredLights','StreetClusteredLights']){
-      const root=scene.getObjectByName(name);if(!root)continue;
-      let spots=0,points=0;
-      root.traverse(o=>{
-        if(o.isSpotLight){o.visible=spots++<4;}
-        else if(o.isPointLight){o.visible=points++<4;}
-        else return;
-        if(o.visible)retained++;else disabled++;
-      });
-    }
-    window.UGNDebug?.log('gpu','Reduced lighting pool',JSON.stringify({retained,disabled}));
-    console.info('UGN reduced lighting pool',{retained,disabled});
+    // The non-clustered backend expands lights into individual shader uniforms.
+    // Disable all local lights for the first compatibility pass, including traffic
+    // and highway headlights. Sun, sky, emissive surfaces and models remain intact.
+    let disabled=0;const types={};
+    scene.traverse(o=>{
+      if(!o.isLight||(!o.isPointLight&&!o.isSpotLight&&!o.isRectAreaLight))return;
+      o.visible=false;
+      disabled++;types[o.type]=(types[o.type]||0)+1;
+    });
+    window.UGNDebug?.log('gpu','Reduced lighting pool (all local lights)',JSON.stringify({disabled,types}));
+    console.warn('UGN reduced lighting pool: '+JSON.stringify({disabled,types}));
   }
   scene.updateMatrixWorld(true);''')
+    # Keep the compatibility light set fixed even if simulation changes light visibility.
+    s=s.replace('    renderPipeline.render();','''    if(reducedGraphics){
+      scene.traverse(o=>{if(o.isPointLight||o.isSpotLight||o.isRectAreaLight)o.visible=false;});
+    }
+    renderPipeline.render();''')
+    # Report the actual visible scene workload at the first render boundary.
+    s=s.replace('window.UGNDebug?.log("gpu","renderPipeline.render entered");','''let meshes=0,instances=0,lights=0;
+      scene.traverseVisible(o=>{if(o.isMesh)meshes++;if(o.isInstancedMesh)instances+=o.count;if(o.isLight)lights++;});
+      window.UGNDebug?.log("gpu","renderPipeline.render entered",JSON.stringify({meshes,instances,lights}));''')
     path.write_text(s)
