@@ -25,7 +25,7 @@ export function createSurveyStream(scene,boroughs,controller,{name,initial,profi
  }catch(error){retry.set(tile.id,performance.now()+60000);report('Some NYC survey tiles unavailable; original scenery retained.');console.warn('Survey stream',error);}
  finally{busy=false;}
  }
- return {stats(){return {tiles:active.size,estimatedBytes:budget.bytes,limitBytes:profile.tileBudgetBytes};},updateLOD(pos){for(const v of active.values())v.setLOD?.(pos);},setExtinction(value){if(value===extinction)return;extinction=value;for(const v of active.values())v.setExtinction?.(value);},groundAt(x,z){const ll=toLonLat(x,z);for(const v of active.values())if(inside(ll,v.data.bounds))return v.groundAt(x,z);return null;},update(pos,now,look=null){
+ return {stats(){return {tiles:active.size,offlineTiles:[...active.values()].filter(v=>v.source==='offline').length,estimatedBytes:budget.bytes,limitBytes:profile.tileBudgetBytes};},updateLOD(pos){for(const v of active.values())v.setLOD?.(pos);},setExtinction(value){if(value===extinction)return;extinction=value;for(const v of active.values())v.setExtinction?.(value);},groundAt(x,z){const ll=toLonLat(x,z);for(const v of active.values())if(inside(ll,v.data.bounds))return v.groundAt(x,z);return null;},update(pos,now,look=null){
  if(now<next)return;next=now+1000;
  const wanted=new Map(selectSurveyTiles(pos,isOuter,{look,limit:profile.maxTiles}).map(tile=>[tile.id,tile]));
  desired=wanted;
