@@ -754,7 +754,7 @@ async function initApp() {
     gamepadControls.update(dt);
     controllerManager.update(dt, elapsed, cameraSystem.initialized ? cameraSystem.currentPos : null);
     cameraSystem.update(dt, elapsed);
-    if (firstFrameReady && terrainSettled && surveyStream) {surveyStream.setExtinction(lightingSystem.activePresetId==='extinction');surveyStream.update(controllerManager.getActiveEntity().position,now);}
+    if (firstFrameReady && terrainSettled && surveyStream) {surveyStream.setExtinction(lightingSystem.activePresetId==='extinction');const look=cameraSystem.currentLookAt,eye=cameraSystem.currentPos,dx=look.x-eye.x,dz=look.z-eye.z,len=Math.hypot(dx,dz)||1;surveyStream.update(controllerManager.getActiveEntity().position,now,{x:dx/len,z:dz/len});}
     streetDetails.signalClock.value = elapsed;
     trafficSystem.update(
       dt,
