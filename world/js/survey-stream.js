@@ -2,7 +2,7 @@ import {tileAt,toLonLat,toWorld,inside} from './nyc-survey.mjs';
 import {buildSurveyPilot} from './survey-pilot.js';
 // Citywide opt-in/default streaming: at most nine nearby outer-borough tiles, one request in flight.
 export function createSurveyStream(scene,boroughs,controller,{name,initial,report=()=>{}}){
- const active=new Map(),retry=new Map();let busy=false,next=0,desired=new Map();
+ const active=new Map(),retry=new Map();let busy=false,next=0,desired=new Map(),extinction=false;
  if(initial)active.set(name,initial);
  function remove(id,value){
  const gone=new Set(value.colliders),list=controller.colliders;
@@ -15,12 +15,12 @@ export function createSurveyStream(scene,boroughs,controller,{name,initial,repor
  try{
  const value=await buildSurveyPilot(scene,boroughs,tile);
  if(!desired.has(tile.id)){value.dispose();return;}
- controller.colliders.push(...value.colliders);controller._colliderCells=null;active.set(tile.id,value);
+ controller.colliders.push(...value.colliders);controller._colliderCells=null;active.set(tile.id,value);value.setExtinction?.(extinction);
  report('NYC survey · '+active.size+' nearby tiles · '+[...active.values()].reduce((n,v)=>n+v.colliders.length,0)+' building polygons · '+(boroughs.surveyTerrain?'survey elevation preview':'flat terrain'));
  }catch(error){retry.set(tile.id,performance.now()+60000);report('Some NYC survey tiles unavailable; original scenery retained.');console.warn('Survey stream',error);}
  finally{busy=false;}
  }
- return {groundAt(x,z){const ll=toLonLat(x,z);for(const v of active.values())if(inside(ll,v.data.bounds))return v.groundAt(x,z);return null;},update(pos,now){
+ return {setExtinction(value){if(value===extinction)return;extinction=value;for(const v of active.values())v.setExtinction?.(value);},groundAt(x,z){const ll=toLonLat(x,z);for(const v of active.values())if(inside(ll,v.data.bounds))return v.groundAt(x,z);return null;},update(pos,now){
  if(now<next)return;next=now+1000;
  const [lon,lat]=toLonLat(pos.x,pos.z),center=tileAt(lon,lat);
  const wanted=new Map();
