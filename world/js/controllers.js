@@ -353,6 +353,7 @@ class ThirdPersonControllerManager {
     const altitude = heli ? Math.max(0.25, Math.min(380, savedAltitude ?? Math.max(92, ent.position.y))) : 0;
     const destination = this.findTeleportPosition(x, z, heading, altitude);
     if (destination) {
+      ent._ugnLastLand = this.citywideLand?.(destination.x,destination.z) ? {x:destination.x,z:destination.z} : null;
       ent.position.x = destination.x;
       ent.position.z = destination.z;
       ent.heading = heading;
@@ -421,6 +422,9 @@ class ThirdPersonControllerManager {
     const cameraBack = Math.cos(0.09) * entity.chaseDistance;
     const cameraUp = entity.chaseHeight + Math.sin(0.09) * entity.chaseDistance * 0.85;
     const clampPoint = (px, pz) => {
+      if (this.citywideBounds && heli) { const b=this.citywideBounds; return {x:Math.max(b.minX,Math.min(b.maxX,px)),z:Math.max(b.minZ,Math.min(b.maxZ,pz))}; }
+      if (this.citywideLand?.(px,pz)) return {x:px,z:pz};
+      if (this.citywideLand?.(x,z)) return null;
       pz = Math.max(ISLAND_BOUNDS.minZ + (heli ? -6000 : 30), Math.min(ISLAND_BOUNDS.maxZ + margin, pz));
       px = Math.max(ISLAND_BOUNDS.minX - margin, Math.min(ISLAND_BOUNDS.maxX + margin, px));
       if (!heli && getIslandBoundsAtZ) {
@@ -943,6 +947,18 @@ class ThirdPersonControllerManager {
     const mode = entity?.type || this.activeMode;
     const heli = mode === 'helicopter';
     const m = heli ? 6000 : 0;
+    const outer = this.citywideLand?.(pos.x,pos.z);
+    const last = entity?._ugnLastLand;
+    const wide = this.citywideBounds;
+    if (heli && wide) {
+      pos.x=Math.max(wide.minX,Math.min(wide.maxX,pos.x));
+      pos.z=Math.max(wide.minZ,Math.min(wide.maxZ,pos.z));
+    } else if (outer) {
+      if(entity)entity._ugnLastLand={x:pos.x,z:pos.z};
+    } else if (last && this.citywideLand?.(last.x,last.z)) {
+      pos.x=last.x;pos.z=last.z;
+      if(carEntity)carEntity.speed=0;
+    } else {
     pos.x = Math.max(ISLAND_BOUNDS.minX - m, Math.min(ISLAND_BOUNDS.maxX + m, pos.x));
     pos.z = Math.max(ISLAND_BOUNDS.minZ + (heli ? -6000 : 30), Math.min(ISLAND_BOUNDS.maxZ + m, pos.z));
     if (!heli && getIslandBoundsAtZ) {
@@ -958,6 +974,7 @@ class ThirdPersonControllerManager {
       }
     }
 
+    }
     const body = collisionBody(mode, radius, carEntity ? carEntity.heading : 0);
     const { sin: sinH, cos: cosH, extX, extZ } = body;
     const contact = this._buildingContact ??= { nx: 0, nz: 0, depth: 0 };
