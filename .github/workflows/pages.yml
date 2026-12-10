@@ -67,6 +67,8 @@ jobs:
           assert 'TIME_PRESETS.extinction' in Path('world/js/lighting.js').read_text()
           PY
           node --check /tmp/recon-check.js
+          node --check world/js/nyc-survey.mjs
+          node --input-type=module --check < world/js/survey-pilot.js
           node --test world/tests/*.test.cjs
       - name: Assemble Pages artifact
         run: |
