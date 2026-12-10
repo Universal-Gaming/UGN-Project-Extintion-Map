@@ -2,6 +2,7 @@ import * as THREE from 'three/webgpu';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {loadPilot,loadTile,toWorld,toLonLat,inside,ownedTileData} from './nyc-survey.mjs';
 import {terrainPatch} from './nyc-terrain.mjs';
+import {loadSignalLocations,signalsInTile} from './nyc-signals.mjs';
 // Opt-in survey preview; normal world unchanged on data/geometry failure.
 export async function buildSurveyPilot(scene,boroughs,name){
  const raw=typeof name==='string'?await loadPilot(name):await loadTile(name);
@@ -13,7 +14,8 @@ export async function buildSurveyPilot(scene,boroughs,name){
  if(boroughs.surveyTerrain){const patch=terrainPatch({bounds:data.bounds},groundAt,isLand,16);if(patch.indices.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(patch.points.flatMap(p=>[p.x,p.y??0,p.z]),3));g.setIndex(patch.indices);g.computeVertexNormals();group.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x52544b,roughness:1,side:THREE.DoubleSide})));}}
  const geos=[],colliders=[],roadPositions=[],sidewalkPositions=[],labels=new Set();
  const facadePositions=[],facadeColors=[];
- const lampPoles=[],lampHeads=[],bins=[],markings=[];
+ const lampPoles=[],lampHeads=[],bins=[],markings=[],signalPoles=[],signalHeads=[],debris=[];
+ const aftermath=new THREE.Group();aftermath.name='ExtinctionDebris';aftermath.visible=false;group.add(aftermath);
  const wallColor=new THREE.Color();
  try{
  for(const b of data.buildings)for(const polygon of b.polygons){
@@ -54,7 +56,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);if(len<0.01)return;
  const nx=-dz/len,nz=dx/len;
  const p=(v,o)=>{const x=v.x+nx*o,z=v.z+nz*o;return [x,baseAt(x,z)+y,z];};
- target.push(...p(a,lo),...p(b,lo),...p(b,hi),...p(a,lo),...p(b,hi),...p(a,hi));
+ const steps=Math.max(1,Math.ceil(len/8));for(let k=0;k<steps;k++){const at=t=>({x:a.x+dx*t,z:a.z+dz*t});const u=at(k/steps),v=at((k+1)/steps);target.push(...p(u,lo),...p(v,lo),...p(v,hi),...p(u,lo),...p(v,hi),...p(u,hi));}
  }
  for(const road of data.streets){
  if(!Number.isFinite(road.width)||road.width<2||road.width>80||road.levels.some(v=>v!==null&&Number(v)!==0))continue;
@@ -67,7 +69,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  if(len<.01)continue;
  if(road.width>=5){for(let d=5;d+2<len;d+=12){const p={x:a.x+dx*d/len,z:a.z+dz*d/len},q={x:a.x+dx*(d+2)/len,z:a.z+dz*(d+2)/len};strip(markings,p,q,-.055,.055,.175);}}
  // Generated roadside furniture uses fixed spacing, not claimed surveyed locations.
- if(road.name&&road.width>=4&&len>=12){for(let d=10;d<len-4;d+=32){const x=a.x+dx*d/len-dz/len*(half+1.2),z=a.z+dz*d/len+dx/len*(half+1.2);lampPoles.push([x,baseAt(x,z)+3,z]);lampHeads.push([x,baseAt(x,z)+6.05,z]);if(lampPoles.length%4===0){const bx=x+dx/len*1.5,bz=z+dz/len*1.5;bins.push([bx,baseAt(bx,bz)+.45,bz]);}}}
+ if(road.name&&road.width>=4&&len>=12){for(let d=10;d<len-4;d+=32){const x=a.x+dx*d/len-dz/len*(half+1.2),z=a.z+dz*d/len+dx/len*(half+1.2);lampPoles.push([x,baseAt(x,z)+3,z]);lampHeads.push([x,baseAt(x,z)+6.05,z]);if(lampPoles.length%4===0){const bx=x+dx/len*1.5,bz=z+dz/len*1.5;bins.push([bx,baseAt(bx,bz)+.45,bz]);if(lampPoles.length%8===0)debris.push([bx+.45,baseAt(bx+.45,bz)+.12,bz]);}}}
 
  }
  if(road.name&&!labels.has(road.name)&&labels.size<80){
@@ -84,10 +86,28 @@ export async function buildSurveyPilot(scene,boroughs,name){
  }
  function surface(positions,color){if(!positions.length)return;const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.computeVertexNormals();group.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,side:THREE.DoubleSide,roughness:1})));}
  surface(roadPositions,0x383b3b);surface(sidewalkPositions,0x99958c);surface(markings,0xbeb9a4);
- function props(positions,geo,mat){if(!positions.length){geo.dispose();mat.dispose();return;}const mesh=new THREE.InstancedMesh(geo,mat,positions.length),m=new THREE.Matrix4();positions.forEach(([x,y,z],i)=>{m.makeTranslation(x,y,z);mesh.setMatrixAt(i,m);});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();group.add(mesh);}
+ function props(positions,geo,mat,parent=group){if(!positions.length){geo.dispose();mat.dispose();return;}const mesh=new THREE.InstancedMesh(geo,mat,positions.length),m=new THREE.Matrix4();positions.forEach(([x,y,z],i)=>{m.makeTranslation(x,y,z);mesh.setMatrixAt(i,m);});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();parent.add(mesh);}
  props(lampPoles,new THREE.CylinderGeometry(.065,.1,6,7),new THREE.MeshStandardMaterial({color:0x51575a,roughness:.72}));
  props(lampHeads,new THREE.BoxGeometry(.48,.16,.25),new THREE.MeshStandardMaterial({color:0xbcb8a1,roughness:.5}));
  props(bins,new THREE.CylinderGeometry(.28,.25,.9,8),new THREE.MeshStandardMaterial({color:0x33433a,roughness:.85}));
+ try{
+ const locations=signalsInTile(await loadSignalLocations(),data.bounds);
+ for(const p of locations){if(!isLand(p.x,p.z))continue;
+ // Dataset points identify intersections, not individual pole locations. Place an inferred roadside pole
+ // on the nearest sampled street side rather than misrepresenting the intersection centroid as a pole.
+ let best=null;
+ for(const road of data.streets){if(!(road.width>=4&&road.width<=80))continue;for(let i=1;i<road.points.length;i++){
+ const a=road.points[i-1],b=road.points[i],dx=b.x-a.x,dz=b.z-a.z,ll=dx*dx+dz*dz;if(ll<1)continue;
+ const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/ll)),x=a.x+t*dx,z=a.z+t*dz,d=Math.hypot(p.x-x,p.z-z);
+ if(!best||d<best.d)best={d,x:x-dz/Math.sqrt(ll)*(road.width/2+1.1),z:z+dx/Math.sqrt(ll)*(road.width/2+1.1)};
+ }}
+ if(!best||best.d>35||!isLand(best.x,best.z))continue;
+ const y=baseAt(best.x,best.z);signalPoles.push([best.x,y+2.3,best.z]);signalHeads.push([best.x,y+4.3,best.z]);
+ }
+ }catch(e){console.warn('Official signal locations unavailable',e.message);}
+ props(signalPoles,new THREE.CylinderGeometry(.07,.09,4.6,8),new THREE.MeshStandardMaterial({color:0x626663,roughness:.8}));
+ props(signalHeads,new THREE.BoxGeometry(.31,.92,.28),new THREE.MeshStandardMaterial({color:0x292c2a,roughness:.75}));
+ props(debris,new THREE.BoxGeometry(.68,.24,.42),new THREE.MeshStandardMaterial({color:0x67564a,roughness:1}),aftermath);
  // Remove generic scenery inside the surveyed window only after both datasets and geometry have succeeded.
  const matrix=new THREE.Matrix4(),changes=[];
  boroughs.group.traverse(mesh=>{
@@ -96,11 +116,11 @@ export async function buildSurveyPilot(scene,boroughs,name){
  });
  const zero=new THREE.Matrix4().makeScale(0.001,0.001,0.001);zero.setPosition(0,-10000,0);
  for(const [mesh,i] of changes){mesh.setMatrixAt(i,zero);mesh.instanceMatrix.needsUpdate=true;}
- scene.add(group);
- // Ground elevations are retained in data but not applied to the upstream flat outer-borough terrain.
+ scene.add(group);group.updateMatrixWorld(true);
+ // Surveyed elevation is applied only in streamed tiles.
  const center=toWorld(...data.center);
  let disposed=false;
- return {colliders,center,data,groundAt,hidden:changes.length,dispose(){
+ return {colliders,center,data,groundAt,setExtinction(enabled){aftermath.visible=enabled;},hidden:changes.length,dispose(){
  if(disposed)return;disposed=true;
  for(const [mesh,i,original] of changes){mesh.setMatrixAt(i,original);mesh.instanceMatrix.needsUpdate=true;}
  scene.remove(group);group.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose();}});
