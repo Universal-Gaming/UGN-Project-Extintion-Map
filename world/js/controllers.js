@@ -881,6 +881,8 @@ class ThirdPersonControllerManager {
   getGroundHeight(x, z, mode = 'person') {
     const deck=this.citywideBridgeGround?.(x,z);
     if(Number.isFinite(deck))return deck;
+    const terrain=this.citywideTerrainGround?.(x,z);
+    if(Number.isFinite(terrain))return terrain;
     // Inside Central Park (5th Ave to Central Park West, 59th St to 110th St)
     const cp = CENTRAL_PARK_BOUNDS;
     if (x > cp.minX && x < cp.maxX && z > cp.minZ && z < cp.maxZ) {
