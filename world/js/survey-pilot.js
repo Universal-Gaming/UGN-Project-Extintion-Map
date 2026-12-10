@@ -8,6 +8,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  const group=new THREE.Group();group.name='UGNSurveyPilot';
  const geos=[],colliders=[],roadPositions=[],sidewalkPositions=[],labels=new Set();
  const facadePositions=[],facadeColors=[];
+ const lampPoles=[],lampHeads=[],bins=[],markings=[];
  const wallColor=new THREE.Color();
  try{
  for(const b of data.buildings)for(const polygon of b.polygons){
@@ -56,6 +57,12 @@ export async function buildSurveyPilot(scene,boroughs,name){
  strip(roadPositions,a,b,-half,half,0.16);
  strip(sidewalkPositions,a,b,-half-1.8,-half,0.19);
  strip(sidewalkPositions,a,b,half,half+1.8,0.19);
+ const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
+ if(len<.01)continue;
+ if(road.width>=5){for(let d=5;d+2<len;d+=12){const p={x:a.x+dx*d/len,z:a.z+dz*d/len},q={x:a.x+dx*(d+2)/len,z:a.z+dz*(d+2)/len};strip(markings,p,q,-.055,.055,.175);}}
+ // Generated roadside furniture uses fixed spacing, not claimed surveyed locations.
+ if(road.name&&road.width>=4&&len>=12){for(let d=10;d<len-4;d+=32){const x=a.x+dx*d/len-dz/len*(half+1.2),z=a.z+dz*d/len+dx/len*(half+1.2);lampPoles.push([x,3,z]);lampHeads.push([x,6.05,z]);if(lampPoles.length%4===0)bins.push([x+dx/len*1.5,.45,z+dz/len*1.5]);}}
+
  }
  if(road.name&&!labels.has(road.name)&&labels.size<80){
  const a=road.points[0],b=road.points[1],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
@@ -70,7 +77,11 @@ export async function buildSurveyPilot(scene,boroughs,name){
  }
  }
  function surface(positions,color){if(!positions.length)return;const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.computeVertexNormals();group.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,side:THREE.DoubleSide,roughness:1})));}
- surface(roadPositions,0x383b3b);surface(sidewalkPositions,0x99958c);
+ surface(roadPositions,0x383b3b);surface(sidewalkPositions,0x99958c);surface(markings,0xbeb9a4);
+ function props(positions,geo,mat){if(!positions.length){geo.dispose();mat.dispose();return;}const mesh=new THREE.InstancedMesh(geo,mat,positions.length),m=new THREE.Matrix4();positions.forEach(([x,y,z],i)=>{m.makeTranslation(x,y,z);mesh.setMatrixAt(i,m);});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();group.add(mesh);}
+ props(lampPoles,new THREE.CylinderGeometry(.065,.1,6,7),new THREE.MeshStandardMaterial({color:0x51575a,roughness:.72}));
+ props(lampHeads,new THREE.BoxGeometry(.48,.16,.25),new THREE.MeshStandardMaterial({color:0xbcb8a1,roughness:.5}));
+ props(bins,new THREE.CylinderGeometry(.28,.25,.9,8),new THREE.MeshStandardMaterial({color:0x33433a,roughness:.85}));
  // Remove generic scenery inside the surveyed window only after both datasets and geometry have succeeded.
  const matrix=new THREE.Matrix4(),changes=[];
  boroughs.group.traverse(mesh=>{
