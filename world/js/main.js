@@ -179,6 +179,10 @@ async function initApp() {
   // 4. Initialize Third-Person Controllers (Person, Car, Cyclist, Helicopter) & Multi-Camera System
   await showLoadingStage('Preparing player, vehicles and controls...', 'controllers');
   const controllerManager = new ThirdPersonControllerManager(scene, allColliders);
+  const {toWorld: surveyToWorld} = await import('./nyc-survey.mjs');
+  const corners=[[-74.27,40.49],[-74.27,40.92],[-73.69,40.49],[-73.69,40.92]].map(p=>surveyToWorld(...p));
+  controllerManager.citywideBounds={minX:Math.min(...corners.map(p=>p.x)),maxX:Math.max(...corners.map(p=>p.x)),minZ:Math.min(...corners.map(p=>p.z)),maxZ:Math.max(...corners.map(p=>p.z))};
+  controllerManager.citywideLand=(x,z)=>{const land=boroughs.landAt(x,z);return !!land&&!land.filler&&['brooklyn','queens','bronx','si','upper'].includes(land.borough);};
   // People knocked down land on the same ground as the player and bounce off the same buildings & street furniture
   trafficSystem.setWorld({
     ground: (x, z) => controllerManager.getGroundHeight(x, z, 'person'),
@@ -570,6 +574,8 @@ async function initApp() {
   }
 
   function teleportTo(x, z, heading = Math.PI) {
+    if (controllerManager.citywideLand?.(x,z) && controllerManager.activeMode!=='helicopter') { selectMode('helicopter'); }
+
     const destination = controllerManager.teleportActiveTo(x, z, heading);
     touchControls.reset();
     gamepadControls.reset();
