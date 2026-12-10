@@ -27,6 +27,7 @@ import { CityAudioSystem } from './audio-system.js';
 
 async function initApp() {
   const diagnosticsEnabled=new URLSearchParams(location.search).has('diagnostics');
+  const reducedGraphics=new URLSearchParams(location.search).get('graphics')==='low';
   const container = document.getElementById('canvas-container');
   const loadingOverlay = document.getElementById('loading-overlay');
   const loadingStatus = document.getElementById('loading-status');
@@ -86,14 +87,14 @@ async function initApp() {
   // on multisampled floating-point MRT post-processing render targets, so disable MSAA on Firefox.
   const isFirefox = typeof navigator !== 'undefined' && /Firefox\//.test(navigator.userAgent);
   const renderer = new THREE.WebGPURenderer({
-    antialias: !isFirefox,
+    antialias: !isFirefox && !reducedGraphics,
     powerPreference: 'high-performance',
     reversedDepthBuffer: true
   });
-  renderer.setPixelRatio(1.0);
+  renderer.setPixelRatio(reducedGraphics ? 0.65 : 1.0);
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.shadowMap.enabled = true;
-  renderer.lighting = new ClusteredLighting(256, 32, 28, 48);
+  renderer.shadowMap.enabled = !reducedGraphics;
+  if(!reducedGraphics) renderer.lighting = new ClusteredLighting(256, 32, 28, 48);
   container.appendChild(renderer.domElement);
 
   // Start-up phase timings (logged once as "[init] ...") to keep load-time regressions traceable
@@ -115,6 +116,15 @@ async function initApp() {
     if (loadingStatus) loadingStatus.textContent = 'Project: Extinction needs WebGPU, which this browser does not have. Try a recent Chrome, Edge or Safari.';
     return;
   }
+  let gpuLost=false;
+  renderer.backend.device?.lost.then(info=>{
+    gpuLost=true;
+    document.documentElement.dataset.ugnWorldReady='false';
+    renderer.setAnimationLoop(null);
+    if(loadingOverlay)loadingOverlay.classList.remove('hidden');
+    if(loadingStatus){loadingStatus.textContent='Graphics device lost. Try reduced graphics or restart the browser.';const retry=document.createElement('a');const url=new URL(location.href);url.searchParams.set('graphics','low');retry.href=url.href;retry.textContent=' Open reduced graphics';loadingStatus.append(retry);}
+    console.error('UGN graphics device lost',info.message);
+  });
   markInit('renderer');
 
   // 2. Scene, atmosphere and lighting
@@ -288,14 +298,20 @@ async function initApp() {
   //    SSR traces the glossy surfaces with metalness (the ones the materials make mirror their surroundings) and fades
   //    out with distance, so it spends its rays on visible reflections.
   await showLoadingStage('Setting up visual effects, map and interface...', 'ui');
-  const scenePass = pass(scene, cameraSystem.camera);
+  let scenePass,sceneMRT,renderPipeline;
+  let colorGrade={applyPreset(){},transitionTo(){},update(){}};
+  if(reducedGraphics){
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    renderPipeline={render(){renderer.render(scene,cameraSystem.camera);}};
+  }else{
+  scenePass = pass(scene, cameraSystem.camera);
   // The multisampled colour attachments (output, normal, ssrRough, specular) only need resolving, never storing:
   // discarding them spares the GPU writing 4 x 4 samples per pixel to memory every frame (transient, memoryless
   // attachments where the browser supports them). The multisampled depth stays stored: SSR reads it.
   scenePass.renderTarget.storeMultisampledColorBuffer = false;
   const ssrFade = smoothstep(360.0, 180.0, positionView.z.negate());
   const maxSSRRoughness = 0.75;
-  const sceneMRT = mrt({
+  sceneMRT = mrt({
     output: output,
     normal: normalView,
     // Where SSR reflects (fading out with distance) and the roughness that blurs it
@@ -351,8 +367,9 @@ async function initApp() {
   // Edge-aware filter for GTAO's per-pixel noise pattern (no TRAA to resolve it over time)
   const occlusion = denoise(aoPass.getTextureNode(), { depth: scenePassDepth, normal: scenePassNormal, camera: cameraSystem.camera });
   const sceneColor = fsr1(scenePassColor).getTextureNode();
-  const colorGrade = createPostProcessing(renderer, sceneColor, reflections, occlusion.r);
-  const renderPipeline = new THREE.RenderPipeline(renderer, colorGrade.outputNode);
+  colorGrade = createPostProcessing(renderer, sceneColor, reflections, occlusion.r);
+  renderPipeline = new THREE.RenderPipeline(renderer, colorGrade.outputNode);
+  }
 
   // 6. Wire UI Controls (Strictly using safe DOM APIs: textContent, classList, addEventListener)
   const modeButtons = document.querySelectorAll('[data-mode]');
@@ -710,6 +727,7 @@ async function initApp() {
   const COMPILE_POOL = 16;
   const nextTask = () => (globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise((resolve) => setTimeout(resolve, 0)));
   async function precompileShaders() {
+    if(reducedGraphics)return;
     await showLoadingStage('Preparing reflections and bloom...', 'postFX');
     // An empty frame first: it sets up the post-processing chain, which configures the scene pass's render target
     // (MSAA samples, depth format), so the pipelines compiled below are the very ones the scene pass asks for
@@ -836,7 +854,7 @@ async function initApp() {
     for (const root of dynamicRoots) root.updateMatrixWorld();
 
     // Render frame via TSL RenderPipeline (SSR + Bloom)
-    if (!warmedUp) {
+    if (!warmedUp && !reducedGraphics) {
       // First frame = pipeline warm-up behind the loading screen, for what precompileShaders() can't reach (the shadow
       // map passes): with frustum culling off, every visible material's pipelines compile now instead of stalling the
       // first time the camera turns towards it (one chunk / shadow stand-in per shared pipeline is enough)
@@ -863,7 +881,8 @@ async function initApp() {
       // compiled), i.e. until the city is actually on screen
       const device = renderer.backend.device;
       beginLoadingStage('Waiting for graphics to finish the first frame...', 'gpu');
-      Promise.resolve(device && device.queue.onSubmittedWorkDone()).catch(() => {}).then(() => {
+      Promise.resolve(device && device.queue.onSubmittedWorkDone()).then(() => {
+        if(gpuLost)return;
         markInit('gpu');
         console.log(`[init] ${initTimings.join(', ')}`);
         initTimings = null;
@@ -871,7 +890,7 @@ async function initApp() {
         if (loadingOverlay) loadingOverlay.classList.add('hidden');
         audioSystem.ready = true;
         document.documentElement.dataset.ugnWorldReady='true';
-      });
+      }).catch(error=>{console.error('First GPU frame failed',error);});
     }
 
     // Telemetry uses wall time, not the clamped simulation step, so slow frames and high-refresh displays report
