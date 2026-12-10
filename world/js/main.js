@@ -30,6 +30,7 @@ function showStartupFailure(message) {
   const status=document.getElementById('loading-status');
   const fill=document.getElementById('loading-progress');
   document.documentElement.dataset.ugnWorldReady='false';
+  document.documentElement.dataset.ugnStartupFailure=message;
   overlay?.classList.remove('hidden');
   if(fill){fill.style.animation='none';fill.style.transition='none';}
   if(status){
