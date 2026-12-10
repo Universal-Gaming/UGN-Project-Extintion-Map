@@ -151,6 +151,32 @@ const TIME_PRESETS = {
   }
 };
 
+// UGN: fictional atmospheric conditions for the Extinction exploration mode.
+// Geographic positions and collision remain unchanged.
+TIME_PRESETS.extinction = {
+  ...TIME_PRESETS.golden,
+  id: 'extinction',
+  lightColor: 0xe3a17b,
+  lightIntensity: 1.6,
+  hemiSky: 0x878995,
+  hemiGround: 0x65534a,
+  hemiIntensity: 0.92,
+  skyTop: 0x333943,
+  skyHorizon: 0x9a6555,
+  fogColor: 0x77716c,
+  fogDensity: 0.00115,
+  interiorGlow: 0.08,
+  roadWetness: 0.42,
+  envIntensity: 0.30,
+  canyonBounce: 0.26,
+  mieCoefficient: 0.09,
+  cloudCoverage: 0.82,
+  cloudDensity: 0.72,
+  skyExposure: 0.20,
+  glowZenith: 0x363844,
+  glowHorizon: 0x80534a
+};
+
 // A preset in a form that blends into another: its colours (linear), directions and amounts
 const COLOR_KEYS = ['lightColor', 'hemiSky', 'hemiGround', 'skyTop', 'skyHorizon', 'fogColor', 'glowZenith', 'glowHorizon'];
 const AMOUNT_KEYS = ['hemiIntensity', 'fogDensity', 'interiorGlow', 'roadWetness', 'envIntensity', 'canyonBounce',
