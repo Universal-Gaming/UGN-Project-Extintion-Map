@@ -44,6 +44,36 @@ try{
  }
  console.log(JSON.stringify({graphics,visibleFraction:visible/count,colors:colors.size}));
  assert.ok(visible/count>.15&&colors.size>20,'Rendered viewport is blank or lacks scene detail');
+ const profile=await page.evaluate(()=>JSON.parse(document.documentElement.dataset.ugnGpuProfile||'null'));
+ assert.ok(profile?.limits?.maxBufferSize>0,'Actual GPU device profile missing');
+ async function assertBudget(){
+ const stats=await page.evaluate(()=>JSON.parse(document.documentElement.dataset.ugnResources||'null'));
+ assert.ok(stats&&stats.tiles<=profile.maxTiles&&stats.estimatedBytes<=profile.tileBudgetBytes&&stats.pendingFrames<=profile.maxFrames,'GPU budget exceeded or diagnostics unavailable');
+ return stats;
+ }
+ await assertBudget();
+ // Sustain a real movement workload and verify resource bounds during exploration.
+ const explorationStart=await pos();
+ try{
+ await page.keyboard.down('w');
+ for(let i=0;i<6;i++){await page.waitForTimeout(5000);await assertBudget();}
+ }finally{await page.keyboard.up('w');}
+ const explorationEnd=await pos();
+ assert.ok(Math.hypot(explorationEnd.x-explorationStart.x,explorationEnd.z-explorationStart.z,explorationEnd.y-explorationStart.y)>.1,'Extended movement stalled');
+ await page.screenshot({path:'ugn-extended-exploration.png'});
  assert.deepEqual(errors,[]);
- console.log('WebGPU first frame, citywide atlas, street search and helicopter input passed');
+ // Warm startup in the same context preserves HTTP and survey caches.
+ await page.reload({waitUntil:'domcontentloaded',timeout:60000});
+ await page.waitForFunction(()=>document.documentElement.dataset.ugnWorldReady==='true'||!!document.documentElement.dataset.ugnStartupFailure,{},{timeout:180000});
+ assert.ok(!(await page.evaluate(()=>document.documentElement.dataset.ugnStartupFailure)),'Warm startup failed');
+ await page.waitForFunction(()=>!!document.documentElement.dataset.ugnResources,{},{timeout:30000});
+ await assertBudget();
+ const warmShot=await page.screenshot({path:'ugn-warm-start.png'});
+ const warm=PNG.sync.read(warmShot);let bright=0,all=0;const palette=new Set();
+ for(let y=Math.floor(warm.height*.2);y<warm.height*.76;y+=4)for(let x=Math.floor(warm.width*.18);x<warm.width*.82;x+=4){
+ const i=(y*warm.width+x)*4,r=warm.data[i],g=warm.data[i+1],b=warm.data[i+2];all++;if(Math.max(r,g,b)>25)bright++;palette.add((r>>4)*256+(g>>4)*16+(b>>4));
+ }
+ assert.ok(bright/all>.15&&palette.size>20,'Warm startup rendered a blank viewport');
+ assert.deepEqual(errors,[]);
+ console.log('Cold and warm WebGPU startup, atlas, movement, extended exploration and tile budget checks passed');
 }finally{await browser.close();}
