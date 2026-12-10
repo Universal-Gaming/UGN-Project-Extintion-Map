@@ -2,6 +2,7 @@ import * as THREE from 'three/webgpu';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {loadPilot,loadTile,toWorld,toLonLat,inside,ownedTileData} from './nyc-survey.mjs';
 import {terrainPatch} from './nyc-terrain.mjs';
+import {facadeStyle,foundationHeights} from './survey-architecture.mjs';
 import {loadSignalLocations,signalsInTile} from './nyc-signals.mjs';
 // Opt-in survey preview; normal world unchanged on data/geometry failure.
 export async function buildSurveyPilot(scene,boroughs,name){
@@ -23,19 +24,27 @@ export async function buildSurveyPilot(scene,boroughs,name){
  for(const b of data.buildings)for(const polygon of b.polygons){
  await yieldIfNeeded();
  const {outer,holes}=polygon;
- const base=baseAt(outer[0].x,outer[0].z);
+ const style=facadeStyle(b);
+ const {base,bottom}=foundationHeights(outer.map(p=>baseAt(p.x,p.z)));
  const shape=new THREE.Shape(outer.map(p=>new THREE.Vector2(p.x,-p.z)));
  for(const h of holes)shape.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(p.x,-p.z))));
- const g=new THREE.ExtrudeGeometry(shape,{depth:b.height,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);g.translate(0,base,0);
- geos.push(g);
+ const g=new THREE.ExtrudeGeometry(shape,{depth:b.height+base-bottom,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);g.translate(0,bottom,0);
+ const normals=g.attributes.normal,positions=g.attributes.position,colors=new Float32Array(positions.count*3),color=new THREE.Color();
+ for(let i=0;i<positions.count;i++){
+ const roof=normals.getY(i)>.7; color.set(roof?style.roof:style.wall);
+ // Slight variation by wall orientation and masonry course, with identical color on shared vertices.
+ const shade=roof?1:(positions.getY(i)<base+.25?.72:.91+.09*Math.abs(normals.getX(i)));
+ color.multiplyScalar(shade);colors[i*3]=color.r;colors[i*3+1]=color.g;colors[i*3+2]=color.b;
+ }
+ g.setAttribute('color',new THREE.BufferAttribute(colors,3));geos.push(g);
  // Inferred architectural detailing: deterministic windows following actual footprint edges.
- const floorCount=Math.min(60,Math.max(0,Math.floor((b.height-1)/3.25)));
+ const floorCount=Math.min(60,Math.max(0,Math.floor((b.height-1)/style.floorHeight)));
  for(const ring of [outer,...holes])for(let i=0;i<ring.length;i++){
  const a=ring[i],q=ring[(i+1)%ring.length],dx=q.x-a.x,dz=q.z-a.z,len=Math.hypot(dx,dz);
  if(len<3)continue;
  const bays=Math.min(40,Math.floor(len/2.7));
  for(let f=0;f<floorCount;f++)for(let j=0;j<bays;j++){
- const k=(j+.5)/bays,wx=a.x+dx*k,wz=a.z+dz*k,y=base+1.6+f*3.25;
+ const k=(j+.5)/bays,wx=a.x+dx*k,wz=a.z+dz*k,y=base+1.6+f*style.floorHeight;
  if(y+1.05>base+b.height)continue;
  const ux=dx/len*.65,uz=dz/len*.65;
  // Draw both face offsets; the building's opaque walls occlude the interior one.
@@ -48,10 +57,10 @@ export async function buildSurveyPilot(scene,boroughs,name){
  }
  }
  const xs=outer.map(p=>p.x),zs=outer.map(p=>p.z);
- colliders.push({minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs),minY:base,maxY:base+b.height,polygon});
+ colliders.push({minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs),minY:bottom,maxY:base+b.height,polygon});
  }
  if(geos.length){const merged=mergeGeometries(geos,false);if(!merged)throw Error('Cannot merge surveyed footprints');
- const mat=new THREE.MeshStandardMaterial({color:0x817c75,roughness:0.9});
+ const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.9});
  group.add(new THREE.Mesh(merged,mat));}
  if(facadePositions.length){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(facadePositions,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(facadeColors,3));group.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}))); }
  // Surveyed centerlines and widths, rendered as flat surface ribbons. Elevated roads need terrain/bridge integration first.
@@ -94,8 +103,10 @@ export async function buildSurveyPilot(scene,boroughs,name){
  props(lampPoles,new THREE.CylinderGeometry(.065,.1,6,7),new THREE.MeshStandardMaterial({color:0x51575a,roughness:.72}));
  props(lampHeads,new THREE.BoxGeometry(.48,.16,.25),new THREE.MeshStandardMaterial({color:0xbcb8a1,roughness:.5}));
  props(bins,new THREE.CylinderGeometry(.28,.25,.9,8),new THREE.MeshStandardMaterial({color:0x33433a,roughness:.85}));
+ async function addSignals(){
  try{
  const locations=signalsInTile(await loadSignalLocations(),data.bounds);
+ if(disposed)return;
  for(const p of locations){if(!isLand(p.x,p.z))continue;
  // Dataset points identify intersections, not individual pole locations. Place an inferred roadside pole
  // on the nearest sampled street side rather than misrepresenting the intersection centroid as a pole.
@@ -108,9 +119,11 @@ export async function buildSurveyPilot(scene,boroughs,name){
  if(!best||best.d>35||!isLand(best.x,best.z))continue;
  const y=baseAt(best.x,best.z);signalPoles.push([best.x,y+2.3,best.z]);signalHeads.push([best.x,y+4.3,best.z]);
  }
- }catch(e){console.warn('Official signal locations unavailable',e.message);}
  props(signalPoles,new THREE.CylinderGeometry(.07,.09,4.6,8),new THREE.MeshStandardMaterial({color:0x626663,roughness:.8}));
  props(signalHeads,new THREE.BoxGeometry(.31,.92,.28),new THREE.MeshStandardMaterial({color:0x292c2a,roughness:.75}));
+ group.updateMatrixWorld(true);
+ }catch(e){console.warn('Official signal locations unavailable',e.message);}
+ }
  props(debris,new THREE.BoxGeometry(.68,.24,.42),new THREE.MeshStandardMaterial({color:0x67564a,roughness:1}),aftermath);
  // Remove generic scenery inside the surveyed window only after both datasets and geometry have succeeded.
  const matrix=new THREE.Matrix4(),changes=[];
@@ -124,6 +137,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  // Surveyed elevation is applied only in streamed tiles.
  const center=toWorld(...data.center);
  let disposed=false;
+ void addSignals();
  return {colliders,center,data,groundAt,setExtinction(enabled){aftermath.visible=enabled;},hidden:changes.length,dispose(){
  if(disposed)return;disposed=true;
  for(const [mesh,i,original] of changes){mesh.setMatrixAt(i,original);mesh.instanceMatrix.needsUpdate=true;}
