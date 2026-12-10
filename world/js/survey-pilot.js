@@ -1,11 +1,16 @@
 import * as THREE from 'three/webgpu';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {loadPilot,loadTile,toWorld,toLonLat,inside,ownedTileData} from './nyc-survey.mjs';
+import {terrainPatch} from './nyc-terrain.mjs';
 // Opt-in survey preview; normal world unchanged on data/geometry failure.
 export async function buildSurveyPilot(scene,boroughs,name){
  const raw=typeof name==='string'?await loadPilot(name):await loadTile(name);
  const data=typeof name==='string'?raw:ownedTileData(raw,name);
  const group=new THREE.Group();group.name='UGNSurveyPilot';
+ const isLand=(x,z)=>{const l=boroughs.landAt(x,z);return !!l&&!l.filler&&['brooklyn','queens','bronx','si','upper'].includes(l.borough);};
+ const groundAt=(x,z)=>{const y=isLand(x,z)?boroughs.surveyTerrain?.sample(x,z):null;return Number.isFinite(y)?Math.max(0,y):null;};
+ const baseAt=(x,z)=>groundAt(x,z)??0;
+ if(boroughs.surveyTerrain){const patch=terrainPatch({bounds:data.bounds},groundAt,isLand,16);if(patch.indices.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(patch.points.flatMap(p=>[p.x,p.y??0,p.z]),3));g.setIndex(patch.indices);g.computeVertexNormals();group.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x52544b,roughness:1,side:THREE.DoubleSide})));}}
  const geos=[],colliders=[],roadPositions=[],sidewalkPositions=[],labels=new Set();
  const facadePositions=[],facadeColors=[];
  const lampPoles=[],lampHeads=[],bins=[],markings=[];
@@ -13,9 +18,10 @@ export async function buildSurveyPilot(scene,boroughs,name){
  try{
  for(const b of data.buildings)for(const polygon of b.polygons){
  const {outer,holes}=polygon;
+ const base=baseAt(outer[0].x,outer[0].z);
  const shape=new THREE.Shape(outer.map(p=>new THREE.Vector2(p.x,-p.z)));
  for(const h of holes)shape.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(p.x,-p.z))));
- const g=new THREE.ExtrudeGeometry(shape,{depth:b.height,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);
+ const g=new THREE.ExtrudeGeometry(shape,{depth:b.height,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);g.translate(0,base,0);
  geos.push(g);
  // Inferred architectural detailing: deterministic windows following actual footprint edges.
  const floorCount=Math.min(60,Math.max(0,Math.floor((b.height-1)/3.25)));
@@ -24,8 +30,8 @@ export async function buildSurveyPilot(scene,boroughs,name){
  if(len<3)continue;
  const bays=Math.min(40,Math.floor(len/2.7));
  for(let f=0;f<floorCount;f++)for(let j=0;j<bays;j++){
- const k=(j+.5)/bays,wx=a.x+dx*k,wz=a.z+dz*k,y=1.6+f*3.25;
- if(y+1.05>b.height)continue;
+ const k=(j+.5)/bays,wx=a.x+dx*k,wz=a.z+dz*k,y=base+1.6+f*3.25;
+ if(y+1.05>base+b.height)continue;
  const ux=dx/len*.65,uz=dz/len*.65;
  // Draw both face offsets; the building's opaque walls occlude the interior one.
  for(const sign of [-1,1]){
@@ -37,7 +43,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  }
  }
  const xs=outer.map(p=>p.x),zs=outer.map(p=>p.z);
- colliders.push({minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs),minY:0,maxY:b.height,polygon});
+ colliders.push({minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs),minY:base,maxY:base+b.height,polygon});
  }
  if(geos.length){const merged=mergeGeometries(geos,false);if(!merged)throw Error('Cannot merge surveyed footprints');
  const mat=new THREE.MeshStandardMaterial({color:0x817c75,roughness:0.9});
@@ -47,7 +53,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  function strip(target,a,b,lo,hi,y){
  const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);if(len<0.01)return;
  const nx=-dz/len,nz=dx/len;
- const p=(v,o)=>[v.x+nx*o,y,v.z+nz*o];
+ const p=(v,o)=>{const x=v.x+nx*o,z=v.z+nz*o;return [x,baseAt(x,z)+y,z];};
  target.push(...p(a,lo),...p(b,lo),...p(b,hi),...p(a,lo),...p(b,hi),...p(a,hi));
  }
  for(const road of data.streets){
@@ -61,7 +67,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  if(len<.01)continue;
  if(road.width>=5){for(let d=5;d+2<len;d+=12){const p={x:a.x+dx*d/len,z:a.z+dz*d/len},q={x:a.x+dx*(d+2)/len,z:a.z+dz*(d+2)/len};strip(markings,p,q,-.055,.055,.175);}}
  // Generated roadside furniture uses fixed spacing, not claimed surveyed locations.
- if(road.name&&road.width>=4&&len>=12){for(let d=10;d<len-4;d+=32){const x=a.x+dx*d/len-dz/len*(half+1.2),z=a.z+dz*d/len+dx/len*(half+1.2);lampPoles.push([x,3,z]);lampHeads.push([x,6.05,z]);if(lampPoles.length%4===0)bins.push([x+dx/len*1.5,.45,z+dz/len*1.5]);}}
+ if(road.name&&road.width>=4&&len>=12){for(let d=10;d<len-4;d+=32){const x=a.x+dx*d/len-dz/len*(half+1.2),z=a.z+dz*d/len+dx/len*(half+1.2);lampPoles.push([x,baseAt(x,z)+3,z]);lampHeads.push([x,baseAt(x,z)+6.05,z]);if(lampPoles.length%4===0){const bx=x+dx/len*1.5,bz=z+dz/len*1.5;bins.push([bx,baseAt(bx,bz)+.45,bz]);}}}
 
  }
  if(road.name&&!labels.has(road.name)&&labels.size<80){
@@ -72,8 +78,8 @@ export async function buildSurveyPilot(scene,boroughs,name){
  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=96;
  const ctx=canvas.getContext('2d');ctx.fillStyle='#176749';ctx.fillRect(0,0,512,96);ctx.strokeStyle='#f4f1df';ctx.lineWidth=5;ctx.strokeRect(3,3,506,90);ctx.fillStyle='white';ctx.font='bold 35px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(road.name,256,48,480);
  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
- const sign=new THREE.Sprite(new THREE.SpriteMaterial({map:tex}));sign.position.set(x,3.1,z);sign.scale.set(3.5,.66,1);group.add(sign);
- const pole=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,3,6),new THREE.MeshStandardMaterial({color:0x626966}));pole.position.set(x,1.5,z);group.add(pole);
+ const sign=new THREE.Sprite(new THREE.SpriteMaterial({map:tex}));sign.position.set(x,baseAt(x,z)+3.1,z);sign.scale.set(3.5,.66,1);group.add(sign);
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,3,6),new THREE.MeshStandardMaterial({color:0x626966}));pole.position.set(x,baseAt(x,z)+1.5,z);group.add(pole);
  }
  }
  function surface(positions,color){if(!positions.length)return;const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.computeVertexNormals();group.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,side:THREE.DoubleSide,roughness:1})));}
@@ -94,7 +100,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  // Ground elevations are retained in data but not applied to the upstream flat outer-borough terrain.
  const center=toWorld(...data.center);
  let disposed=false;
- return {colliders,center,data,hidden:changes.length,dispose(){
+ return {colliders,center,data,groundAt,hidden:changes.length,dispose(){
  if(disposed)return;disposed=true;
  for(const [mesh,i,original] of changes){mesh.setMatrixAt(i,original);mesh.instanceMatrix.needsUpdate=true;}
  scene.remove(group);group.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose();}});
