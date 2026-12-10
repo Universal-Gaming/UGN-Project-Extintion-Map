@@ -102,9 +102,9 @@ export async function loadPilot(name,fetcher=fetch){
 // These are geographic query bounds, not synthetic street layouts.
 export function tileAt(lon,lat){
  if(!Number.isFinite(lon)||!Number.isFinite(lat)||lon< -74.27||lon>= -73.69||lat<40.49||lat>=40.92)return null;
- const ix=Math.floor((lon+74.27)/0.004),iz=Math.floor((lat-40.49)/0.003);
- const x=-74.27+ix*0.004,z=40.49+iz*0.003;
- return {id:'grid-'+ix+'-'+iz,bounds:[x,z,x+0.004,z+0.003],center:[x+0.002,z+0.0015]};
+ const ix=Math.floor((Math.round(lon*1e7)+742700000)/40000),iz=Math.floor((Math.round(lat*1e7)-404900000)/30000);
+ const x=(-742700000+ix*40000)/1e7,z=(404900000+iz*30000)/1e7;
+ return {id:'grid-'+ix+'-'+iz,bounds:[x,z,(-742700000+(ix+1)*40000)/1e7,(404900000+(iz+1)*30000)/1e7],center:[x+0.002,z+0.0015]};
 }
 export async function loadTile(tile,fetcher=fetch){
  if(!tile||!/^grid-\d+-\d+$/.test(tile.id))throw Error('Invalid survey grid tile');
