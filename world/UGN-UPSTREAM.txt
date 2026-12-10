@@ -1,0 +1,4 @@
+Upstream: https://github.com/mrdoob/slop-newyork
+Commit: c6426ce6d943a8309edc36e78bcecfc77fe35495
+MIT code license; original data and dependency licenses remain applicable.
+UGN changes: page title and return navigation.
