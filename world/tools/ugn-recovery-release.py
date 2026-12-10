@@ -41,6 +41,46 @@ s=replace(s,"if (warmedUp) updateSceneCulling(cameraSystem.camera.position);","i
 s=replace(s,"for (const root of dynamicRoots) root.updateMatrixWorld();","for (const root of dynamicRoots) root?.updateMatrixWorld();")
 s=replace(s,"        audioSystem.ready = true;","        audioSystem.ready = true;\n        firstFrameReady=true;\n        if(recovery){void acquireTerrain();mapSystem.startCitywideRoads?.();}")
 s=replace(s,"    if (loadingStatus) loadingStatus.textContent = message;","    if (loadingStatus) loadingStatus.textContent = message;\n    document.documentElement.dataset.ugnLoadingStage=name;")
+
+# Default to the staged low-graphics boot. Fresh mode only controls saved state.
+s=replace(s,"const recovery=new URLSearchParams(location.search).get('fresh')==='1';",
+"""const fresh=new URLSearchParams(location.search).get('fresh')==='1';
+  const recovery=new URLSearchParams(location.search).get('graphics')!=='high';""")
+s=replace(s,"const playerSaveKey=recovery?'ugn-recovery-player-state':'nyc-player-state';","const playerSaveKey=fresh?'ugn-recovery-player-state':'nyc-player-state';")
+s=replace(s,"const saved = recovery?null:JSON.parse(localStorage.getItem(playerSaveKey));","const saved = fresh?null:JSON.parse(localStorage.getItem(playerSaveKey));")
+s=replace(s,"if (!recovery && surveyNames.includes(requestedPilot)) {","if (!fresh && surveyNames.includes(requestedPilot)) {")
+s=replace(s,"await showLoadingStage('Preparing shadows and the first frame...', 'warmup');","await showLoadingStage(recovery?'Preparing visible city geometry...':'Preparing shadows and the first frame...', 'warmup');")
+s=replace(s,"  renderer.setAnimationLoop((now) => {",
+"""  // Render a real city frame before starting the simulation or adding any new tiles.
+  // This deliberately uses the actual WebGPU renderer, not a placeholder canvas.
+  if(recovery){
+    cameraSystem.update(.016,0);
+    updateSceneCulling(cameraSystem.camera.position);
+    for(const root of dynamicRoots)root?.updateMatrixWorld();
+    await showLoadingStage('Submitting first visible WebGPU frame...', 'warmup',false);
+    renderPipeline.render();
+    await showLoadingStage('Waiting for first WebGPU submission...', 'gpu',false);
+    let timeout;
+    try{
+      await Promise.race([
+        renderer.backend.device.queue.onSubmittedWorkDone(),
+        new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('First WebGPU submission timed out')),60000);})
+      ]);
+    }finally{clearTimeout(timeout);}
+    if(gpuLost)return;
+    warmedUp=true;
+    firstFrameReady=true;
+    markInit('firstFrame');
+    setLoadingProgress(1);
+    loadingOverlay?.classList.add('hidden');
+    audioSystem.ready=true;
+    document.documentElement.dataset.ugnWorldReady='true';
+    void acquireTerrain();
+    mapSystem.startCitywideRoads?.();
+    lastTime=performance.now();
+  }
+  await renderer.setAnimationLoop((now) => {""")
+
 main.write_text(s)
 
 s=atlas.read_text()
