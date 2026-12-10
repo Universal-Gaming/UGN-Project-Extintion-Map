@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Extinction | Citywide Recon</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151a;color:#f3eae6;font:14px system-ui}#map{position:absolute;inset:0}.panel{position:absolute;top:12px;left:12px;z-index:2;background:#11171fee;border:1px solid #86433d;border-radius:6px;padding:14px;width:min(320px,calc(100% - 24px));box-shadow:0 10px 30px #0005}h1{font-size:21px;margin:8px 0;letter-spacing:-.03em}small{color:#ffc4ba;letter-spacing:.13em;font-weight:bold}p{color:#d3ced0;line-height:1.45;font-size:12px}button,a{display:inline-block;color:#fff;background:#222b34;border:1px solid #78534c;padding:9px;border-radius:4px;text-decoration:none;font:inherit;cursor:pointer}button:hover,a:hover{background:#873d34}button:focus-visible,a:focus-visible{outline:2px solid white}.controls{display:flex;gap:6px;flex-wrap:wrap}#status{margin:9px 0 0}details summary{cursor:pointer}#map .maplibregl-ctrl-attrib a{color:#111;background:transparent;border:0;padding:0;font-size:12px}.maplibregl-popup-content{color:#161b20} @media(max-width:600px){.panel{max-width:270px;padding:9px}h1{font-size:16px}.controls button{font-size:12px;padding:6px}}
+</style></head><body><div id="map" aria-label="Interactive 3D New York geography"></div>
+<section class="panel"><small>UGN / PROJECT: EXTINCTION</small><h1>Citywide reconnaissance</h1><p>Real map tiles. Zoom into neighborhoods to view available building geometry and street names. This is a geographic survey, not a playable street-level world.</p><div class="controls" id="boroughs"></div><div class="controls" style="margin-top:8px"><button id="overview">All boroughs</button><button id="tilt">2D / 3D</button><button id="theme">Normal / Extinction</button></div><p id="status" role="status">Loading map tiles…</p><details><summary>Coverage & attribution</summary><p>OpenStreetMap / OpenMapTiles via OpenFreeMap. Building height may be inferred or missing; this view does not claim survey-grade geometry, all physical signs or full interiors. Fictional theme only.</p></details><div class="controls" style="margin-top:8px"><a href="./world/">Playable Manhattan</a><a href="./">Home</a></div></section>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+'use strict';
+const status=document.getElementById('status');
+const boroughs=Object.freeze([
+{name:'Manhattan',center:[-73.9855,40.7580]},
+{name:'Brooklyn',center:[-73.985,40.694]},
+{name:'Queens',center:[-73.922,40.746]},
+{name:'Bronx',center:[-73.925,40.827]},
+{name:'Staten Island',center:[-74.075,40.643]}
+]);
+const bounds=[[-74.257159,40.496010],[-73.699215,40.915568]];
+if(!window.maplibregl){status.textContent='Map engine unavailable. Check your network and reload.';}else{
+const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:boroughs[0].center,zoom:15.8,pitch:62,bearing:-25,maxPitch:75,maxBounds:[[-74.40,40.35],[-73.55,41.05]],antialias:true});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+map.addControl(new maplibregl.ScaleControl({unit:'metric'}));
+let loaded=false,extinction=false;const original=new Map();
+function go(center){map.flyTo({center,zoom:15.8,pitch:62,bearing:-25,essential:false});}
+for(const b of boroughs){const btn=document.createElement('button');btn.type='button';btn.textContent=b.name;btn.addEventListener('click',()=>go(b.center));document.getElementById('boroughs').append(btn);}
+document.getElementById('overview').onclick=()=>map.fitBounds(bounds,{padding:40,pitch:0,bearing:0,duration:900});
+document.getElementById('tilt').onclick=()=>map.easeTo({pitch:map.getPitch()>20?0:62});
+document.getElementById('theme').onclick=()=>{if(!loaded)return;extinction=!extinction;for(const [id,paint] of original){map.setPaintProperty(id,'fill-extrusion-color',extinction?'#75615b':paint??'#ddd');}map.setLight(extinction?{anchor:'map',color:'#e7ab90',intensity:.35,position:[1.5,220,55]}:{anchor:'viewport',color:'#ffffff',intensity:.5,position:[1.15,210,30]});status.textContent=extinction?'Extinction palette active — fictional appearance only.':'Normal geography palette.';};
+map.on('load',()=>{loaded=true;let layers=map.getStyle().layers.filter(l=>l.type==='fill-extrusion'&&l['source-layer']==='building');if(!layers.length&&map.getSource('openmaptiles')){const label=map.getStyle().layers.find(l=>l.type==='symbol');map.addLayer({id:'ugn-buildings',type:'fill-extrusion',source:'openmaptiles','source-layer':'building',minzoom:15,filter:['all',['has','render_height'],['!has','hide_3d']],paint:{'fill-extrusion-color':'#b3aba3','fill-extrusion-height':['get','render_height'],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.9}},label?.id);layers=map.getStyle().layers.filter(l=>l.id==='ugn-buildings');}
+for(const l of layers)original.set(l.id,l.paint?.['fill-extrusion-color']);status.textContent=layers.length?'Map ready. Select a borough or explore freely.':'Map ready; 3D building layer unavailable in current style.';});
+map.on('error',()=>{status.textContent=loaded?'Some map tiles could not be loaded.':'Unable to load map data. Check your connection.';});
+}
+</script></body></html>
