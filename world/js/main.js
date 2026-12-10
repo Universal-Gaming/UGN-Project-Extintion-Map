@@ -135,7 +135,25 @@ async function initApp() {
   await showLoadingStage('Generating building footprints and facades...', 'blocks');
   const cityBlocks = buildCityBlocks(scene, landmarkColliders);
   markInit('blocks');
-  const allColliders = [...landmarkColliders, ...cityBlocks.colliders, ...boroughs.colliders, ...(cityGrid.colliders || [])];
+  let surveyPilot = null;
+  const requestedPilot = new URLSearchParams(location.search).get('survey');
+  if (requestedPilot === 'brooklyn' || requestedPilot === 'queens') {
+    const badge = document.createElement('div');
+    badge.style.cssText = 'position:fixed;bottom:12px;left:12px;z-index:10000;background:#111c;color:#fff;padding:8px 12px;max-width:280px;font:12px system-ui;pointer-events:none';
+    badge.setAttribute('role','status');
+    badge.textContent = 'Loading NYC survey: '+requestedPilot;
+    document.body.append(badge);
+    if (loadingStatus) loadingStatus.textContent = 'Importing official NYC survey pilot…';
+    try {
+      const {buildSurveyPilot} = await import('./survey-pilot.js');
+      surveyPilot = await buildSurveyPilot(scene, boroughs, requestedPilot);
+      badge.textContent = 'GIS pilot: '+requestedPilot+' · '+surveyPilot.data.buildings.length+' buildings · '+surveyPilot.data.streets.length+' centerlines · '+surveyPilot.data.missingHeights+' heights missing · experimental flat terrain';
+    } catch (error) {
+      badge.textContent = 'Survey unavailable; original world retained.';
+      console.warn('NYC survey pilot failed',error);
+    }
+  }
+  const allColliders = [...landmarkColliders, ...cityBlocks.colliders, ...boroughs.colliders, ...(cityGrid.colliders || []), ...(surveyPilot?.colliders || [])];
 
   await showLoadingStage('Placing trees, streetlights and street furniture...', 'streetDetails');
   const streetDetails = buildStreetDetails(scene, allColliders);
@@ -177,6 +195,12 @@ async function initApp() {
       controllerManager.setMode(Object.hasOwn(controllerManager.entities, saved.activeMode) ? saved.activeMode : 'car');
     }
   } catch { /* Missing or unavailable storage does not prevent playing. */ }
+
+  if (surveyPilot) {
+    // Survey starts in helicopter mode above the surveyed neighborhood to avoid spawning inside buildings.
+    controllerManager.setMode('helicopter');
+    controllerManager.teleportActiveTo(surveyPilot.center.x,surveyPilot.center.z,0,250);
+  }
 
   function savePlayerState() {
     try {
