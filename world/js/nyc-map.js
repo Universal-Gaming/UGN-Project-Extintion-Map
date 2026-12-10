@@ -212,7 +212,14 @@ function loadCitywideRoads() {
     const data = await new Response(stream).json();
     if (data.version !== 1 || data.records.length < 50000) throw Error('Incomplete citywide street data');
     const minor = new TiledLayer(2000), major = new TiledLayer(2000), labels=[];
+    // The atlas contains 119k+ street records. Build its paths in short time slices
+    // so the playable scene keeps receiving input and animation frames.
+    let sliceStart=performance.now();
     for (const [name,width,type,flat] of data.records) {
+      if(performance.now()-sliceStart>8){
+        await new Promise(resolve=>setTimeout(resolve,0));
+        sliceStart=performance.now();
+      }
       const pts=[];
       for(let i=0;i<flat.length;i+=2)pts.push({x:flat[i],z:flat[i+1]});
       if(pts.length<2)continue;
