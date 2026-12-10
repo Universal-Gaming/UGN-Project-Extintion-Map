@@ -25,9 +25,25 @@ import { CityAudioSystem } from './audio-system.js';
 
 // Application setup, shader warm-up and frame loop.
 
+function showStartupFailure(message) {
+  const overlay=document.getElementById('loading-overlay');
+  const status=document.getElementById('loading-status');
+  const fill=document.getElementById('loading-progress');
+  document.documentElement.dataset.ugnWorldReady='false';
+  overlay?.classList.remove('hidden');
+  if(fill){fill.style.animation='none';fill.style.transition='none';}
+  if(status){
+    status.replaceChildren(document.createTextNode(message+' '));
+    const url=new URL(location.href);url.searchParams.set('graphics','low');
+    const retry=document.createElement('a');retry.href=url.href;
+    retry.textContent='Restart with reduced graphics';retry.style.cssText='color:#ffb6a8;text-decoration:underline;pointer-events:auto';
+    status.append(retry);
+  }
+}
+
 async function initApp() {
   const diagnosticsEnabled=new URLSearchParams(location.search).has('diagnostics');
-  const reducedGraphics=new URLSearchParams(location.search).get('graphics')==='low';
+  const reducedGraphics=new URLSearchParams(location.search).get('graphics')!=='high';
   const container = document.getElementById('canvas-container');
   const loadingOverlay = document.getElementById('loading-overlay');
   const loadingStatus = document.getElementById('loading-status');
@@ -119,10 +135,8 @@ async function initApp() {
   let gpuLost=false;
   renderer.backend.device?.lost.then(info=>{
     gpuLost=true;
-    document.documentElement.dataset.ugnWorldReady='false';
     renderer.setAnimationLoop(null);
-    if(loadingOverlay)loadingOverlay.classList.remove('hidden');
-    if(loadingStatus){loadingStatus.textContent='Graphics device lost. Try reduced graphics or restart the browser.';const retry=document.createElement('a');const url=new URL(location.href);url.searchParams.set('graphics','low');retry.href=url.href;retry.textContent=' Open reduced graphics';loadingStatus.append(retry);}
+    showStartupFailure('Graphics device lost. Restart with reduced graphics.');
     console.error('UGN graphics device lost',info.message);
   });
   markInit('renderer');
@@ -814,6 +828,8 @@ async function initApp() {
   if (elFps) elFps.textContent = '60';
 
   renderer.setAnimationLoop((now) => {
+    try {
+    if(gpuLost)return;
     const rawDt = (now - lastTime) * 0.001;
     lastTime = now;
     const dt = Math.min(Math.max(rawDt, 0.001), 0.05);
@@ -882,7 +898,10 @@ async function initApp() {
       // compiled), i.e. until the city is actually on screen
       const device = renderer.backend.device;
       beginLoadingStage('Waiting for graphics to finish the first frame...', 'gpu');
-      Promise.resolve(device && device.queue.onSubmittedWorkDone()).then(() => {
+      let firstFrameTimer;
+      const submitted=Promise.resolve(device && device.queue.onSubmittedWorkDone());
+      const deadline=new Promise((_,reject)=>{firstFrameTimer=setTimeout(()=>reject(new Error('First GPU frame timed out')),60000);});
+      Promise.race([submitted,deadline]).then(() => {
         if(gpuLost)return;
         markInit('gpu');
         console.log(`[init] ${initTimings.join(', ')}`);
@@ -891,7 +910,11 @@ async function initApp() {
         if (loadingOverlay) loadingOverlay.classList.add('hidden');
         audioSystem.ready = true;
         document.documentElement.dataset.ugnWorldReady='true';
-      }).catch(error=>{console.error('First GPU frame failed',error);});
+      }).catch(error=>{
+        gpuLost=true;renderer.setAnimationLoop(null);
+        console.error('First GPU frame failed',error);
+        showStartupFailure('The graphics engine could not finish its first frame.');
+      }).finally(()=>clearTimeout(firstFrameTimer));
     }
 
     // Telemetry uses wall time, not the clamped simulation step, so slow frames and high-refresh displays report
@@ -919,7 +942,15 @@ async function initApp() {
       const where = cameraSystem.getActivePreset().category === 'follow' ? activeEnt.position : cameraSystem.currentPos;
       renderLocation(getLocationLabel(where.x, where.z));
     }
+    } catch(error) {
+      gpuLost=true;renderer.setAnimationLoop(null);
+      console.error('UGN render loop failed',error);
+      showStartupFailure('The graphics engine encountered a rendering error.');
+    }
   });
 }
 
-initApp();
+initApp().catch(error=>{
+  console.error('UGN startup failed',error);
+  showStartupFailure('Project: Extinction could not finish initializing.');
+});
