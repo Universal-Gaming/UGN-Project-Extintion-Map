@@ -26,6 +26,7 @@ import { CityAudioSystem } from './audio-system.js';
 // Application setup, shader warm-up and frame loop.
 
 async function initApp() {
+  const diagnosticsEnabled=new URLSearchParams(location.search).has('diagnostics');
   const container = document.getElementById('canvas-container');
   const loadingOverlay = document.getElementById('loading-overlay');
   const loadingStatus = document.getElementById('loading-status');
@@ -817,6 +818,10 @@ async function initApp() {
     lightingSystem.update(cameraSystem.currentPos);
     colorGrade.update();
     mapSystem.update();
+    if (diagnosticsEnabled) {
+      const p=controllerManager.getActiveEntity().position;
+      document.documentElement.dataset.ugnPosition=JSON.stringify({x:p.x,y:p.y,z:p.z,mode:controllerManager.activeMode});
+    }
     audioSystem.update(dt, elapsed, cameraSystem.camera, lightingSystem.activePresetId === 'midnight');
     if (warmedUp) updateSceneCulling(cameraSystem.camera.position); // the warm-up frame draws every chunk
     // Traffic collisions can move the player after controller updates; finalize moving hierarchies here.
@@ -857,6 +862,7 @@ async function initApp() {
         setLoadingProgress(1);
         if (loadingOverlay) loadingOverlay.classList.add('hidden');
         audioSystem.ready = true;
+        document.documentElement.dataset.ugnWorldReady='true';
       });
     }
 
