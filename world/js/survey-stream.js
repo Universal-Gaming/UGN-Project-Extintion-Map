@@ -1,4 +1,5 @@
-import {tileAt,toLonLat,toWorld,inside} from './nyc-survey.mjs';
+import {toLonLat,toWorld,inside} from './nyc-survey.mjs';
+import {selectSurveyTiles} from './survey-selection.mjs';
 import {buildSurveyPilot} from './survey-pilot.js';
 // Citywide opt-in/default streaming: at most nine nearby outer-borough tiles, one request in flight.
 export function createSurveyStream(scene,boroughs,controller,{name,initial,report=()=>{}}){
@@ -20,25 +21,21 @@ export function createSurveyStream(scene,boroughs,controller,{name,initial,repor
  }catch(error){retry.set(tile.id,performance.now()+60000);report('Some NYC survey tiles unavailable; original scenery retained.');console.warn('Survey stream',error);}
  finally{busy=false;}
  }
- return {setExtinction(value){if(value===extinction)return;extinction=value;for(const v of active.values())v.setExtinction?.(value);},groundAt(x,z){const ll=toLonLat(x,z);for(const v of active.values())if(inside(ll,v.data.bounds))return v.groundAt(x,z);return null;},update(pos,now){
+ return {setExtinction(value){if(value===extinction)return;extinction=value;for(const v of active.values())v.setExtinction?.(value);},groundAt(x,z){const ll=toLonLat(x,z);for(const v of active.values())if(inside(ll,v.data.bounds))return v.groundAt(x,z);return null;},update(pos,now,look=null){
  if(now<next)return;next=now+1000;
- const [lon,lat]=toLonLat(pos.x,pos.z),center=tileAt(lon,lat);
- const wanted=new Map();
- if(center&&isOuter(pos.x,pos.z)){
- for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){
- const tile=tileAt(center.center[0]+dx*.004,center.center[1]+dz*.003);
- if(!tile)continue;
- const p=toWorld(...tile.center);
- if(tile.id===center.id||isOuter(p.x,p.z))wanted.set(tile.id,tile);
- }
- }
+ const wanted=new Map(selectSurveyTiles(pos,isOuter,{look}).map(tile=>[tile.id,tile]));
  desired=wanted;
  // An explicit pilot is retained until the player moves out of its vicinity, then continuous tiles take over.
  for(const [id,v] of active){if(!id.startsWith('grid-')&&Math.hypot(pos.x-v.center.x,pos.z-v.center.z)<450)return;}
- for(const [id,v] of active)if(!desired.has(id))remove(id,v);
+ for(const [id,v] of active)if(!desired.has(id)&&Math.hypot(pos.x-v.center.x,pos.z-v.center.z)>650)remove(id,v);
+ // Keep a bounded resident set even when retained tiles overlap the next request window.
+ while(active.size>9){const far=[...active].filter(([id])=>!desired.has(id)).sort((a,b)=>Math.hypot(pos.x-b[1].center.x,pos.z-b[1].center.z)-Math.hypot(pos.x-a[1].center.x,pos.z-a[1].center.z))[0];if(!far)break;remove(...far);}
  if(busy||!desired.size)return;
  const missing=[...desired.values()].filter(t=>!active.has(t.id)&&now>=(retry.get(t.id)||0));
  missing.sort((a,b)=>{const aa=toWorld(...a.center),bb=toWorld(...b.center);return Math.hypot(pos.x-aa.x,pos.z-aa.z)-Math.hypot(pos.x-bb.x,pos.z-bb.z);});
- if(missing.length)void load(missing[0]);
+ if(missing.length){
+ if(active.size>=9){const old=[...active].filter(([id])=>!desired.has(id)).sort((a,b)=>Math.hypot(pos.x-b[1].center.x,pos.z-b[1].center.z)-Math.hypot(pos.x-a[1].center.x,pos.z-a[1].center.z))[0];if(!old)return;remove(...old);}
+ void load(missing[0]);
+ }
  }};
 }
