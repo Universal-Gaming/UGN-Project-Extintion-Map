@@ -22,6 +22,7 @@ import { LightingSystem } from './lighting.js';
 import { NYCMapSystem } from './nyc-map.js';
 import { setupSceneCulling, updateSceneCulling } from './scene-culling.js';
 import { CityAudioSystem } from './audio-system.js';
+import {deviceProfile,FrameGate,nextScale} from './ugn-gpu-budget.mjs';
 
 // Application setup, shader warm-up and frame loop.
 
@@ -44,7 +45,7 @@ function showStartupFailure(message) {
 
 async function initApp() {
   const diagnosticsEnabled=new URLSearchParams(location.search).has('diagnostics');
-  const reducedGraphics=new URLSearchParams(location.search).get('graphics')!=='high';
+  let reducedGraphics=new URLSearchParams(location.search).get('graphics')!=='high';
   const container = document.getElementById('canvas-container');
   const loadingOverlay = document.getElementById('loading-overlay');
   const loadingStatus = document.getElementById('loading-status');
@@ -133,11 +134,20 @@ async function initApp() {
     if (loadingStatus) loadingStatus.textContent = 'Project: Extinction needs WebGPU, which this browser does not have. Try a recent Chrome, Edge or Safari.';
     return;
   }
+  const profile=deviceProfile(renderer.backend.device);
+  if(!profile.core){reducedGraphics=true;renderer.shadowMap.enabled=false;}
+  let renderScale=reducedGraphics?.65:1;
+  renderer.setPixelRatio(renderScale);
+  const frameGate=new FrameGate(profile.maxFrames);
+  if(diagnosticsEnabled)document.documentElement.dataset.ugnGpuProfile=JSON.stringify(profile);
+  console.info('UGN WebGPU profile',profile);
   let gpuLost=false;
   renderer.backend.device?.lost.then(info=>{
     gpuLost=true;
     renderer.setAnimationLoop(null);
     showStartupFailure('Graphics device lost. Restart with reduced graphics.');
+    // Reload creates a new device and reconstructs all resources; one automatic attempt per tab.
+    if(info.reason!=='destroyed')try{const key='ugn-webgpu-recovery-attempt';if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,'1');const url=new URL(location.href);url.searchParams.set('graphics','low');url.searchParams.set('recovered','1');setTimeout(()=>location.replace(url.href),750);}}catch{}
     console.error('UGN graphics device lost',info.message);
   });
   markInit('renderer');
@@ -238,7 +248,7 @@ async function initApp() {
   {
     const {createSurveyStream} = await import('./survey-stream.js');
     surveyStream = createSurveyStream(scene, boroughs, controllerManager, {
-      name: requestedPilot, initial: null,
+      name: requestedPilot, initial: null, profile,
       report: message => { if (surveyBadge) surveyBadge.textContent = message; }
     });
   }
@@ -740,12 +750,13 @@ async function initApp() {
   let warmedUp=false;
   let firstFrameReady=false;
   let frameInFlight=false;
+  let nextQualityCheck=0;
 
   if (elFps) elFps.textContent = '60';
 
   renderer.setAnimationLoop((now) => {
     try {
-    if(gpuLost||frameInFlight)return;
+    if(gpuLost||(!firstFrameReady&&frameInFlight)||!frameGate.canSubmit())return;
     const rawDt = (now - lastTime) * 0.001;
     lastTime = now;
     const dt = Math.min(Math.max(rawDt, 0.001), 0.05);
@@ -788,8 +799,9 @@ async function initApp() {
 
     // Limit GPU submissions to one outstanding frame, including during shader compilation.
     frameInFlight=true;
+    surveyStream?.updateLOD(cameraSystem.camera.position);
     renderPipeline.render();
-    const submitted=Promise.resolve(renderer.backend.device?.queue.onSubmittedWorkDone());
+    const submitted=frameGate.submit(renderer.backend.device.queue.onSubmittedWorkDone());
     if (!warmedUp) {
       warmedUp = true;
       markInit('firstFrame');
@@ -833,6 +845,8 @@ async function initApp() {
       const mph = Math.round(Math.abs(activeEnt.speed) * 2.237);
       const altFt = Math.max(0, Math.round(activeEnt.position.y * 3.281));
 
+      if(firstFrameReady && reducedGraphics && now>=nextQualityCheck){nextQualityCheck=now+4000;const scale=nextScale(renderScale,1000/Math.max(currentFps,1));if(scale!==renderScale){renderScale=scale;renderer.setPixelRatio(scale);}}
+      if(diagnosticsEnabled)document.documentElement.dataset.ugnResources=JSON.stringify({...(surveyStream?.stats()||{}),pendingFrames:frameGate.pending,renderScale});
       if (elFps) {
         elFps.textContent = String(currentFps);
         elFps.className = currentFps >= 50 ? 'fps-ok' : currentFps >= 30 ? 'fps-warn' : 'fps-bad';
