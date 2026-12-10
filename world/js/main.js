@@ -160,34 +160,29 @@ async function initApp() {
   await showLoadingStage('Generating building footprints and facades...', 'blocks');
   const cityBlocks = buildCityBlocks(scene, landmarkColliders);
   markInit('blocks');
-  try {
-    const {loadTerrain} = await import('./nyc-terrain.mjs');
-    boroughs.surveyTerrain=await loadTerrain();
-    console.info('Verified DEM loaded',boroughs.surveyTerrain.meta.source);
-    document.documentElement.dataset.ugnTerrainReady='true';
-  } catch(error) { console.warn('Survey terrain unavailable; original terrain retained',error.message); }
-  let surveyPilot = null;
-  let surveyBadge = null;
-  const surveyNames = ['brooklyn','queens','bronx','staten','manhattan'];
-  const requestedPilot = new URLSearchParams(location.search).get('survey');
-  if (surveyNames.includes(requestedPilot)) {
-    const badge = document.createElement('div');
-    badge.style.cssText = 'position:fixed;bottom:12px;left:12px;z-index:10000;background:#111c;color:#fff;padding:8px 12px;max-width:280px;font:12px system-ui;pointer-events:none';
-    surveyBadge = badge;
-    badge.setAttribute('role','status');
-    badge.textContent = 'Loading NYC survey: '+requestedPilot;
-    document.body.append(badge);
-    if (loadingStatus) loadingStatus.textContent = 'Importing official NYC survey pilot…';
-    try {
-      const {buildSurveyPilot} = await import('./survey-pilot.js');
-      surveyPilot = await buildSurveyPilot(scene, boroughs, requestedPilot);
-      badge.textContent = 'GIS pilot: '+requestedPilot+' · '+surveyPilot.data.buildings.length+' buildings · '+surveyPilot.data.streets.length+' street records · '+surveyPilot.data.missingHeights+' heights missing · experimental flat terrain';
-    } catch (error) {
-      badge.textContent = 'Survey unavailable; original world retained.';
-      console.warn('NYC survey pilot failed',error);
-    }
+  // Optional GIS downloads must never hold the first playable frame.
+  let terrainSettled=false;
+  const requestedPilot=new URLSearchParams(location.search).get('survey');
+  const {PILOTS,toWorld:surveyToWorld}=await import('./nyc-survey.mjs');
+  const pilot=Object.hasOwn(PILOTS,requestedPilot)?PILOTS[requestedPilot]:null;
+  let surveyBadge=null;
+  if(pilot){
+    surveyBadge=document.createElement('div');
+    surveyBadge.style.cssText='position:fixed;bottom:12px;left:12px;z-index:10000;background:#111c;color:#fff;padding:8px 12px;max-width:280px;font:12px system-ui;pointer-events:none';
+    surveyBadge.setAttribute('role','status');
+    surveyBadge.textContent='Survey tiles load after the first frame';
+    document.body.append(surveyBadge);
   }
-  const allColliders = [...landmarkColliders, ...cityBlocks.colliders, ...boroughs.colliders, ...(cityGrid.colliders || []), ...(surveyPilot?.colliders || [])];
+  async function startSurveyTerrain(){
+    try{
+      const {loadTerrain}=await import('./nyc-terrain.mjs');
+      boroughs.surveyTerrain=await loadTerrain((url,options)=>fetch(url,{...options,signal:AbortSignal.timeout(25000)}));
+      document.documentElement.dataset.ugnTerrainReady='true';
+      console.info('Verified DEM loaded',boroughs.surveyTerrain.meta.source);
+    }catch(error){console.warn('Survey terrain unavailable; original terrain retained',error.message);}
+    finally{terrainSettled=true;}
+  }
+  const allColliders = [...landmarkColliders, ...cityBlocks.colliders, ...boroughs.colliders, ...(cityGrid.colliders || [])];
 
   await showLoadingStage('Placing trees, streetlights and street furniture...', 'streetDetails');
   const streetDetails = buildStreetDetails(scene, allColliders);
@@ -210,7 +205,6 @@ async function initApp() {
   // 4. Initialize Third-Person Controllers (Person, Car, Cyclist, Helicopter) & Multi-Camera System
   await showLoadingStage('Preparing player, vehicles and controls...', 'controllers');
   const controllerManager = new ThirdPersonControllerManager(scene, allColliders);
-  const {toWorld: surveyToWorld} = await import('./nyc-survey.mjs');
   const corners=[[-74.27,40.49],[-74.27,40.92],[-73.69,40.49],[-73.69,40.92]].map(p=>surveyToWorld(...p));
   controllerManager.citywideBounds={minX:Math.min(...corners.map(p=>p.x)),maxX:Math.max(...corners.map(p=>p.x)),minZ:Math.min(...corners.map(p=>p.z)),maxZ:Math.max(...corners.map(p=>p.z))};
   controllerManager.citywideBridgeGround=boroughs.bridgeGroundAt;
@@ -235,11 +229,7 @@ async function initApp() {
     }
   } catch { /* Missing or unavailable storage does not prevent playing. */ }
 
-  if (surveyPilot) {
-    // Survey starts in helicopter mode above the surveyed neighborhood to avoid spawning inside buildings.
-    controllerManager.setMode('helicopter');
-    controllerManager.teleportActiveTo(surveyPilot.center.x,surveyPilot.center.z,0,250);
-  }
+  if(pilot){const center=surveyToWorld(...pilot.center);controllerManager.setMode('helicopter');controllerManager.teleportActiveTo(center.x,center.z,0,250);}
 
   // Stream nearby surveyed outer borough geometry in the default game as well as explicit pilot modes.
   // Keep the detailed Manhattan engine intact.
@@ -247,7 +237,7 @@ async function initApp() {
   {
     const {createSurveyStream} = await import('./survey-stream.js');
     surveyStream = createSurveyStream(scene, boroughs, controllerManager, {
-      name: requestedPilot, initial: surveyPilot,
+      name: requestedPilot, initial: null,
       report: message => { if (surveyBadge) surveyBadge.textContent = message; }
     });
   }
@@ -293,7 +283,7 @@ async function initApp() {
   const cullingRoots = ['ManhattanCityGrid', 'ManhattanCityBlocks', 'ManhattanStreetDetails', 'ManhattanLandmarks', 'Boroughs', 'RoadMarkings']
     .map((name) => scene.getObjectByName(name))
     .filter(Boolean);
-  setupSceneCulling(scene, cullingRoots, lightingSystem.sunLight.shadow);
+  setupSceneCulling(scene, cullingRoots, reducedGraphics ? null : lightingSystem.sunLight.shadow);
 
   // Initialize static world matrices once, including the chunks and shadow proxies created above.
   // Crowd, tree and building-detail animation changes instance/pose buffers, not Object3D transforms.
@@ -633,6 +623,7 @@ async function initApp() {
     controllerManager,
     cameraSystem,
     allBlocks: cityBlocks.allBlocks,
+    deferCitywideRoads: true,
     onToggle: (open) => {
       controllerManager.resetInput();
       touchControls.setEnabled(!open);
@@ -737,99 +728,23 @@ async function initApp() {
   if (document.fonts) document.fonts.ready.then(placeModeIndicator);
   markInit('ui');
 
-  // Compile shaders behind the loading screen. Overlapping compileAsync() jobs keep compilation moving
-  // while individual jobs yield to the browser.
-  const COMPILE_POOL = 16;
-  const nextTask = () => (globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise((resolve) => setTimeout(resolve, 0)));
-  async function precompileShaders() {
-    if(reducedGraphics)return;
-    await showLoadingStage('Preparing reflections and bloom...', 'postFX');
-    // An empty frame first: it sets up the post-processing chain, which configures the scene pass's render target
-    // (MSAA samples, depth format), so the pipelines compiled below are the very ones the scene pass asks for
-    scene.visible = false;
-    renderPipeline.render();
-    scene.visible = true;
-    markInit('postFX');
-
-    // Every visible object with frustum culling off (like the warm-up frame, see the loop). Plain meshes that share
-    // a material share its shader, so one job compiles them in turn (the first build serves the rest); every
-    // instanced mesh gets a build of its own unless its chunks share a pipeline
-    const culled = [];
-    const jobs = [];
-    const jobByMaterial = new Map();
-    const pipelines = new Set();
-    scene.traverseVisible((o) => {
-      if (o.frustumCulled) {
-        culled.push(o);
-        o.frustumCulled = false;
-      }
-      if (!o.isMesh && !o.isLine && !o.isPoints && !o.isSprite) return;
-      // Use the first visible chunk: the original representative may be in an inactive tree cell. Shadow stand-ins
-      // only draw in the shadow maps (the warm-up frame compiles those).
-      if (o.userData.shadowProxy) return;
-      const pipeline = o.userData.sharesPipelineWith || o;
-      if (pipelines.has(pipeline)) return;
-      pipelines.add(pipeline);
-      if (o.isInstancedMesh || Array.isArray(o.material)) {
-        jobs.push([o]);
-        return;
-      }
-      let job = jobByMaterial.get(o.material);
-      if (!job) {
-        job = [];
-        jobByMaterial.set(o.material, job);
-        jobs.push(job);
-      }
-      job.push(o);
-    });
-
-    await showLoadingStage(`Compiling scene shaders... 0 / ${jobs.length} batches`, 'compile', false);
-    renderer.setRenderTarget(scenePass.renderTarget);
-    renderer.setMRT(sceneMRT);
-    const compile = async (object) => {
-      // Each compile starts in a task of its own: compileAsync() keeps one precompilation state on the renderer,
-      // which must not be mid-step for two of them in the same microtask checkpoint
-      await nextTask();
-      try {
-        await renderer.compileAsync(object, cameraSystem.camera, scene);
-      } catch (e) {
-        console.warn('[compile]', e); // the warm-up frame compiles it instead
-      }
-    };
-    let next = 0;
-    let done = 0;
-    const worker = async () => {
-      while (next < jobs.length) {
-        const job = jobs[next++];
-        for (const object of job) await compile(object);
-        done++;
-        if (loadingStatus) loadingStatus.textContent = `Compiling scene shaders... ${done} / ${jobs.length} batches`;
-        setStageProgress(done / jobs.length);
-      }
-    };
-    await Promise.all(Array.from({ length: COMPILE_POOL }, worker));
-    renderer.setMRT(null);
-    renderer.setRenderTarget(null);
-    for (const o of culled) o.frustumCulled = true;
-  }
-
-  await precompileShaders();
-  markInit('compile');
-  await showLoadingStage('Preparing shadows and the first frame...', 'warmup');
-
+  // Lazy shader compilation through the normal culled view, never the entire city.
+  await showLoadingStage('Rendering nearby streets and the first frame...', 'warmup');
   // 6. Animation Loop
   let lastTime = performance.now();
   let elapsed = 0;
   let frameCount = 0;
   let fpsTimer = 0;
   let nextPlayerSave = 0;
-  let warmedUp = false; // see the first frame below
+  let warmedUp=false;
+  let firstFrameReady=false;
+  let frameInFlight=false;
 
   if (elFps) elFps.textContent = '60';
 
   renderer.setAnimationLoop((now) => {
     try {
-    if(gpuLost)return;
+    if(gpuLost||frameInFlight)return;
     const rawDt = (now - lastTime) * 0.001;
     lastTime = now;
     const dt = Math.min(Math.max(rawDt, 0.001), 0.05);
@@ -839,7 +754,7 @@ async function initApp() {
     gamepadControls.update(dt);
     controllerManager.update(dt, elapsed, cameraSystem.initialized ? cameraSystem.currentPos : null);
     cameraSystem.update(dt, elapsed);
-    if (surveyStream) {surveyStream.setExtinction(lightingSystem.activePresetId==='extinction');surveyStream.update(controllerManager.getActiveEntity().position,now);}
+    if (firstFrameReady && terrainSettled && surveyStream) {surveyStream.setExtinction(lightingSystem.activePresetId==='extinction');surveyStream.update(controllerManager.getActiveEntity().position,now);}
     streetDetails.signalClock.value = elapsed;
     trafficSystem.update(
       dt,
@@ -866,40 +781,21 @@ async function initApp() {
       document.documentElement.dataset.ugnPosition=JSON.stringify({x:p.x,y:p.y,z:p.z,mode:controllerManager.activeMode,terrainHeight:surveyStream?.groundAt(p.x,p.z)??null});
     }
     audioSystem.update(dt, elapsed, cameraSystem.camera, lightingSystem.activePresetId === 'midnight');
-    if (warmedUp) updateSceneCulling(cameraSystem.camera.position); // the warm-up frame draws every chunk
+    updateSceneCulling(cameraSystem.camera.position);
     // Traffic collisions can move the player after controller updates; finalize moving hierarchies here.
-    for (const root of dynamicRoots) root.updateMatrixWorld();
+    for (const root of dynamicRoots) root?.updateMatrixWorld();
 
-    // Render frame via TSL RenderPipeline (SSR + Bloom)
-    if (!warmedUp && !reducedGraphics) {
-      // First frame = pipeline warm-up behind the loading screen, for what precompileShaders() can't reach (the shadow
-      // map passes): with frustum culling off, every visible material's pipelines compile now instead of stalling the
-      // first time the camera turns towards it (one chunk / shadow stand-in per shared pipeline is enough)
-      const culled = [];
-      const pipelines = new Set();
-      scene.traverseVisible((o) => {
-        const pipeline = o.userData.sharesPipelineWith || o;
-        if (pipelines.has(pipeline)) return;
-        pipelines.add(pipeline);
-        if (o.frustumCulled) {
-          culled.push(o);
-          o.frustumCulled = false;
-        }
-      });
-      renderPipeline.render();
-      for (const o of culled) o.frustumCulled = true;
-      markInit('warmup');
-    }
+    // Limit GPU submissions to one outstanding frame, including during shader compilation.
+    frameInFlight=true;
     renderPipeline.render();
+    const submitted=Promise.resolve(renderer.backend.device?.queue.onSubmittedWorkDone());
     if (!warmedUp) {
       warmedUp = true;
       markInit('firstFrame');
       // The loading screen stays up until the GPU has got through the first frame (and the pipelines its warm-up
       // compiled), i.e. until the city is actually on screen
-      const device = renderer.backend.device;
       beginLoadingStage('Waiting for graphics to finish the first frame...', 'gpu');
       let firstFrameTimer;
-      const submitted=Promise.resolve(device && device.queue.onSubmittedWorkDone());
       const deadline=new Promise((_,reject)=>{firstFrameTimer=setTimeout(()=>reject(new Error('First GPU frame timed out')),60000);});
       Promise.race([submitted,deadline]).then(() => {
         if(gpuLost)return;
@@ -909,12 +805,17 @@ async function initApp() {
         setLoadingProgress(1);
         if (loadingOverlay) loadingOverlay.classList.add('hidden');
         audioSystem.ready = true;
+        firstFrameReady=true;
         document.documentElement.dataset.ugnWorldReady='true';
+        void startSurveyTerrain();
+        mapSystem.startCitywideRoads?.();
       }).catch(error=>{
         gpuLost=true;renderer.setAnimationLoop(null);
         console.error('First GPU frame failed',error);
         showStartupFailure('The graphics engine could not finish its first frame.');
-      }).finally(()=>clearTimeout(firstFrameTimer));
+      }).finally(()=>{clearTimeout(firstFrameTimer);frameInFlight=false;});
+    }else{
+      submitted.catch(error=>{gpuLost=true;renderer.setAnimationLoop(null);showStartupFailure('The graphics engine stopped rendering.');console.error(error);}).finally(()=>{frameInFlight=false;});
     }
 
     // Telemetry uses wall time, not the clamped simulation step, so slow frames and high-refresh displays report
