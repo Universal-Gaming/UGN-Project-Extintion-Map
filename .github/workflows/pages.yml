@@ -69,6 +69,7 @@ jobs:
           node --check /tmp/recon-check.js
           node --check world/js/nyc-survey.mjs
           node --input-type=module --check < world/js/survey-pilot.js
+          node --input-type=module --check < world/js/survey-stream.js
           node --test world/tests/*.test.cjs
       - name: Assemble Pages artifact
         run: |
@@ -93,3 +94,30 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+  live-survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Query real NYC services for every pilot
+        run: node world/tools/ugn-live-survey.mjs
+  live-pages:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Verify deployed HTML and survey module over HTTPS
+        run: |
+          set -euo pipefail
+          base=https://universal-gaming.github.io/UGN-Project-Extintion-Map
+          curl --retry 4 --retry-all-errors --fail --silent --show-error "$base/" -o /tmp/index.html
+          grep -q 'Upper Manhattan GIS pilot' /tmp/index.html
+          curl --fail --silent --show-error "$base/world/" -o /tmp/world.html
+          grep -q 'Project: Extinction' /tmp/world.html
+          curl --fail --silent --show-error "$base/world/js/survey-stream.js" -o /tmp/survey-stream.js
+          grep -q createSurveyStream /tmp/survey-stream.js
