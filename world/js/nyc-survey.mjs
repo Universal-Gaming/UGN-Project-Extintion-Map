@@ -97,3 +97,24 @@ export async function loadPilot(name,fetcher=fetch){
  })).catch(e=>{cache.delete(name);throw e;});
  cache.set(name,pending);return pending;
 }
+
+// Continuous WGS84 tile grid covering the five boroughs, ~340 x 333 metres.
+// These are geographic query bounds, not synthetic street layouts.
+export function tileAt(lon,lat){
+ if(!Number.isFinite(lon)||!Number.isFinite(lat)||lon< -74.27||lon>= -73.69||lat<40.49||lat>=40.92)return null;
+ const ix=Math.floor((lon+74.27)/0.004),iz=Math.floor((lat-40.49)/0.003);
+ const x=-74.27+ix*0.004,z=40.49+iz*0.003;
+ return {id:'grid-'+ix+'-'+iz,bounds:[x,z,x+0.004,z+0.003],center:[x+0.002,z+0.0015]};
+}
+export async function loadTile(tile,fetcher=fetch){
+ if(!tile||!/^grid-\d+-\d+$/.test(tile.id))throw Error('Invalid survey grid tile');
+ if(cache.has(tile.id))return cache.get(tile.id);
+ const pending=cachedPilot(tile.id,fetcher,()=>Promise.all([fetchFeatures(SOURCES.buildings,tile.bounds,fetcher),fetchFeatures(SOURCES.streets,tile.bounds,fetcher)]).then(([b,s])=>{
+ const result={...normalizeBuildings(b),streets:normalizeStreets(s),bounds:tile.bounds,center:tile.center,sourceCounts:{buildings:b.length,streets:s.length}};
+ if(!result.buildings.length&&!result.streets.length)throw Error('Empty survey grid tile');
+ return result;
+ })).catch(e=>{cache.delete(tile.id);throw e;});
+ cache.set(tile.id,pending);
+ while(cache.size>24)cache.delete(cache.keys().next().value);
+ return pending;
+}
