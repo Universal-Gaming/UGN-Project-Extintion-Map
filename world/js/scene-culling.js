@@ -146,7 +146,7 @@ function replaceWithChunks(mesh, cell) {
  * Sets up the culling of the static city under `roots` (Object3Ds). `shadow` is the SunLightShadow whose cascade
  * cameras render the shadow stand-ins (none are made without it). Per-frame culling runs in updateSceneCulling().
  */
-function setupSceneCulling(scene, roots, shadow = null) {
+function setupSceneCulling(scene, roots, shadow = null, {staticCell=STATIC_CELL,shadowCell=PROXY_CELL}={}) {
   scene.updateMatrixWorld(true);
   const culled = [];
 
@@ -229,7 +229,7 @@ function setupSceneCulling(scene, roots, shadow = null) {
       if (!s) sideKeys.set(k, (s = { side: mat.side, shadowSide: mat.shadowSide }));
       return s;
     };
-    const cellKey = (x, z) => Math.floor(x / PROXY_CELL) + ',' + Math.floor(z / PROXY_CELL);
+    const cellKey = (x, z) => Math.floor(x / shadowCell) + ',' + Math.floor(z / shadowCell);
 
     const sources = [];
     for (const root of roots) {
@@ -340,7 +340,7 @@ function setupSceneCulling(scene, roots, shadow = null) {
   // Preserve the shadow stand-ins above before splitting their visible geometry.
   // These large objects stay visible at any distance and need no per-frame distance checks.
   for (const mesh of largeMeshes) {
-    if (!mesh.castShadow) replaceWithChunks(mesh, STATIC_CELL);
+    if (!mesh.castShadow) replaceWithChunks(mesh, staticCell);
   }
 
   state.culled = culled;

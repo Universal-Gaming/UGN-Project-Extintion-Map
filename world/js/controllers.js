@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import {helicopterFloor} from './ugn-render-experiment.mjs';
 import {
   ISLAND_BOUNDS,
   CENTRAL_PARK_BOUNDS,
@@ -1458,11 +1459,14 @@ class ThirdPersonControllerManager {
     h.position.z += Math.cos(h.heading) * h.speed * dt;
     h.position.y += h.verticalSpeed * dt;
 
-    if (h.position.y < 0.25) {
-      this.reportCollision(h, groundCollider, 'ground', h.position.x, 0.25, h.position.z, 0, 1, 0, -h.verticalSpeed);
+    const floor = helicopterFloor(this.getGroundHeight(h.position.x,h.position.z,'helicopter'));
+    if (h.position.y < floor) {
+      this.reportCollision(h, groundCollider, 'ground', h.position.x, floor, h.position.z, 0, 1, 0, Math.max(0,-h.verticalSpeed));
+      h.verticalSpeed=Math.max(0,h.verticalSpeed);
     }
-    h.position.y = Math.max(0.25, Math.min(380, h.position.y));
+    h.position.y = Math.max(floor, Math.min(380, h.position.y));
     this.resolveHorizontalCollision(h.position, 4.5, null, h);
+    h.position.y=Math.max(h.position.y,helicopterFloor(this.getGroundHeight(h.position.x,h.position.z,'helicopter')));
 
     const targetPitch = (h.speed / maxHorizSpeed) * 0.24;
     const targetRoll = -yawInput * 0.28;

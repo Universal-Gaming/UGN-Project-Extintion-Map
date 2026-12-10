@@ -121,13 +121,13 @@ jobs:
           run-id: 48479565999
           github-token: ${{ github.token }}
           path: original-release
-      - name: Retrieve Firefox-validated Build 133 archive containing Build 132
+      - name: Retrieve Firefox-validated Build 134 archive containing Builds 132 and 133
         uses: actions/download-artifact@v4
         with:
           name: github-pages
-          run-id: 48494676527
+          run-id: 48498433582
           github-token: ${{ github.token }}
-          path: checkpoint133
+          path: checkpoint134
       - name: Publish exact build 71 source and preserve archived build 72
         env:
           REF71: 95436037cf12d5327dd29a950e94295f36bd29e7
@@ -222,13 +222,16 @@ jobs:
           cp -a dist/preview "dist/preview-$GITHUB_SHA"
           diff -qr dist/preview "dist/preview-$GITHUB_SHA"
           mkdir -p checkpoint
-          tar -xf checkpoint133/artifact.tar -C checkpoint
+          tar -xf checkpoint134/artifact.tar -C checkpoint
           cp -a "checkpoint/preview-47668fc68fa7453d52cc3d3cad27f27f67222e4c" dist/
           grep -Fx "47668fc68fa7453d52cc3d3cad27f27f67222e4c" "dist/preview-47668fc68fa7453d52cc3d3cad27f27f67222e4c/release.txt"
           diff -qr "checkpoint/preview-47668fc68fa7453d52cc3d3cad27f27f67222e4c" "dist/preview-47668fc68fa7453d52cc3d3cad27f27f67222e4c"
           cp -a "checkpoint/preview-68fa514639bfcbca1c208bff773b576357ffe89f" dist/
           grep -Fx "68fa514639bfcbca1c208bff773b576357ffe89f" "dist/preview-68fa514639bfcbca1c208bff773b576357ffe89f/release.txt"
           diff -qr "checkpoint/preview-68fa514639bfcbca1c208bff773b576357ffe89f" "dist/preview-68fa514639bfcbca1c208bff773b576357ffe89f"
+          cp -a "checkpoint/preview-0ffa1e5aab81e36af71d99ffb7c361254934f310" dist/
+          grep -Fx "0ffa1e5aab81e36af71d99ffb7c361254934f310" "dist/preview-0ffa1e5aab81e36af71d99ffb7c361254934f310/release.txt"
+          diff -qr "checkpoint/preview-0ffa1e5aab81e36af71d99ffb7c361254934f310" "dist/preview-0ffa1e5aab81e36af71d99ffb7c361254934f310"
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -298,6 +301,7 @@ jobs:
           curl --fail --silent --show-error "$base/preview-$GITHUB_SHA/release.txt" | grep -Fx "$GITHUB_SHA"
           curl --fail --silent --show-error "$base/preview-47668fc68fa7453d52cc3d3cad27f27f67222e4c/release.txt" | grep -Fx "47668fc68fa7453d52cc3d3cad27f27f67222e4c"
           curl --fail --silent --show-error "$base/preview-68fa514639bfcbca1c208bff773b576357ffe89f/release.txt" | grep -Fx "68fa514639bfcbca1c208bff773b576357ffe89f"
+          curl --fail --silent --show-error "$base/preview-0ffa1e5aab81e36af71d99ffb7c361254934f310/release.txt" | grep -Fx "0ffa1e5aab81e36af71d99ffb7c361254934f310"
 
   browser-gameplay:
     needs: live-pages

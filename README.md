@@ -27,6 +27,20 @@ Source revision: `47668fc68fa7453d52cc3d3cad27f27f67222e4c`. [Launch archived ch
 
 Revision `68fa514639bfcbca1c208bff773b576357ffe89f`, [archived preview](https://universal-gaming.github.io/UGN-Project-Extintion-Map/preview-68fa514639bfcbca1c208bff773b576357ffe89f/?graphics=high&debug=1), Pages artifact run 48494676527. Both user reports match the executing revision, high graphics, Firefox 162 / Windows, 3399 × 1307. Default: 20.587 s startup, 12.798 s heartbeat stall, 165 builders and 51,692 corrected literals. Staged: 19.751 s startup, 9.303 s heartbeat stall, 159 builders and 49,674 corrected literals, 96 jobs in 4.854 s. Both reported zero GPU errors. Individual observations, not controlled benchmarks or proof of sustained gameplay; staged remains optional. 45 geographic tiles generated successfully (9 per borough), 3,300 building records and 1,671 street records including overlaps. 257/257 unit tests passed; hosted gameplay tests failed (device instance errors / unavailable adapters). Build #71 remains the Working Edition. Preserve #132 and #133 exact deployed preview directories.
 
+## Build #134 — Firefox performance and GIS-streaming checkpoint
+
+Revision `0ffa1e5aab81e36af71d99ffb7c361254934f310`, [archived preview](https://universal-gaming.github.io/UGN-Project-Extintion-Map/preview-0ffa1e5aab81e36af71d99ffb7c361254934f310/?graphics=high&debug=1), Pages artifact run 48498433582. Three user reports on Firefox 162 / Windows / RTX 4060 Laptop GPU, viewport 3399 × 1307, high graphics, matching executing revision, zero reported GPU errors. Measurements are individual sessions, not controlled comparisons.
+
+| Session | Startup | Heartbeat stall | FPS (600 submitted intervals) | Frame p50/p95/p99 | CPU render p50/p95/p99 | Draws / triangles (last frame) | Renderer tracked bytes |
+|---|---:|---:|---:|---|---|---|---:|
+| Manhattan lazy | 12.702 s | 7.177 s | 36.562 | 30/40/49.98 ms | 24/28/30 ms | 887 / 3,668,785 | 602930340 |
+| Manhattan staged | 20.840 s | 10.796 s | 36.832 | 30/40/50 ms | 22/26/28 ms | 1192 / 4,647,734 | 609323234 |
+| Brooklyn lazy | 13.104 s | 7.503 s | 56.390 | 10/40/40 ms | 7/17/18 ms | 210 / 1,001,989 | 630292389 |
+
+Manhattan reports had zero active survey tiles by design. Brooklyn had nine resident prebuilt tiles, 25 successful attachments, 16 evictions, zero failed/deferred/discarded requests, 32,693,736 estimated resident tile bytes against a 201,326,592-byte budget, latest tile 64 ms. Terrain ready; report position y=0.25 m while sampled terrain was 17.599 m, exposing the sea-level helicopter floor bug. CPU render metrics are main-thread render submission duration, not GPU execution time; resource bytes are renderer estimates, not VRAM. The rolling frame window and cumulative skipped-callback counters have different scopes. All three reports retain the WGSL workaround: 150/48,289, 170/51,702 and 95/30,420 builders/literals respectively.
+
+118 populated tiles and seven empty cells generated; 10,712 building records and 4,495 street records including overlaps. 259/259 regression tests passed; hosted browser gameplay jobs failed. User evidence validates startup, foreground rendering and Brooklyn tile lifecycle on this machine; not universal compatibility. Keep lazy default, preserve the exact #134 archive along with #132/#133, and do not promote over #71.
+
 ## Engineering reference
 
 Read [WebGPU engineering reference](docs/WEBGPU-ENGINEERING.md) before changing rendering, loading, GIS streaming, or graphics budgets. It records the official standards, pinned engine and upstream techniques, verified baseline evidence, known failures, and required release gates.

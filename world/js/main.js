@@ -25,6 +25,7 @@ import { CityAudioSystem } from './audio-system.js';
 import {deviceProfile,FrameGate,nextScale} from './ugn-gpu-budget.mjs';
 import {installConcreteWGSLFloats} from './ugn-wgsl-floats.mjs';
 import {FrameMetrics,rendererCounters} from './ugn-frame-metrics.mjs';
+import {renderExperiment} from './ugn-render-experiment.mjs';
 
 // Application setup, shader warm-up and frame loop.
 
@@ -50,7 +51,8 @@ async function initApp() {
   document.documentElement.dataset.ugnRuntimeRevision=runtimeRevision;
   window.UGNDebug?.log('info','Executing runtime '+runtimeRevision);
   const debugParams=new URLSearchParams(location.search);
-  const diagnosticsEnabled=debugParams.has('diagnostics')||debugParams.has('debug');
+  const experiment=renderExperiment(debugParams);
+  const diagnosticsEnabled=debugParams.has('diagnostics')||debugParams.has('debug')||!!experiment.benchmark;
   let reducedGraphics=new URLSearchParams(location.search).get('graphics')!=='high';
   const container = document.getElementById('canvas-container');
   const loadingOverlay = document.getElementById('loading-overlay');
@@ -246,7 +248,7 @@ async function initApp() {
   });
   // Reuse teleport placement so saved players return at rest, close to their last positions.
   try {
-    const saved = JSON.parse(localStorage.getItem('nyc-player-state'));
+    const saved = experiment.benchmark?null:JSON.parse(localStorage.getItem('nyc-player-state'));
     if (saved?.version === 1) {
       for (const mode of Object.keys(controllerManager.entities)) {
         const p = saved.entities?.[mode];
@@ -258,7 +260,8 @@ async function initApp() {
     }
   } catch { /* Missing or unavailable storage does not prevent playing. */ }
 
-  if(pilot){const center=surveyToWorld(...pilot.center);controllerManager.setMode('helicopter');controllerManager.teleportActiveTo(center.x,center.z,0,250);}
+  if(experiment.benchmark){controllerManager.setMode('person');controllerManager.teleportActiveTo(-15.02,182.15,Math.PI);}
+  else if(pilot){const center=surveyToWorld(...pilot.center);controllerManager.setMode('helicopter');controllerManager.teleportActiveTo(center.x,center.z,0,250);}
 
   // Stream nearby surveyed outer borough geometry in the default game as well as explicit pilot modes.
   // Keep the detailed Manhattan engine intact.
@@ -274,6 +277,7 @@ async function initApp() {
   controllerManager.citywideTerrainGround=(x,z)=>surveyStream?.groundAt(x,z)??null;
 
   function savePlayerState() {
+    if(experiment.benchmark)return;
     try {
       const entities = Object.fromEntries(Object.entries(controllerManager.entities).map(([mode, entity]) => [mode, {
         x: entity.position.x, y: entity.position.y, z: entity.position.z, heading: entity.heading
@@ -312,7 +316,7 @@ async function initApp() {
   const cullingRoots = ['ManhattanCityGrid', 'ManhattanCityBlocks', 'ManhattanStreetDetails', 'ManhattanLandmarks', 'Boroughs', 'RoadMarkings']
     .map((name) => scene.getObjectByName(name))
     .filter(Boolean);
-  setupSceneCulling(scene, cullingRoots, reducedGraphics ? null : lightingSystem.sunLight.shadow);
+  setupSceneCulling(scene, cullingRoots, reducedGraphics ? null : lightingSystem.sunLight.shadow,experiment);
 
   // Initialize static world matrices once, including the chunks and shadow proxies created above.
   // Crowd, tree and building-detail animation changes instance/pose buffers, not Object3D transforms.
@@ -867,7 +871,7 @@ async function initApp() {
     const submitted=frameGate.submit(device.queue.onSubmittedWorkDone());
     if(firstFrameReady&&diagnosticsEnabled&&!document.hidden){
       frameMetrics.record(now,performance.now()-cpuRenderStart);
-      if(now>=nextMetrics){nextMetrics=now+1000;document.documentElement.dataset.ugnPerformance=JSON.stringify({...frameMetrics.snapshot(),renderer:rendererCounters(renderer.info),terrainReady:document.documentElement.dataset.ugnTerrainReady==='true',stream:surveyStream?.stats()??null,renderScale,pendingFrames:frameGate.pending});}
+      if(now>=nextMetrics){nextMetrics=now+1000;document.documentElement.dataset.ugnPerformance=JSON.stringify({...frameMetrics.snapshot(),renderer:rendererCounters(renderer.info),experiment,terrainReady:document.documentElement.dataset.ugnTerrainReady==='true',stream:surveyStream?.stats()??null,renderScale,pendingFrames:frameGate.pending});}
     }
     if (!warmedUp) {
       warmedUp = true;
