@@ -205,10 +205,10 @@ async function initApp() {
     controllerManager.teleportActiveTo(surveyPilot.center.x,surveyPilot.center.z,0,250);
   }
 
-  // Only opt-in survey mode streams the five bounded survey neighborhoods.
-  // Keep original city geometry outside them. Collision index is invalidated only when a chunk changes.
+  // Stream nearby surveyed outer borough geometry in the default game as well as explicit pilot modes.
+  // Keep the detailed Manhattan engine intact.
   let surveyStream = null;
-  if (surveyNames.includes(requestedPilot)) {
+  {
     const {createSurveyStream} = await import('./survey-stream.js');
     surveyStream = createSurveyStream(scene, boroughs, controllerManager, {
       name: requestedPilot, initial: surveyPilot,
