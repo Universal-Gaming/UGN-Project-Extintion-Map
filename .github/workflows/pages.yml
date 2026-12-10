@@ -8,6 +8,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    needs: terrain-survey
+    if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -68,6 +70,7 @@ jobs:
           PY
           node --check /tmp/recon-check.js
           node --check world/js/nyc-survey.mjs
+          node --check world/js/nyc-terrain.mjs
           node --input-type=module --check < world/js/nyc-map.js
           node --check world/tools/ugn-citywide-streets.mjs
           node --input-type=module --check < world/js/survey-pilot.js
@@ -80,6 +83,12 @@ jobs:
           cp -r world/js world/css world/index.html world/LICENSE world/README.md world/UGN-UPSTREAM.txt dist/world/
           touch dist/.nojekyll
           du -sh dist
+      - name: Include validated surveyed terrain
+        if: ${{ needs.terrain-survey.result == 'success' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: nyc-bare-earth-dem
+          path: dist/world/js/terrain
       - uses: actions/cache@v4
         with:
           path: .ugn-citywide-cache
@@ -154,7 +163,7 @@ jobs:
         working-directory: world/tools
         run: |
           npm install --no-save --no-package-lock playwright@1.51.1
-          npx playwright install --with-deps chromium
+          google-chrome --version || npx playwright install --with-deps chromium
       - name: Verify actual rendered city and movement
         run: node world/tools/ugn-browser-smoke.mjs
       - uses: actions/upload-artifact@v4
