@@ -19,6 +19,10 @@ User-provided diagnostic report, December 9, 2026: Firefox 162 on Windows, NVIDI
 
 The passive DEBUG button on Build #71 reads loading progress and captures browser errors without modifying the game renderer. Use it to copy or download diagnostic JSON. No automatic upload of reports is performed.
 
+## Engineering reference
+
+Read [WebGPU engineering reference](docs/WEBGPU-ENGINEERING.md) before changing rendering, loading, GIS streaming, or graphics budgets. It records the official standards, pinned engine and upstream techniques, verified baseline evidence, known failures, and required release gates.
+
 ## Development and release policy
 
 - Keep Build #71's renderer, lighting, loading sequence, game data and physics pinned. Preserve the clean backup.
