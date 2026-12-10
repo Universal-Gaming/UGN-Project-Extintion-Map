@@ -138,3 +138,28 @@ jobs:
           grep -q createSurveyStream /tmp/survey-stream.js
           curl --fail --silent --show-error "$base/world/js/citywide-streets.json.gz" -o /tmp/citywide-streets.json.gz
           gzip -t /tmp/citywide-streets.json.gz
+
+  browser-gameplay:
+    needs: live-pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependency
+        working-directory: world/tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Verify actual rendered city and movement
+        run: node world/tools/ugn-browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ugn-browser-evidence
+          path: ugn-*.png
+          if-no-files-found: warn
