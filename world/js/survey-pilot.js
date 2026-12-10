@@ -156,7 +156,7 @@ export async function buildSurveyPilot(scene,boroughs,name,{profile=null}={}){
  const resource=estimateResources(group);
  // Reserve space for optional signal instances and their buffers before attaching.
  resource.bytes+=256*1024;
- return {colliders,center,data,groundAt,resource,attach(){
+ return {colliders,center,data,groundAt,resource,source:prepared?.source??'live',attach(){
  if(disposed||attached)return;attached=true;
  boroughs.group.traverse(mesh=>{
  if(!mesh.isInstancedMesh||!mesh.name.startsWith('BoroughBuildings:'))return;
