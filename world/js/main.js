@@ -111,7 +111,7 @@ async function initApp() {
     renderer.dispose();
     renderer.domElement.remove();
     if (loadingFill) loadingFill.parentElement.style.visibility = 'hidden';
-    if (loadingStatus) loadingStatus.textContent = 'Slop New York needs WebGPU, which this browser does not have. Try a recent Chrome, Edge or Safari.';
+    if (loadingStatus) loadingStatus.textContent = 'Project: Extinction needs WebGPU, which this browser does not have. Try a recent Chrome, Edge or Safari.';
     return;
   }
   markInit('renderer');
@@ -408,10 +408,10 @@ async function initApp() {
   function selectTime(timeId, instant = false) {
     if (instant) {
       lightingSystem.applyPreset(timeId);
-      colorGrade.applyPreset(lightingSystem.activePresetId);
+      colorGrade.applyPreset(lightingSystem.activePresetId === 'extinction' ? 'golden' : lightingSystem.activePresetId);
     } else if (timeId !== lightingSystem.activePresetId) {
       lightingSystem.transitionTo(timeId, TIME_TRANSITION);
-      colorGrade.transitionTo(lightingSystem.activePresetId, TIME_TRANSITION);
+      colorGrade.transitionTo(lightingSystem.activePresetId === 'extinction' ? 'golden' : lightingSystem.activePresetId, TIME_TRANSITION);
     }
     timeButtons.forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-time') === timeId);
