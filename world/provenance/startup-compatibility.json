@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "kind": "build71-startup-compatibility",
+  "finalized": true,
+  "target": "js/main.js",
+  "baseCommit": "95436037cf12d5327dd29a950e94295f36bd29e7",
+  "baseline": {
+    "file": "baseline/main.js",
+    "bytes": 44104,
+    "sha256": "dbef4558c824d66b80236d0cf8027f3ca29abf9f81353d38b5043733ca748cd3"
+  },
+  "runtime": {
+    "bytes": 45489,
+    "sha256": "e3eaca8084da0f432c47bc1a869dd6a463658236929a757b1cc81751fa9c34a7"
+  },
+  "helpers": [
+    {
+      "path": "js/ugn-wgsl-floats.mjs",
+      "bytes": 1042,
+      "sha256": "39670b37a109123017fabc36f7eaa1726c2378694aa1b3a98d23f69fe515fa36"
+    }
+  ],
+  "replacements": [
+    {
+      "before": "import { NYCMapSystem } from './nyc-map.js';\nimport { setupSceneCulling, updateSceneCulling } from './scene-culling.js';\nimport { CityAudioSystem } from './audio-system.js';\n\n// Application setup, shader warm-up and frame loop.\n\n",
+      "after": "import { NYCMapSystem } from './nyc-map.js';\nimport { setupSceneCulling, updateSceneCulling } from './scene-culling.js';\nimport { CityAudioSystem } from './audio-system.js';\nimport {installConcreteWGSLFloats} from './ugn-wgsl-floats.mjs';\n\n// Application setup, shader warm-up and frame loop.\n\n"
+    },
+    {
+      "before": "  renderer.setPixelRatio(reducedGraphics ? 0.65 : 1.0);\n  renderer.setSize(window.innerWidth, window.innerHeight);\n  renderer.shadowMap.enabled = !reducedGraphics;\n  if(!reducedGraphics) renderer.lighting = new ClusteredLighting(256, 32, 28, 48);\n  container.appendChild(renderer.domElement);\n\n  // Start-up phase timings (logged once as \"[init] ...\") to keep load-time regressions traceable\n",
+      "after": "  renderer.setPixelRatio(reducedGraphics ? 0.65 : 1.0);\n  renderer.setSize(window.innerWidth, window.innerHeight);\n  renderer.shadowMap.enabled = !reducedGraphics;\n  // Reduced resolution/effects must retain clustered lighting: the default path\n  // expands every pooled city light into each material's shader, even when dim.\n  renderer.lighting = new ClusteredLighting(256, 32, 28, 48);\n  container.appendChild(renderer.domElement);\n\n  // Start-up phase timings (logged once as \"[init] ...\") to keep load-time regressions traceable\n"
+    },
+    {
+      "before": "    if (loadingStatus) loadingStatus.textContent = 'Project: Extinction needs WebGPU, which this browser does not have. Try a recent Chrome, Edge or Safari.';\n    return;\n  }\n  let gpuLost=false;\n  renderer.backend.device?.lost.then(info=>{\n    gpuLost=true;\n    document.documentElement.dataset.ugnWorldReady='false';\n    renderer.setAnimationLoop(null);\n    if(loadingOverlay)loadingOverlay.classList.remove('hidden');\n    if(loadingStatus){loadingStatus.textContent='Graphics device lost. Try reduced graphics or restart the browser.';const retry=document.createElement('a');const url=new URL(location.href);url.searchParams.set('graphics','low');retry.href=url.href;retry.textContent=' Open reduced graphics';loadingStatus.append(retry);}\n    console.error('UGN graphics device lost',info.message);\n  });\n  markInit('renderer');\n\n",
+      "after": "    if (loadingStatus) loadingStatus.textContent = 'Project: Extinction needs WebGPU, which this browser does not have. Try a recent Chrome, Edge or Safari.';\n    return;\n  }\n  // BEGIN isolated Build 71 WGSL compatibility\n  const wgslStats={builders:0,literals:0};\n  const wgslInstalled=installConcreteWGSLFloats(renderer.backend,wgslStats);\n  window.UGNDebug?.log('info','Concrete WGSL float workaround installed: '+wgslInstalled);\n  // END isolated Build 71 WGSL compatibility\n  let gpuLost=false;\n  function stopForGraphicsFailure(message, detail) {\n    gpuLost=true;\n    document.documentElement.dataset.ugnWorldReady='false';\n    renderer.setAnimationLoop(null);\n    if(loadingOverlay)loadingOverlay.classList.remove('hidden');\n    if(loadingStatus){\n      loadingStatus.textContent=message+(reducedGraphics?' Reduced graphics was already enabled.':'');\n      const retry=document.createElement('a');\n      const url=new URL(location.href);\n      if(reducedGraphics)url.searchParams.delete('graphics');else url.searchParams.set('graphics','low');\n      retry.href=url.href;\n      retry.textContent=reducedGraphics?' Open standard graphics':' Open reduced graphics';\n      loadingStatus.append(retry);\n    }\n    console.error(message,detail);\n  }\n  renderer.backend.device?.lost.then(info=>{\n    stopForGraphicsFailure('Graphics device lost.', info.message);\n  });\n  markInit('renderer');\n\n"
+    },
+    {
+      "before": "    let next = 0;\n    let done = 0;\n    const worker = async () => {\n      while (next < jobs.length) {\n        const job = jobs[next++];\n        for (const object of job) await compile(object);\n        done++;\n        if (loadingStatus) loadingStatus.textContent = `Compiling scene shaders... ${done} / ${jobs.length} batches`;\n        setStageProgress(done / jobs.length);\n",
+      "after": "    let next = 0;\n    let done = 0;\n    const worker = async () => {\n      while (!gpuLost && next < jobs.length) {\n        const job = jobs[next++];\n        for (const object of job) {\n          if (gpuLost) return;\n          await compile(object);\n        }\n        if (gpuLost) return;\n        done++;\n        if (loadingStatus) loadingStatus.textContent = `Compiling scene shaders... ${done} / ${jobs.length} batches`;\n        setStageProgress(done / jobs.length);\n"
+    },
+    {
+      "before": "  }\n\n  await precompileShaders();\n  markInit('compile');\n  await showLoadingStage('Preparing shadows and the first frame...', 'warmup');\n\n  // 6. Animation Loop\n  let lastTime = performance.now();\n",
+      "after": "  }\n\n  await precompileShaders();\n  if (gpuLost) return;\n  markInit('compile');\n  await showLoadingStage('Preparing shadows and the first frame...', 'warmup');\n  if (gpuLost) return;\n\n  // 6. Animation Loop\n  let lastTime = performance.now();\n"
+    },
+    {
+      "before": "  let fpsTimer = 0;\n  let nextPlayerSave = 0;\n  let warmedUp = false; // see the first frame below\n\n  if (elFps) elFps.textContent = '60';\n\n  renderer.setAnimationLoop((now) => {\n    const rawDt = (now - lastTime) * 0.001;\n    lastTime = now;\n    const dt = Math.min(Math.max(rawDt, 0.001), 0.05);\n",
+      "after": "  let fpsTimer = 0;\n  let nextPlayerSave = 0;\n  let warmedUp = false; // see the first frame below\n  let firstFrameReady = false;\n\n  if (elFps) elFps.textContent = '60';\n\n  renderer.setAnimationLoop((now) => {\n    // Keep the first GPU submission bounded: another animation callback can arrive\n    // while the cold frame is still compiling/executing. Resume after its fence.\n    if (gpuLost || (warmedUp && !firstFrameReady)) { lastTime = now; return; }\n    const rawDt = (now - lastTime) * 0.001;\n    lastTime = now;\n    const dt = Math.min(Math.max(rawDt, 0.001), 0.05);\n"
+    },
+    {
+      "before": "      document.documentElement.dataset.ugnPosition=JSON.stringify({x:p.x,y:p.y,z:p.z,mode:controllerManager.activeMode,terrainHeight:surveyStream?.groundAt(p.x,p.z)??null});\n    }\n    audioSystem.update(dt, elapsed, cameraSystem.camera, lightingSystem.activePresetId === 'midnight');\n    if (warmedUp) updateSceneCulling(cameraSystem.camera.position); // the warm-up frame draws every chunk\n    // Traffic collisions can move the player after controller updates; finalize moving hierarchies here.\n    for (const root of dynamicRoots) root.updateMatrixWorld();\n\n",
+      "after": "      document.documentElement.dataset.ugnPosition=JSON.stringify({x:p.x,y:p.y,z:p.z,mode:controllerManager.activeMode,terrainHeight:surveyStream?.groundAt(p.x,p.z)??null});\n    }\n    audioSystem.update(dt, elapsed, cameraSystem.camera, lightingSystem.activePresetId === 'midnight');\n    // Normal mode retains its all-pipeline warm-up. Reduced mode draws the nearby\n    // view immediately, using the same distance culling as subsequent frames.\n    if (warmedUp || reducedGraphics) updateSceneCulling(cameraSystem.camera.position);\n    // Traffic collisions can move the player after controller updates; finalize moving hierarchies here.\n    for (const root of dynamicRoots) root.updateMatrixWorld();\n\n"
+    },
+    {
+      "before": "      beginLoadingStage('Waiting for graphics to finish the first frame...', 'gpu');\n      Promise.resolve(device && device.queue.onSubmittedWorkDone()).then(() => {\n        if(gpuLost)return;\n        markInit('gpu');\n        console.log(`[init] ${initTimings.join(', ')}`);\n        initTimings = null;\n",
+      "after": "      beginLoadingStage('Waiting for graphics to finish the first frame...', 'gpu');\n      Promise.resolve(device && device.queue.onSubmittedWorkDone()).then(() => {\n        if(gpuLost)return;\n        firstFrameReady = true;\n        markInit('gpu');\n        console.log(`[init] ${initTimings.join(', ')}`);\n        initTimings = null;\n"
+    },
+    {
+      "before": "        if (loadingOverlay) loadingOverlay.classList.add('hidden');\n        audioSystem.ready = true;\n        document.documentElement.dataset.ugnWorldReady='true';\n      }).catch(error=>{console.error('First GPU frame failed',error);});\n    }\n\n    // Telemetry uses wall time, not the clamped simulation step, so slow frames and high-refresh displays report\n",
+      "after": "        if (loadingOverlay) loadingOverlay.classList.add('hidden');\n        audioSystem.ready = true;\n        document.documentElement.dataset.ugnWorldReady='true';\n      }).catch(error=>{stopForGraphicsFailure('The first graphics frame failed.', error.message);});\n    }\n\n    // Telemetry uses wall time, not the clamped simulation step, so slow frames and high-refresh displays report\n"
+    }
+  ],
+  "deltaSHA256": "6d41f50db7def6c30337bdfea33f7f4158048676dc7e75b81d47c93af5b9ffc0",
+  "reason": "Isolated startup compatibility: install the existing concrete-WGSL-float helper; retain clustered lighting in both graphics profiles; wait for the first GPU completion fence before reporting ready; cull the reduced-profile first frame; cancel remaining compile/startup work after device loss; stop after graphics failure and offer reduced-graphics retry only when applicable. Normal-profile precompile, rendering, materials, and the pinned engine version are preserved.",
+  "acceptance": "The user reports that original Build 71 works on the same phone where the previous isolated preview fails. This source record does not establish a rendered frame or a mobile fix."
+}
