@@ -41,3 +41,9 @@ This is an isolated geographic-data pipeline, NOT a playable Unreal Engine map. 
 - Require edge checks for terrain height and normals, road and bridge endpoints, shoreline alignment, building ownership, collision, and cross-tile seams. Report any mismatch with IDs, coordinates and measured deltas; never silently snap or shift Manhattan.
 - Scope clarification: user explicitly requested the **whole New York State**, not only NYC's five boroughs. Do not represent five-borough generation as satisfying statewide coverage. Before scheduling statewide extraction, inventory existing Manhattan coverage and define scalable statewide source availability, boundaries, batches, storage and rendering limits. NYC borough work can be a first phase, not the whole state.
 - Existing stable Build 71 remains unchanged. New geometry must be verified in an isolated preview before any promotion.
+
+## Final scope correction — NYC only
+- The user's confirmed scope is exactly New York City's five boroughs: Manhattan, Queens, Brooklyn, the Bronx, and Staten Island.
+- Exclude the rest of New York State and all of New Jersey from generation. This supersedes earlier statewide/two-state discussion.
+- Manhattan already exists and is protected; generate the other four boroughs against its verified tile coordinates and seams.
+- Staten Island is included, despite its geographic separation by water. Preserve the correct water and ferry/bridge geography; do not invent a continuous land connection.
