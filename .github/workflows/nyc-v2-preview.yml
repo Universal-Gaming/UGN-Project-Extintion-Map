@@ -74,16 +74,17 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           node --input-type=module <<'NODE'
           import {chromium} from 'playwright';
-          const browser=await chromium.launch({headless:true,args:['--enable-unsafe-webgpu','--use-angle=swiftshader']});
+          const browser=await chromium.launch({headless:true,args:['--enable-unsafe-webgpu','--use-angle=swiftshader','--disable-dev-shm-usage']});
           const page=await browser.newPage({viewport:{width:1280,height:720}});
           const errors=[];
           page.on('pageerror',e=>errors.push(e.message));
           const response=await page.goto('http://127.0.0.1:8765/world/index.html',{waitUntil:'domcontentloaded',timeout:60000});
-          await page.waitForTimeout(12000);
+          await page.waitForTimeout(4000);
           const result={status:response?.status(),title:await page.title(),canvasCount:await page.locator('canvas').count(),errors};
           console.log('V2_BROWSER_LOAD',JSON.stringify(result));
           if(result.canvasCount<1)throw Error('No rendering canvas present');
-          const screenshot=await page.locator('canvas').first().screenshot({path:'v2-browser-screenshot.png',animations:'allow',timeout:15000});
+          const screenshot=await page.evaluate(async()=>{const canvas=document.querySelector('canvas');if(!canvas)throw Error('Canvas missing');return Array.from(new Uint8Array(await new Promise((resolve,reject)=>canvas.toBlob(b=>b?b.arrayBuffer().then(resolve,reject):reject(Error('Canvas export failed')),'image/png'))));});
+          await (await import('node:fs/promises')).writeFile('v2-browser-screenshot.png',Buffer.from(screenshot));
           if(screenshot.byteLength<10000)throw Error('Screenshot unexpectedly small');
           await page.mouse.move(640,360);
           await page.mouse.down();
@@ -91,7 +92,8 @@ jobs:
           await page.mouse.up();
           await page.keyboard.press('ArrowUp');
           await page.waitForTimeout(1500);
-          const after=await page.locator('canvas').first().screenshot({path:'v2-browser-after-input.png',animations:'allow',timeout:15000});
+          const after=await page.evaluate(async()=>{const canvas=document.querySelector('canvas');if(!canvas)throw Error('Canvas missing');return Array.from(new Uint8Array(await new Promise((resolve,reject)=>canvas.toBlob(b=>b?b.arrayBuffer().then(resolve,reject):reject(Error('Canvas export failed')),'image/png'))));});
+          await (await import('node:fs/promises')).writeFile('v2-browser-after-input.png',Buffer.from(after));
           if(after.byteLength<10000)throw Error('Post-input screenshot unexpectedly small');
           console.log('V2_VISUAL_CAPTURE',JSON.stringify({beforeBytes:screenshot.byteLength,afterBytes:after.byteLength,canvasCount:result.canvasCount}));
           await browser.close();
