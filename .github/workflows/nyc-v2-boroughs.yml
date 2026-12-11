@@ -4,6 +4,7 @@ on:
     branches: [development/nyc-geography-v2]
     paths:
       - 'world/tools/nyc-v2-borough-batch.mjs'
+      - 'world/tools/ugn-queens-validate-gis.mjs'
       - '.github/workflows/nyc-v2-boroughs.yml'
   workflow_dispatch:
 permissions:
