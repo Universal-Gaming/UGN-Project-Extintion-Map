@@ -16,6 +16,10 @@ const WORLD_ROOT = path.resolve(path.dirname(TOOL_FILE), '..');
 const REPOSITORY_ROOT = path.resolve(WORLD_ROOT, '..');
 const DATA_ROOT = path.join(path.dirname(TOOL_FILE), 'data/build71-geography');
 const OUTPUT_MARKER = '.build71-geography-preview.json';
+const STARTUP_TARGET = 'js/main.js';
+const STARTUP_HELPER = 'js/ugn-wgsl-floats.mjs';
+const BASE71_COMMIT = '95436037cf12d5327dd29a950e94295f36bd29e7';
+const BASE71_MAIN_SHA256 = 'dbef4558c824d66b80236d0cf8027f3ca29abf9f81353d38b5043733ca748cd3';
 const SCOPE = 'Build 71 foundation with official outer-borough land and 183 bounded survey tiles; not complete citywide building coverage or gameplay verification';
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const jsonBytes = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
@@ -33,6 +37,57 @@ async function checkedBytes(file, expected, label = file) {
   if (expected.bytes !== undefined) assert.equal(bytes.length, expected.bytes, label + ' byte count');
   assert.equal(sha256(bytes), expected.sha256, label + ' SHA256');
   return bytes;
+}
+
+/** Only the reviewed startup delta may differ from the original main anchor. */
+export async function validateStartupCompatibility({sources, worldRoot = WORLD_ROOT, dataRoot = DATA_ROOT}) {
+  assert.equal(sources.base71Commit, BASE71_COMMIT, 'unchanged Build 71 source commit');
+  assert.equal(sources.base71Anchors[STARTUP_TARGET], BASE71_MAIN_SHA256, 'original main anchor must not be replaced');
+  const manifestBytes = await readFile(path.join(dataRoot, 'startup-compatibility.json'));
+  const manifest = JSON.parse(manifestBytes);
+  assert.equal(manifest.schema, 1, 'startup compatibility schema');
+  assert.equal(manifest.kind, 'build71-startup-compatibility', 'startup compatibility kind');
+  assert.equal(manifest.finalized, true, 'startup compatibility must be finalized against reviewed source');
+  assert.equal(manifest.target, STARTUP_TARGET, 'startup compatibility target is main.js only');
+  assert.equal(manifest.baseCommit, BASE71_COMMIT, 'startup compatibility baseline revision');
+  assert.equal(manifest.baseline?.file, 'baseline/main.js', 'fixed original main snapshot');
+  assert.equal(manifest.baseline?.sha256, BASE71_MAIN_SHA256, 'original main snapshot checksum');
+  assert.equal(manifest.baseline?.bytes, 44104, 'original main snapshot byte length');
+  assert.ok(typeof manifest.reason === 'string' && manifest.reason.trim(), 'documented startup compatibility reason');
+  const baseline = await checkedBytes(path.join(dataRoot, 'baseline/main.js'), manifest.baseline, 'original Build 71 main snapshot');
+  assert.ok(Array.isArray(manifest.replacements) && manifest.replacements.length > 0, 'explicit startup delta is required');
+  const deltaSHA256 = sha256(Buffer.from(JSON.stringify(manifest.replacements) + '\n'));
+  assert.equal(deltaSHA256, manifest.deltaSHA256, 'startup delta checksum');
+  let reconstructed = baseline.toString('utf8');
+  for (const replacement of manifest.replacements) {
+    assert.deepEqual(Object.keys(replacement).sort(), ['after', 'before'], 'only literal before/after replacements are allowed');
+    assert.ok(typeof replacement.before === 'string' && replacement.before.length > 0 &&
+      typeof replacement.after === 'string' && replacement.before !== replacement.after, 'nonempty explicit startup replacement');
+    const start = reconstructed.indexOf(replacement.before);
+    assert.ok(start >= 0 && reconstructed.indexOf(replacement.before, start + 1) < 0, 'startup delta context must match exactly once');
+    reconstructed = reconstructed.slice(0, start) + replacement.after + reconstructed.slice(start + replacement.before.length);
+  }
+  assert.ok(manifest.runtime && /^[a-f0-9]{64}$/.test(manifest.runtime.sha256) &&
+    Number.isInteger(manifest.runtime.bytes) && manifest.runtime.bytes > 0, 'pinned corrected main metadata');
+  const runtime = await checkedBytes(path.join(worldRoot, STARTUP_TARGET), manifest.runtime, 'reviewed startup main');
+  assert.equal(Buffer.compare(Buffer.from(reconstructed), runtime), 0, 'startup delta reconstructs the entire corrected main exactly');
+  assert.notEqual(manifest.runtime.sha256, BASE71_MAIN_SHA256, 'startup delta must be an explicit change');
+  assert.ok(Array.isArray(manifest.helpers) && manifest.helpers.length === 1, 'exactly the approved WGSL helper is required');
+  const helper = manifest.helpers[0];
+  assert.equal(helper.path, STARTUP_HELPER, 'only the approved WGSL helper may accompany the main exception');
+  assert.ok(/^[a-f0-9]{64}$/.test(helper.sha256) && Number.isInteger(helper.bytes) && helper.bytes > 0, 'pinned WGSL helper metadata');
+  await checkedBytes(path.join(worldRoot, STARTUP_HELPER), helper, 'reviewed WGSL startup helper');
+  assert.ok(moduleSpecifiers(runtime.toString()).includes('./ugn-wgsl-floats.mjs'), 'corrected main imports the pinned WGSL helper');
+  return {
+    baselineBytes: baseline, manifestBytes,
+    report: {kind: manifest.kind, reason: manifest.reason, target: STARTUP_TARGET,
+      baseCommit: BASE71_COMMIT,
+      baseline: {...manifest.baseline, sourcePath: 'world/js/main.js', output: 'provenance/build71-main.js'},
+      runtime: {...manifest.runtime, output: STARTUP_TARGET},
+      delta: {sha256: deltaSHA256, replacements: manifest.replacements.length},
+      helpers: manifest.helpers,
+      manifest: {path: 'provenance/startup-compatibility.json', bytes: manifestBytes.length, sha256: sha256(manifestBytes)}}
+  };
 }
 
 // Static ESM imports/exports, plus literal dynamic imports. The pinned graph is
@@ -312,8 +367,10 @@ export async function assemblePreview({assetsRoot, threeRoot, output, revision})
   assert.match(revision, /^(?:[a-f0-9]{7,40}|working-tree)$/, 'revision must be a commit SHA or working-tree');
   const inputs = await readAndValidateInputs(assetsRoot);
   const engine = await validatePinnedThree(threeRoot, inputs.sources.threeEngine);
+  const startupCompatibility = await validateStartupCompatibility({sources: inputs.sources});
   output = await outputSafety(output, inputs.assetsRoot, engine.root);
   for (const [file, expectedHash] of Object.entries(inputs.sources.base71Anchors)) {
+    if (file === STARTUP_TARGET) continue; // Original snapshot + explicit reviewed delta were verified above.
     await checkedBytes(path.join(WORLD_ROOT, file), {sha256: expectedHash}, 'protected Build 71 ' + file);
   }
   const stage = output + '.stage-' + process.pid;
@@ -330,6 +387,9 @@ export async function assemblePreview({assetsRoot, threeRoot, output, revision})
       await writeFile(target, file.bytesData);
     }
     await writeFile(path.join(stage, 'index.html'), engine.index);
+    await mkdir(path.join(stage, 'provenance'), {recursive: true});
+    await writeFile(path.join(stage, 'provenance/build71-main.js'), startupCompatibility.baselineBytes);
+    await writeFile(path.join(stage, 'provenance/startup-compatibility.json'), startupCompatibility.manifestBytes);
     for (const entry of inputs.baselineAssets) {
       await mkdir(path.dirname(path.join(stage, entry.path)), {recursive: true});
       await writeFile(path.join(stage, entry.path), entry.bytesData);
@@ -415,7 +475,9 @@ export async function assemblePreview({assetsRoot, threeRoot, output, revision})
       citywideStreets: inputs.sources.citywideStreets,
       terrain: {...inputs.sources.terrain, source: inputs.terrain.source, attribution: inputs.terrain.attribution,
         boundsWGS84: inputs.terrain.boundsWGS84, units: inputs.terrain.units, note: inputs.terrain.note},
-      protectedBuild71Files: inputs.sources.base71Anchors,
+      base71SourceFiles: inputs.sources.base71Anchors,
+      protectedBuild71Files: Object.fromEntries(Object.entries(inputs.sources.base71Anchors).filter(([file]) => file !== STARTUP_TARGET)),
+      startupCompatibility: startupCompatibility.report,
       assembledManifest: {path: 'js/survey-tiles/manifest.json', bytes: manifestBytes.length, sha256: sha256(manifestBytes)},
       files: inventory,
       limitations: [
@@ -424,6 +486,7 @@ export async function assemblePreview({assetsRoot, threeRoot, output, revision})
         'Source roof heights for the recovered footprints are zero. They remain unknown and are not replaced with invented heights.',
         'Archived github-pages artifact for Build 71 source run 48479565999 was unavailable. Street and DEM bytes were recovered from the preserved baseline-71-clean URLs and pinned by SHA256.',
         'The 1536 by 1536 DEM is a resampled bare-earth elevation grid, not an exact one-meter reproduction.',
+        'The user reported device loss in the previously published isolated preview on a phone that runs preserved Build 71. Acceptance of this corrected startup revision on that phone remains unverified.',
         'These checks verify source integrity, coordinates, ownership, and packaging. Browser appearance, movement, terrain seams, and gameplay require separate verification.'
       ]
     };

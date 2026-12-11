@@ -22,6 +22,7 @@ import { LightingSystem } from './lighting.js';
 import { NYCMapSystem } from './nyc-map.js';
 import { setupSceneCulling, updateSceneCulling } from './scene-culling.js';
 import { CityAudioSystem } from './audio-system.js';
+import {installConcreteWGSLFloats} from './ugn-wgsl-floats.mjs';
 
 // Application setup, shader warm-up and frame loop.
 
@@ -94,7 +95,9 @@ async function initApp() {
   renderer.setPixelRatio(reducedGraphics ? 0.65 : 1.0);
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = !reducedGraphics;
-  if(!reducedGraphics) renderer.lighting = new ClusteredLighting(256, 32, 28, 48);
+  // Reduced resolution/effects must retain clustered lighting: the default path
+  // expands every pooled city light into each material's shader, even when dim.
+  renderer.lighting = new ClusteredLighting(256, 32, 28, 48);
   container.appendChild(renderer.domElement);
 
   // Start-up phase timings (logged once as "[init] ...") to keep load-time regressions traceable
@@ -116,14 +119,30 @@ async function initApp() {
     if (loadingStatus) loadingStatus.textContent = 'Project: Extinction needs WebGPU, which this browser does not have. Try a recent Chrome, Edge or Safari.';
     return;
   }
+  // BEGIN isolated Build 71 WGSL compatibility
+  const wgslStats={builders:0,literals:0};
+  const wgslInstalled=installConcreteWGSLFloats(renderer.backend,wgslStats);
+  window.UGNDebug?.log('info','Concrete WGSL float workaround installed: '+wgslInstalled);
+  // END isolated Build 71 WGSL compatibility
   let gpuLost=false;
-  renderer.backend.device?.lost.then(info=>{
+  function stopForGraphicsFailure(message, detail) {
     gpuLost=true;
     document.documentElement.dataset.ugnWorldReady='false';
     renderer.setAnimationLoop(null);
     if(loadingOverlay)loadingOverlay.classList.remove('hidden');
-    if(loadingStatus){loadingStatus.textContent='Graphics device lost. Try reduced graphics or restart the browser.';const retry=document.createElement('a');const url=new URL(location.href);url.searchParams.set('graphics','low');retry.href=url.href;retry.textContent=' Open reduced graphics';loadingStatus.append(retry);}
-    console.error('UGN graphics device lost',info.message);
+    if(loadingStatus){
+      loadingStatus.textContent=message+(reducedGraphics?' Reduced graphics was already enabled.':'');
+      const retry=document.createElement('a');
+      const url=new URL(location.href);
+      if(reducedGraphics)url.searchParams.delete('graphics');else url.searchParams.set('graphics','low');
+      retry.href=url.href;
+      retry.textContent=reducedGraphics?' Open standard graphics':' Open reduced graphics';
+      loadingStatus.append(retry);
+    }
+    console.error(message,detail);
+  }
+  renderer.backend.device?.lost.then(info=>{
+    stopForGraphicsFailure('Graphics device lost.', info.message);
   });
   markInit('renderer');
 
@@ -785,9 +804,13 @@ async function initApp() {
     let next = 0;
     let done = 0;
     const worker = async () => {
-      while (next < jobs.length) {
+      while (!gpuLost && next < jobs.length) {
         const job = jobs[next++];
-        for (const object of job) await compile(object);
+        for (const object of job) {
+          if (gpuLost) return;
+          await compile(object);
+        }
+        if (gpuLost) return;
         done++;
         if (loadingStatus) loadingStatus.textContent = `Compiling scene shaders... ${done} / ${jobs.length} batches`;
         setStageProgress(done / jobs.length);
@@ -800,8 +823,10 @@ async function initApp() {
   }
 
   await precompileShaders();
+  if (gpuLost) return;
   markInit('compile');
   await showLoadingStage('Preparing shadows and the first frame...', 'warmup');
+  if (gpuLost) return;
 
   // 6. Animation Loop
   let lastTime = performance.now();
@@ -810,10 +835,14 @@ async function initApp() {
   let fpsTimer = 0;
   let nextPlayerSave = 0;
   let warmedUp = false; // see the first frame below
+  let firstFrameReady = false;
 
   if (elFps) elFps.textContent = '60';
 
   renderer.setAnimationLoop((now) => {
+    // Keep the first GPU submission bounded: another animation callback can arrive
+    // while the cold frame is still compiling/executing. Resume after its fence.
+    if (gpuLost || (warmedUp && !firstFrameReady)) { lastTime = now; return; }
     const rawDt = (now - lastTime) * 0.001;
     lastTime = now;
     const dt = Math.min(Math.max(rawDt, 0.001), 0.05);
@@ -850,7 +879,9 @@ async function initApp() {
       document.documentElement.dataset.ugnPosition=JSON.stringify({x:p.x,y:p.y,z:p.z,mode:controllerManager.activeMode,terrainHeight:surveyStream?.groundAt(p.x,p.z)??null});
     }
     audioSystem.update(dt, elapsed, cameraSystem.camera, lightingSystem.activePresetId === 'midnight');
-    if (warmedUp) updateSceneCulling(cameraSystem.camera.position); // the warm-up frame draws every chunk
+    // Normal mode retains its all-pipeline warm-up. Reduced mode draws the nearby
+    // view immediately, using the same distance culling as subsequent frames.
+    if (warmedUp || reducedGraphics) updateSceneCulling(cameraSystem.camera.position);
     // Traffic collisions can move the player after controller updates; finalize moving hierarchies here.
     for (const root of dynamicRoots) root.updateMatrixWorld();
 
@@ -884,6 +915,7 @@ async function initApp() {
       beginLoadingStage('Waiting for graphics to finish the first frame...', 'gpu');
       Promise.resolve(device && device.queue.onSubmittedWorkDone()).then(() => {
         if(gpuLost)return;
+        firstFrameReady = true;
         markInit('gpu');
         console.log(`[init] ${initTimings.join(', ')}`);
         initTimings = null;
@@ -891,7 +923,7 @@ async function initApp() {
         if (loadingOverlay) loadingOverlay.classList.add('hidden');
         audioSystem.ready = true;
         document.documentElement.dataset.ugnWorldReady='true';
-      }).catch(error=>{console.error('First GPU frame failed',error);});
+      }).catch(error=>{stopForGraphicsFailure('The first graphics frame failed.', error.message);});
     }
 
     // Telemetry uses wall time, not the clamped simulation step, so slow frames and high-refresh displays report

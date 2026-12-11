@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import test from 'node:test';
-import {assemblePreview, moduleSpecifiers, readAndValidateInputs, validatePinnedThree} from '../tools/build71-geography-preview.mjs';
+import {assemblePreview, moduleSpecifiers, readAndValidateInputs, validatePinnedThree, validateStartupCompatibility} from '../tools/build71-geography-preview.mjs';
 import {createOfflineTileReader} from '../js/survey-offline.mjs';
 import {polygonOwner, tileAt} from '../js/nyc-survey.mjs';
 
@@ -27,6 +27,71 @@ test('missing and corrupted generated baseline sources stop assembly', async () 
 
 test('assembly requires an explicit pinned engine checkout', async () => {
   await assert.rejects(assemblePreview({assetsRoot: '/unused', output: '/unused', revision: 'working-tree'}), /--three-root/);
+});
+
+test('startup compatibility preserves original provenance and rejects unreviewed source changes', async () => {
+  const temporary = await mkdtemp(path.join(tmpdir(), 'build71-startup-compatibility-'));
+  const worldRoot = path.join(temporary, 'world'), dataRoot = path.join(temporary, 'source');
+  try {
+    const sources = JSON.parse(await readFile(new URL('../tools/data/build71-geography/sources.json', import.meta.url)));
+    const baseline = await readFile(new URL('../tools/data/build71-geography/baseline/main.js', import.meta.url));
+    const before = "import * as THREE from 'three/webgpu';\n";
+    const after = "import {startupFixture} from './ugn-wgsl-floats.mjs';\n" + before;
+    const runtime = Buffer.from(baseline.toString().replace(before, after));
+    const helper = Buffer.from('export const startupFixture = true;\n');
+    const replacements = [{before, after}];
+    const manifest = {schema: 1, kind: 'build71-startup-compatibility', finalized: true, target: 'js/main.js',
+      baseCommit: sources.base71Commit, baseline: {file: 'baseline/main.js', bytes: baseline.length, sha256: digest(baseline)},
+      runtime: {bytes: runtime.length, sha256: digest(runtime)}, helpers: [{path: 'js/ugn-wgsl-floats.mjs', bytes: helper.length, sha256: digest(helper)}],
+      replacements, deltaSHA256: digest(Buffer.from(JSON.stringify(replacements) + '\n')), reason: 'Exercise exact startup compatibility provenance'};
+    const writeManifest = value => writeFile(path.join(dataRoot, 'startup-compatibility.json'), JSON.stringify(value, null, 2) + '\n');
+    await mkdir(path.join(worldRoot, 'js'), {recursive: true});
+    await mkdir(path.join(dataRoot, 'baseline'), {recursive: true});
+    await writeFile(path.join(dataRoot, 'baseline/main.js'), baseline);
+    await writeFile(path.join(worldRoot, 'js/main.js'), runtime);
+    await writeFile(path.join(worldRoot, 'js/ugn-wgsl-floats.mjs'), helper);
+    await writeManifest(manifest);
+    const validate = () => validateStartupCompatibility({sources, worldRoot, dataRoot});
+    const result = await validate();
+    assert.equal(result.report.baseline.sha256, sources.base71Anchors['js/main.js']);
+    assert.equal(result.report.runtime.sha256, digest(runtime));
+    assert.equal(result.report.delta.replacements, 1);
+    assert.equal(Buffer.compare(result.baselineBytes, baseline), 0);
+
+    await writeManifest({...manifest, finalized: false});
+    await assert.rejects(validate(), /must be finalized/);
+    await writeManifest({...manifest, target: 'js/buildings.js'});
+    await assert.rejects(validate(), /main.js only/);
+    await writeManifest({...manifest, helpers: [...manifest.helpers, {path: 'js/controllers.js', sha256: digest(helper), bytes: helper.length}]});
+    await assert.rejects(validate(), /exactly the approved WGSL helper/);
+    await writeManifest({...manifest, helpers: [{...manifest.helpers[0], path: 'js/controllers.js'}]});
+    await assert.rejects(validate(), /only the approved WGSL helper/);
+
+    const ambiguous = [{before: '\n', after: '\n\n'}];
+    await writeManifest({...manifest, replacements: ambiguous, deltaSHA256: digest(Buffer.from(JSON.stringify(ambiguous) + '\n'))});
+    await assert.rejects(validate(), /match exactly once/);
+    await writeManifest({...manifest, deltaSHA256: '0'.repeat(64)});
+    await assert.rejects(validate(), /delta checksum/);
+    await writeManifest(manifest);
+    const changedSources = structuredClone(sources);
+    changedSources.base71Anchors['js/main.js'] = digest(runtime);
+    await assert.rejects(validateStartupCompatibility({sources: changedSources, worldRoot, dataRoot}), /original main anchor must not be replaced/);
+
+    const unreviewed = Buffer.concat([runtime, Buffer.from('// unreviewed edit\n')]);
+    await writeFile(path.join(worldRoot, 'js/main.js'), unreviewed);
+    await assert.rejects(validate(), /reviewed startup main byte count/);
+    await writeManifest({...manifest, runtime: {bytes: unreviewed.length, sha256: digest(unreviewed)}});
+    await assert.rejects(validate(), /reconstructs the entire corrected main exactly/);
+    await writeFile(path.join(worldRoot, 'js/main.js'), runtime);
+    await writeManifest(manifest);
+    await writeFile(path.join(dataRoot, 'baseline/main.js'), Buffer.concat([baseline, Buffer.from('\n')]));
+    await assert.rejects(validate(), /original Build 71 main snapshot byte count/);
+    await writeFile(path.join(dataRoot, 'baseline/main.js'), baseline);
+    await writeFile(path.join(worldRoot, 'js/ugn-wgsl-floats.mjs'), Buffer.alloc(helper.length));
+    await assert.rejects(validate(), /reviewed WGSL startup helper SHA256/);
+    await rm(path.join(worldRoot, 'js/ugn-wgsl-floats.mjs'));
+    await assert.rejects(validate(), /Required source unavailable: reviewed WGSL startup helper/);
+  } finally { await rm(temporary, {recursive: true, force: true}); }
 });
 
 test('assembled preview loads every enriched tile through the browser offline reader', {skip: (!assetsRoot || !threeRoot) && 'Set BUILD71_ASSETS_ROOT and BUILD71_THREE_ROOT to pinned inputs'}, async () => {
@@ -72,6 +137,15 @@ test('assembled preview loads every enriched tile through the browser offline re
     assert.equal(supplement.features.length, 105);
     supplement.features.forEach(feature => assert.equal(feature.properties.HEIGHTROOF, 0));
     const report = JSON.parse(await readFile(path.join(output, 'preview-verification.json')));
+    const compatibility = report.startupCompatibility;
+    assert.equal(report.base71SourceFiles['js/main.js'], 'dbef4558c824d66b80236d0cf8027f3ca29abf9f81353d38b5043733ca748cd3');
+    assert.equal(Object.keys(report.protectedBuild71Files).length, 5, 'five unchanged anchors remain strict');
+    assert.ok(!Object.hasOwn(report.protectedBuild71Files, 'js/main.js'), 'corrected main is identified explicitly');
+    assert.equal(digest(await readFile(path.join(output, compatibility.baseline.output))), report.base71SourceFiles['js/main.js']);
+    assert.equal(digest(await readFile(path.join(output, compatibility.runtime.output))), compatibility.runtime.sha256);
+    assert.equal(digest(await readFile(path.join(output, compatibility.manifest.path))), compatibility.manifest.sha256);
+    assert.equal(compatibility.helpers.length, 1);
+    assert.equal(compatibility.helpers[0].path, 'js/ugn-wgsl-floats.mjs');
     const engine = report.sources.threeEngine;
     assert.equal(engine.commit, '1d3772857eb8970ce24b3757980c5e9d46c0d6ff');
     assert.equal(engine.license, 'MIT');
@@ -91,6 +165,8 @@ test('assembled preview loads every enriched tile through the browser offline re
     }
     const sourceIndex = await readFile(new URL('../index.html', import.meta.url), 'utf8');
     const assembledIndex = await readFile(path.join(output, 'index.html'), 'utf8');
+    assert.match(assembledIndex, /<link rel="modulepreload" href="\.\/js\/ugn-wgsl-floats\.mjs"\s*\/>/, 'the exact startup helper is preloaded in the packaged page');
+    assert.equal(digest(await readFile(path.join(output, compatibility.helpers[0].path))), compatibility.helpers[0].sha256, 'the packaged startup helper matches its provenance pin');
     const cdnPrefix = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@' + engine.commit + '/';
     assert.equal(assembledIndex, sourceIndex.replaceAll(cdnPrefix, './vendor/three/'), 'only fixed import-map CDN prefix changed');
     const pin = JSON.parse(await readFile(new URL('../tools/data/build71-geography/sources.json', import.meta.url))).threeEngine;

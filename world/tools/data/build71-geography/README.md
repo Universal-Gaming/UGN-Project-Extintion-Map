@@ -2,7 +2,7 @@
 
 `../../build71-geography-preview.mjs` assembles the current Build 71 branch into a standalone `world` directory. It performs no network request or deployment. The output directory contains `index.html` directly.
 
-The six pinned Build 71 engine and Manhattan files must match commit `95436037cf12d5327dd29a950e94295f36bd29e7`. Intended geography adapter, land, map, and index changes are copied from the current worktree. Pass the actual commit SHA as `--revision` for a published artifact, or `working-tree` for an uncommitted local check.
+The six original Build 71 file hashes remain recorded against commit `95436037cf12d5327dd29a950e94295f36bd29e7`. Five runtime files must still match those original bytes. The main entry has a separately recorded startup compatibility delta, reconstructed and verified against the immutable original as described below. Intended geography adapter, land, map, and index changes are copied from the current worktree. Pass the actual commit SHA as `--revision` for a published artifact, or `working-tree` for an uncommitted local check.
 
 ## Assemble
 
@@ -22,11 +22,25 @@ The output must be outside this repository, the asset directory, and the pinned 
 
 ## Pinned engine dependency
 
-`--three-root` must point to a clean checkout of `mrdoob/three.js` at commit `1d3772857eb8970ce24b3757980c5e9d46c0d6ff`, the exact engine revision in Build 71's import map. The checkout needs `build/`, `examples/jsm/`, and `LICENSE`. There is no engine update or renderer code change.
+`--three-root` must point to a clean checkout of `mrdoob/three.js` at commit `1d3772857eb8970ce24b3757980c5e9d46c0d6ff`, the exact engine revision in Build 71's import map. The checkout needs `build/`, `examples/jsm/`, and `LICENSE`. The engine version and vendored source bytes are unchanged. Explicit startup compatibility changes to the application's main entry and its WGSL helper are recorded separately.
 
-The assembler verifies checkout HEAD, absence of tracked edits, pinned SHA256 values for the four engine build modules and license, and every required addon's bytes against its committed Git blob. It follows the world modules' Three imports and transitive ESM dependencies. The current graph is 22 JavaScript files plus the original MIT license, about 4.3 MB. These exact bytes are copied to `vendor/three/`, and only the fixed CDN prefix in the **assembled** index import map changes to `./vendor/three/`. The source index and all renderer/gameplay files remain untouched.
+The assembler verifies checkout HEAD, absence of tracked edits, pinned SHA256 values for the four engine build modules and license, and every required addon's bytes against its committed Git blob. It follows the world modules' Three imports and transitive ESM dependencies. The current graph is 22 JavaScript files plus the original MIT license, about 4.3 MB. These exact bytes are copied to `vendor/three/`, and only the fixed CDN prefix in the **assembled** index import map changes to `./vendor/three/`. Vendoring does not modify the source index or application modules.
 
 The preview report records the pinned revision, complete dependency hashes/imports, and both source and assembled index hashes. This makes engine loading independent of CDN availability; optional Google Fonts and live GIS fallback requests remain separate external resources.
+
+## Explicit startup compatibility
+
+`baseline/main.js` is the exact 44,104-byte main entry retrieved from Build 71 commit `95436037cf12d5327dd29a950e94295f36bd29e7`. Its SHA256 remains `dbef4558c824d66b80236d0cf8027f3ca29abf9f81353d38b5043733ca748cd3`; the original anchor in `sources.json` is not replaced with a new hash.
+
+`startup-compatibility.json` identifies only `js/main.js` as the exception. It pins the source commit and baseline snapshot, corrected main bytes, the explicit ordered `before`/`after` edits, and the sole approved helper `js/ugn-wgsl-floats.mjs`. Each original fragment must match exactly once, and applying all recorded edits to the verified original must reproduce the entire current main entry byte for byte. The delta, corrected main, and helper hashes must also match. A manifest marked unfinalized, a different target, extra/missing helpers, changed source bytes, ambiguous edits, or a changed original anchor fails assembly.
+
+The five other anchors retain their original strict checks: Manhattan geographic data, baseline building payload, building renderer, controls, and vehicle physics. This is an explicit startup compatibility exception, not a general allowance to modify protected files.
+
+The user reports that the original Build 71 works on the same phone where the previously published isolated preview loses its graphics device during first-frame preparation, including in reduced graphics. This device comparison is the reason to preserve the working baseline and make the preview's startup correction explicit. Source/provenance checks do not establish that the corrected package works on that phone.
+
+Output `provenance/build71-main.js` preserves the original main entry, and `provenance/startup-compatibility.json` preserves the exact reviewed delta. The report separates `base71SourceFiles`, the five `protectedBuild71Files`, and `startupCompatibility`; it does not label the corrected main as unchanged. The provenance test rejects source tampering even when someone updates the corrected-main hash without providing a matching delta. Startup behavior still needs its separate runtime tests and actual browser observation.
+
+The current finalized record contains 9 unique-context edits and pins corrected main SHA256 `e3eaca8084da0f432c47bc1a869dd6a463658236929a757b1cc81751fa9c34a7` plus helper SHA256 `39670b37a109123017fabc36f7eaa1726c2378694aa1b3a98d23f69fe515fa36`. The full source suite passed 277 tests, and the asset/provenance assembly suite passed 4 tests, with no failures or skips. The landing package defaults to the normal graphics profile for all five starts and keeps reduced graphics optional. These are source and package checks; phone rendering acceptance remains outstanding.
 
 ## External asset layout
 

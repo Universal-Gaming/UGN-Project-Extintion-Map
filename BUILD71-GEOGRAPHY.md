@@ -2,9 +2,11 @@
 
 This development branch starts at the exact user-tested Build 71 source,
 `95436037cf12d5327dd29a950e94295f36bd29e7`.
-The original main entry, renderer configuration, controls, lighting, Manhattan
-geometry and baseline building data remain unchanged. No production Pages
-deployment is part of this workflow.
+Controls, vehicle physics, Manhattan geometry and baseline building data retain
+their original protected hashes. The preview's main entry has an explicit
+startup compatibility delta and one pinned WGSL helper; its original Build 71
+source is preserved separately and the complete delta must reconstruct the
+corrected main exactly. No production Pages deployment is part of this workflow.
 
 ## What changes
 
@@ -52,7 +54,8 @@ cp geography-preview.html ../build71-preview/index.html
 python3 -m http.server 8765 --directory ../build71-preview
 ```
 
-The assembler validates pinned source hashes, immutable Build 71 anchors, every
+The assembler validates pinned source hashes, original Build 71 anchors, the
+explicit startup compatibility delta, every
 tile ID and geographic bound, compressed and decompressed integrity, polygon
 ownership, source counts, street data and all DEM samples before writing. It
 emits `world/preview-verification.json`, including coverage limitations and an
@@ -60,7 +63,12 @@ inventory of file hashes. It refuses to replace unrelated output directories.
 
 The preview includes the exact pinned Three.js dependency files and their MIT
 license. Its import map uses those local copies, removing the CDN requirement
-without changing the engine version or the baseline renderer code.
+without changing the engine version or vendored engine bytes. Startup behavior
+changes are identified separately in
+`world/tools/data/build71-geography/startup-compatibility.json`; they are not
+represented as an unchanged main entry. The output preserves the original main
+at `world/provenance/build71-main.js` and its reconstruction record at
+`world/provenance/startup-compatibility.json`.
 
 The dedicated workflow publishes a downloadable bundle and a new immutable
 `preview/build71-geography-<source revision>` branch. It does not update main,
@@ -85,6 +93,62 @@ Source references and checksums are in
 and the generated `world/js/outer-borough-geodata.mjs` provenance header.
 
 ## Verification recorded on December 11, 2026
+
+### Latest user-device comparison
+
+The user reports that the original Build 71 works on the same phone where the
+published isolated preview loses its graphics device while preparing the first
+frame. Reduced graphics did not resolve the preview failure. This is a reported
+regression in the preview on that device, and the preserved Build 71 remains the
+working comparison. A corrected startup package still requires acceptance on
+that phone.
+
+The software-GPU results below have a separate scope. A SwiftShader stall in both
+local test pages does not establish the cause of the phone's preview failure.
+
+### Current startup correction and checks
+
+The corrected main entry installs the existing concrete-WGSL-float helper and
+keeps the existing clustered-lighting implementation enabled in both graphics
+profiles. Loading completes only after the first GPU completion fence. The
+reduced-profile first frame uses scene culling, and graphics failure stops the
+render loop and remaining compile/startup work. The failure message offers
+reduced graphics only when the current
+profile is not already reduced. Normal-profile precompile, rendering, materials,
+and the pinned Three engine version are retained.
+
+All five landing-page starts now use the normal graphics profile, as the working
+Build 71 does. Reduced graphics is an explicitly optional Manhattan link.
+
+The original main entry remains 44,104 bytes with SHA256
+`dbef4558c824d66b80236d0cf8027f3ca29abf9f81353d38b5043733ca748cd3`.
+Nine recorded unique-context edits reconstruct the 45,489-byte corrected entry,
+SHA256 `e3eaca8084da0f432c47bc1a869dd6a463658236929a757b1cc81751fa9c34a7`.
+The 1,042-byte WGSL helper has SHA256
+`39670b37a109123017fabc36f7eaa1726c2378694aa1b3a98d23f69fe515fa36`.
+The other five original runtime anchors remain exact.
+
+Current local validation passed **277 source/behavior tests and 4 complete-asset
+assembly tests**, for **281 passes, zero failures, and zero skipped tests**.
+Outline-generation and diff checks also passed. The assembly suite verifies all
+183 tiles through the actual offline reader, startup provenance and tamper
+rejection, the packaged helper/preload, exact engine dependencies, and source
+preservation.
+
+The recorded lighting measurements reduced representative storefront shader
+source from **524,895 to 42,077 bytes**, and physical-material shader source from
+**948,430 to 71,662 bytes**. These measurements show smaller generated shader
+source; they do not establish a rendered frame, resolve the phone's device-loss
+cause by themselves, or prove that the corrected preview works on the phone.
+
+The latest bounded normal-profile comparison encountered the same native
+`SharedImageBackingFactory` swapchain-allocation error before the first city
+frame in both exact Build 71 and the candidate, at approximately 10 and 11
+seconds. No explicit application destroy or WGSL error was recorded in that
+comparison. This local graphics environment cannot establish phone acceptance;
+the user's working original Build 71 on that phone remains the relevant baseline.
+
+### Previously published package and local comparison
 
 Runtime source commit: `bfeb56f6ff810304ab7e83a6a015390effc45d49`.
 Packaged preview commit: `aaee7a5a02952ad0d1024a93872f04f16be7fcd0`.
