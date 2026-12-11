@@ -83,7 +83,7 @@ jobs:
           const result={status:response?.status(),title:await page.title(),canvasCount:await page.locator('canvas').count(),errors};
           console.log('V2_BROWSER_LOAD',JSON.stringify(result));
           if(result.canvasCount<1)throw Error('No rendering canvas present');
-          const screenshot=await page.screenshot({path:'v2-browser-screenshot.png',fullPage:false,animations:'disabled',timeout:30000});
+          const screenshot=await page.locator('canvas').first().screenshot({path:'v2-browser-screenshot.png',animations:'allow',timeout:15000});
           if(screenshot.byteLength<10000)throw Error('Screenshot unexpectedly small');
           await page.mouse.move(640,360);
           await page.mouse.down();
@@ -91,7 +91,7 @@ jobs:
           await page.mouse.up();
           await page.keyboard.press('ArrowUp');
           await page.waitForTimeout(1500);
-          const after=await page.screenshot({path:'v2-browser-after-input.png',fullPage:false,animations:'disabled',timeout:30000});
+          const after=await page.locator('canvas').first().screenshot({path:'v2-browser-after-input.png',animations:'allow',timeout:15000});
           if(after.byteLength<10000)throw Error('Post-input screenshot unexpectedly small');
           console.log('V2_VISUAL_CAPTURE',JSON.stringify({beforeBytes:screenshot.byteLength,afterBytes:after.byteLength,canvasCount:result.canvasCount}));
           await browser.close();
