@@ -1,0 +1,42 @@
+name: Queens official 3D archive intake
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Drive downloader
+        run: python -m pip install 'gdown>=5.2,<6'
+      - name: Download NYC official 3D archive from shared Drive file
+        timeout-minutes: 25
+        run: |
+          mkdir -p queens-3d-intake
+          python -m gdown --fuzzy 'https://drive.google.com/file/d/1CD6laZdrRG70e-3M1VEXFCiXtbLXcNOv/view' -O queens-3d-intake/DA_WISE_GML.zip
+      - name: Validate archive and inventory GML members
+        run: |
+          python - <<'PY'
+          import json,zipfile,os
+          p='queens-3d-intake/DA_WISE_GML.zip'
+          with zipfile.ZipFile(p) as z:
+              bad=z.testzip()
+              if bad: raise RuntimeError('ZIP CRC failure: '+bad)
+              files=[{'name':i.filename,'size':i.file_size} for i in z.infolist() if not i.is_dir()]
+          report={'archive_bytes':os.path.getsize(p),'member_count':len(files),'gml_count':sum(x['name'].lower().endswith(('.gml','.xml')) for x in files),'members':files[:2000],'truncated':len(files)>2000,'note':'Archive inventory only. No building heights have been verified or integrated.'}
+          with open('queens-3d-intake/archive-inventory.json','w') as f:json.dump(report,f,indent=2)
+          print(json.dumps({k:v for k,v in report.items() if k!='members'}))
+          PY
+      - name: Upload small archive inventory (not the 916 MB source)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: queens-3d-archive-inventory
+          path: queens-3d-intake/archive-inventory.json
+          if-no-files-found: warn
+          retention-days: 14
