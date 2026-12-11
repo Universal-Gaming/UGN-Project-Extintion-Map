@@ -15,6 +15,7 @@ for(const [tileId,meta] of Object.entries(manifest.tiles)){
  if(data.raw.buildings.length!==meta.renderableBuildings||data.raw.streets.length!==meta.streetLines)errors.push(tileId+': count mismatch');
  buildings+=data.raw.buildings.length;streets+=data.raw.streets.length;
  missingHeights+=meta.missingHeights||0;
+ if((meta.missingHeightRecords||[]).length!==(meta.missingHeights||0))errors.push(tileId+': missing height source IDs do not match count');
  for(const b of data.raw.buildings){
   if(!Number.isFinite(b.height)||b.height<=0)errors.push(tileId+': invalid height '+b.id);
   const prior=byId.get(String(b.id));
