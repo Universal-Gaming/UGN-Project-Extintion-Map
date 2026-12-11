@@ -1,0 +1,5167 @@
+{
+  "version": 1,
+  "scope": "Build 71 foundation with official outer-borough land and 183 bounded survey tiles; not complete citywide building coverage or gameplay verification",
+  "revision": "838eb2afae1ea85a6b31c5dd89a34bc7aee0cf17",
+  "base71Commit": "95436037cf12d5327dd29a950e94295f36bd29e7",
+  "sourceRun": 48761880295,
+  "requestedTiles": 196,
+  "generatedTiles": 183,
+  "emptyTiles": [
+    "grid-50-45",
+    "grid-50-46",
+    "grid-50-47",
+    "grid-50-48",
+    "grid-50-49",
+    "grid-50-50",
+    "grid-51-45",
+    "grid-51-46",
+    "grid-51-47",
+    "grid-51-48",
+    "grid-51-49",
+    "grid-51-50",
+    "grid-51-51"
+  ],
+  "unrenderableTiles": {},
+  "failures": {},
+  "supplementaryFootprints": {
+    "file": "missing-height-footprints.geojson",
+    "metadata": "missing-height-footprints.metadata.json",
+    "owners": "missing-height-footprints.owners.json",
+    "sha256": "1fc1a9751fe537cc4497f27e817136bab2949f9de1e2d3da37e8dbc23fb77fae",
+    "total": 105,
+    "assignedToPresentTiles": 101,
+    "beyondPresentOwnerTiles": 4,
+    "inventedHeights": 0
+  },
+  "tiles": {
+    "grid-45-45": {
+      "file": "grid-45-45-1af8bc737bce600b.json.gz",
+      "sha256": "1af8bc737bce600bce81614884b380fc5773f51e933790fa32af3cbb816c1dda",
+      "bytes": 24618,
+      "decodedBytes": 68815,
+      "bounds": [
+        -74.09,
+        40.625,
+        -74.086,
+        40.628
+      ],
+      "sourceCounts": {
+        "buildings": 54,
+        "streets": 15
+      },
+      "renderableBuildings": 43,
+      "streetLines": 15,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "64f8a2d42e89d12c29648d2ba92ca47ee95e56d7b546daf39a4c833eed4611af",
+      "missingHeightFootprints": 0
+    },
+    "grid-45-46": {
+      "file": "grid-45-46-f1d59eaa765bc5be.json.gz",
+      "sha256": "f1d59eaa765bc5beed7e9d6c613292a758f5ea7e1d30c5f958aa0fb31e4aae90",
+      "bytes": 23855,
+      "decodedBytes": 68600,
+      "bounds": [
+        -74.09,
+        40.628,
+        -74.086,
+        40.631
+      ],
+      "sourceCounts": {
+        "buildings": 67,
+        "streets": 17
+      },
+      "renderableBuildings": 59,
+      "streetLines": 18,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "8f0a36ef00eac621af16151da0d567bad53edffe918e426c37d621348aecf25b",
+      "missingHeightFootprints": 0
+    },
+    "grid-45-47": {
+      "file": "grid-45-47-9bd469b23a9a254a.json.gz",
+      "sha256": "9bd469b23a9a254a87b419bf623041d37edba80ae08a395b79ce53afe6a205b2",
+      "bytes": 49596,
+      "decodedBytes": 149279,
+      "bounds": [
+        -74.09,
+        40.631,
+        -74.086,
+        40.634
+      ],
+      "sourceCounts": {
+        "buildings": 227,
+        "streets": 14
+      },
+      "renderableBuildings": 214,
+      "streetLines": 14,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "42165a4ca9228cd382a791b1c9789f211c0165a513a6425c5fde36a92eff11f4",
+      "missingHeightFootprints": 0
+    },
+    "grid-45-48": {
+      "file": "grid-45-48-64879bbdd57c98de.json.gz",
+      "sha256": "64879bbdd57c98de3a48569a80653a087ab2fa0edd824edeea2935658b598a05",
+      "bytes": 37475,
+      "decodedBytes": 117122,
+      "bounds": [
+        -74.09,
+        40.634,
+        -74.086,
+        40.637
+      ],
+      "sourceCounts": {
+        "buildings": 201,
+        "streets": 29
+      },
+      "renderableBuildings": 182,
+      "streetLines": 29,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1285072,
+          "sourceId": 63889,
+          "bin": 5164128,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1285073,
+          "sourceId": 63890,
+          "bin": 5164129,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "staten",
+      "sourceSHA256": "f1352b8563d39095e5f2977660cfa46d71db15a20ca4b0428174f4d4f22c416f",
+      "missingHeightFootprints": 2
+    },
+    "grid-45-49": {
+      "file": "grid-45-49-f7d05980c8959fe0.json.gz",
+      "sha256": "f7d05980c8959fe090e2641b98d3e89103d846ae6b9ee6367dd638a34eb45e41",
+      "bytes": 48652,
+      "decodedBytes": 148039,
+      "bounds": [
+        -74.09,
+        40.637,
+        -74.086,
+        40.64
+      ],
+      "sourceCounts": {
+        "buildings": 219,
+        "streets": 28
+      },
+      "renderableBuildings": 203,
+      "streetLines": 28,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "cd1fb442ead6098b82a0420ea63caf01bb7732d07afa3c38424c849439af6969",
+      "missingHeightFootprints": 0
+    },
+    "grid-45-50": {
+      "file": "grid-45-50-fcd4963d66454c0d.json.gz",
+      "sha256": "fcd4963d66454c0d71e6b8b2531596d0115a08a060a1e41124c09917e7605474",
+      "bytes": 40026,
+      "decodedBytes": 122125,
+      "bounds": [
+        -74.09,
+        40.64,
+        -74.086,
+        40.643
+      ],
+      "sourceCounts": {
+        "buildings": 181,
+        "streets": 29
+      },
+      "renderableBuildings": 170,
+      "streetLines": 29,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "cc0e217ff90797613c05e5883a5d78d41c18b7e2b167ae268cda7b0d3145de6c",
+      "missingHeightFootprints": 0
+    },
+    "grid-45-51": {
+      "file": "grid-45-51-660a66646c6a7bbc.json.gz",
+      "sha256": "660a66646c6a7bbc01e014a0605c3db389b0cfaefe5dacffc762678fa64b7d9b",
+      "bytes": 41108,
+      "decodedBytes": 122949,
+      "bounds": [
+        -74.09,
+        40.643,
+        -74.086,
+        40.646
+      ],
+      "sourceCounts": {
+        "buildings": 153,
+        "streets": 26
+      },
+      "renderableBuildings": 142,
+      "streetLines": 26,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1286295,
+          "sourceId": 56389,
+          "bin": 5170593,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1286294,
+          "sourceId": 59286,
+          "bin": 5170592,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "staten",
+      "sourceSHA256": "17f171dd04545dcebcead1a1b5780d7611f59a16880267cc8cecca94bfc1fd81",
+      "missingHeightFootprints": 2
+    },
+    "grid-46-45": {
+      "file": "grid-46-45-78e935733d9c4164.json.gz",
+      "sha256": "78e935733d9c4164f02e698f89f1670316c22edb93eaaf4fe2657dcc1f45a411",
+      "bytes": 45852,
+      "decodedBytes": 137592,
+      "bounds": [
+        -74.086,
+        40.625,
+        -74.082,
+        40.628
+      ],
+      "sourceCounts": {
+        "buildings": 194,
+        "streets": 28
+      },
+      "renderableBuildings": 183,
+      "streetLines": 28,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "f238a7f6f4b441d07639857812e32b2394905c317139d5e84a2d53548f4f5942",
+      "missingHeightFootprints": 0
+    },
+    "grid-46-46": {
+      "file": "grid-46-46-89fdf3d0c444e373.json.gz",
+      "sha256": "89fdf3d0c444e373cf49d3902f5c4abbec1d53437114ed738fd0eb117f69233e",
+      "bytes": 51790,
+      "decodedBytes": 154054,
+      "bounds": [
+        -74.086,
+        40.628,
+        -74.082,
+        40.631
+      ],
+      "sourceCounts": {
+        "buildings": 182,
+        "streets": 23
+      },
+      "renderableBuildings": 170,
+      "streetLines": 23,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "6177f4a0c439f1523951d0be69ed911f151d0738fe526120ff43fb84d12455ba",
+      "missingHeightFootprints": 0
+    },
+    "grid-46-47": {
+      "file": "grid-46-47-935d6fc44bc11744.json.gz",
+      "sha256": "935d6fc44bc11744e76eb5482cf153bc45520ebb971b2cad8412d862fbfae1cc",
+      "bytes": 57191,
+      "decodedBytes": 176364,
+      "bounds": [
+        -74.086,
+        40.631,
+        -74.082,
+        40.634
+      ],
+      "sourceCounts": {
+        "buildings": 236,
+        "streets": 25
+      },
+      "renderableBuildings": 221,
+      "streetLines": 25,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "4c5f897d4260de49ce72db78dd879074ad1b9f22cf32037775a69ef48d2d89e3",
+      "missingHeightFootprints": 0
+    },
+    "grid-46-48": {
+      "file": "grid-46-48-25c88cccb25dfc1f.json.gz",
+      "sha256": "25c88cccb25dfc1f5023f12402fc20351ef2dae557e546c9491e9c84fe2f047f",
+      "bytes": 57568,
+      "decodedBytes": 172685,
+      "bounds": [
+        -74.086,
+        40.634,
+        -74.082,
+        40.637
+      ],
+      "sourceCounts": {
+        "buildings": 224,
+        "streets": 28
+      },
+      "renderableBuildings": 210,
+      "streetLines": 28,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "685f873723bb1fcc4d45f63df2ac3f2b022aeabc2fc42d798bd19e851ec5e0c2",
+      "missingHeightFootprints": 0
+    },
+    "grid-46-49": {
+      "file": "grid-46-49-ff2ed7efc0f1f031.json.gz",
+      "sha256": "ff2ed7efc0f1f03106e590ed248dd8134cf1fd7cb1d020d82f1d3f9d485e3ad5",
+      "bytes": 76846,
+      "decodedBytes": 228944,
+      "bounds": [
+        -74.086,
+        40.637,
+        -74.082,
+        40.64
+      ],
+      "sourceCounts": {
+        "buildings": 316,
+        "streets": 14
+      },
+      "renderableBuildings": 288,
+      "streetLines": 14,
+      "missingHeights": 5,
+      "missingHeightRecords": [
+        {
+          "id": 1284484,
+          "sourceId": 59256,
+          "bin": 5165827,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1284485,
+          "sourceId": 59257,
+          "bin": 5170508,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1284486,
+          "sourceId": 59258,
+          "bin": 5170513,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1284482,
+          "sourceId": 64564,
+          "bin": 5000817,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1284483,
+          "sourceId": 1012435,
+          "bin": 5165828,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "staten",
+      "sourceSHA256": "e895b098a950146462facd35309b2c6365a13dc820bc232f48984314eba9ddc2",
+      "missingHeightFootprints": 5
+    },
+    "grid-46-50": {
+      "file": "grid-46-50-5fd2299e55aa357f.json.gz",
+      "sha256": "5fd2299e55aa357f818352f4885bc655a512b07fa3a60e18de6278d77695e73e",
+      "bytes": 60748,
+      "decodedBytes": 181328,
+      "bounds": [
+        -74.086,
+        40.64,
+        -74.082,
+        40.643
+      ],
+      "sourceCounts": {
+        "buildings": 259,
+        "streets": 24
+      },
+      "renderableBuildings": 239,
+      "streetLines": 24,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1285949,
+          "sourceId": 59452,
+          "bin": 5158649,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "staten",
+      "sourceSHA256": "390be3d3086e0e4d6aab9e1a67e57199c2efe41ce24948fe9d728149f7a8d404",
+      "missingHeightFootprints": 1
+    },
+    "grid-46-51": {
+      "file": "grid-46-51-51011caaedc3ef3f.json.gz",
+      "sha256": "51011caaedc3ef3f2eeb6dfe509939684aa1c7d44d90341e213b7c1951b6a9ab",
+      "bytes": 45378,
+      "decodedBytes": 135843,
+      "bounds": [
+        -74.086,
+        40.643,
+        -74.082,
+        40.646
+      ],
+      "sourceCounts": {
+        "buildings": 189,
+        "streets": 22
+      },
+      "renderableBuildings": 179,
+      "streetLines": 22,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "d5bb7bb211a315863cb0745c1f3cc4b70beaf82a20d1d788d31806cb87595ded",
+      "missingHeightFootprints": 0
+    },
+    "grid-47-45": {
+      "file": "grid-47-45-87221c60285ac940.json.gz",
+      "sha256": "87221c60285ac940ccbe1d2125f0a74748c4068e927436dceb0d3113c5fa2227",
+      "bytes": 48905,
+      "decodedBytes": 154975,
+      "bounds": [
+        -74.082,
+        40.625,
+        -74.078,
+        40.628
+      ],
+      "sourceCounts": {
+        "buildings": 247,
+        "streets": 43
+      },
+      "renderableBuildings": 231,
+      "streetLines": 43,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "edf3da0e42a3f7d9636005405fda29dbfa5758942ed207cd8347560679420643",
+      "missingHeightFootprints": 0
+    },
+    "grid-47-46": {
+      "file": "grid-47-46-b3660d7f260fa442.json.gz",
+      "sha256": "b3660d7f260fa4428f2fbd358b60a805e987e7ef12fb84b79c576878429623c7",
+      "bytes": 50256,
+      "decodedBytes": 154958,
+      "bounds": [
+        -74.082,
+        40.628,
+        -74.078,
+        40.631
+      ],
+      "sourceCounts": {
+        "buildings": 268,
+        "streets": 25
+      },
+      "renderableBuildings": 245,
+      "streetLines": 25,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1290888,
+          "sourceId": 944471,
+          "bin": 5117015,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "staten",
+      "sourceSHA256": "77286deff920d1109bcf3dd218d70fe5e8e0b0a2a426403ed2e7f32b4233e72a",
+      "missingHeightFootprints": 1
+    },
+    "grid-47-47": {
+      "file": "grid-47-47-a5ce052c4c0d9e69.json.gz",
+      "sha256": "a5ce052c4c0d9e6910e8c6b72cb9d942fbc9f4eedab3fec83c236f551ad4fe1c",
+      "bytes": 41239,
+      "decodedBytes": 119946,
+      "bounds": [
+        -74.082,
+        40.631,
+        -74.078,
+        40.634
+      ],
+      "sourceCounts": {
+        "buildings": 154,
+        "streets": 20
+      },
+      "renderableBuildings": 136,
+      "streetLines": 20,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "d7a9e052f41f3758a9492b976ababd121d29bbb059587fa59420dc64c37785fd",
+      "missingHeightFootprints": 0
+    },
+    "grid-47-48": {
+      "file": "grid-47-48-1aedbe536da2b087.json.gz",
+      "sha256": "1aedbe536da2b0873ddc27f63acd70cf55cf1c386979f15fde31671eb299fc5f",
+      "bytes": 52286,
+      "decodedBytes": 155115,
+      "bounds": [
+        -74.082,
+        40.634,
+        -74.078,
+        40.637
+      ],
+      "sourceCounts": {
+        "buildings": 179,
+        "streets": 30
+      },
+      "renderableBuildings": 165,
+      "streetLines": 30,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "881c841a37c6339b7780945ca876a91196bb75b4e48b8e474cab05b17da9ce5f",
+      "missingHeightFootprints": 0
+    },
+    "grid-47-49": {
+      "file": "grid-47-49-dbb271363e586f9c.json.gz",
+      "sha256": "dbb271363e586f9c153a91511852b115bef2acf60dda2b30509fc005ba67b44f",
+      "bytes": 71054,
+      "decodedBytes": 216031,
+      "bounds": [
+        -74.082,
+        40.637,
+        -74.078,
+        40.64
+      ],
+      "sourceCounts": {
+        "buildings": 267,
+        "streets": 34
+      },
+      "renderableBuildings": 253,
+      "streetLines": 34,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1284484,
+          "sourceId": 59256,
+          "bin": 5165827,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        },
+        {
+          "id": 1284483,
+          "sourceId": 1012435,
+          "bin": 5165828,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        }
+      ],
+      "borough": "staten",
+      "sourceSHA256": "4a2b5fd40aa3c3f52739080fc23ddbfb89ce03acb82ca26875d941080d8280bd",
+      "missingHeightFootprints": 0
+    },
+    "grid-47-50": {
+      "file": "grid-47-50-e0e4ee001fd3719a.json.gz",
+      "sha256": "e0e4ee001fd3719aa4cd87561f0ce7d33f17514d80882543e8774594fbfb5195",
+      "bytes": 51787,
+      "decodedBytes": 156372,
+      "bounds": [
+        -74.082,
+        40.64,
+        -74.078,
+        40.643
+      ],
+      "sourceCounts": {
+        "buildings": 199,
+        "streets": 27
+      },
+      "renderableBuildings": 182,
+      "streetLines": 27,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1272602,
+          "sourceId": 63840,
+          "bin": 5165195,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1263983,
+          "sourceId": 104162,
+          "bin": 5165087,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "staten",
+      "sourceSHA256": "f93f9a15b2e1652728eca0528c04b6161dfb66dd2d6899909798a80efedbaddc",
+      "missingHeightFootprints": 2
+    },
+    "grid-47-51": {
+      "file": "grid-47-51-c04d9a40ba3578f8.json.gz",
+      "sha256": "c04d9a40ba3578f8ded7b0140b7a9b6870eaad41cf356845efdfc110ea143c0c",
+      "bytes": 27596,
+      "decodedBytes": 82386,
+      "bounds": [
+        -74.082,
+        40.643,
+        -74.078,
+        40.646
+      ],
+      "sourceCounts": {
+        "buildings": 99,
+        "streets": 24
+      },
+      "renderableBuildings": 89,
+      "streetLines": 24,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "c44fdc65def69494371eb1b67e5a70144214b4da301d19649139c1620f893394",
+      "missingHeightFootprints": 0
+    },
+    "grid-48-45": {
+      "file": "grid-48-45-2582ff854c2040f5.json.gz",
+      "sha256": "2582ff854c2040f5d098d9ae158bfc24c51f6490ad8e88f120a7ec76c8f848f5",
+      "bytes": 35216,
+      "decodedBytes": 115246,
+      "bounds": [
+        -74.078,
+        40.625,
+        -74.074,
+        40.628
+      ],
+      "sourceCounts": {
+        "buildings": 190,
+        "streets": 37
+      },
+      "renderableBuildings": 180,
+      "streetLines": 37,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1286525,
+          "sourceId": 60119,
+          "bin": 5799503,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "staten",
+      "sourceSHA256": "1ce17e51dd1049818edab39139f8a4f43ef9d67cf5ba44e475cd1948fab6a240",
+      "missingHeightFootprints": 1
+    },
+    "grid-48-46": {
+      "file": "grid-48-46-177b4dd25a4a4c0f.json.gz",
+      "sha256": "177b4dd25a4a4c0fd737a3e2c8001a212e6a87dc39769ccad131f8460a18df5d",
+      "bytes": 22598,
+      "decodedBytes": 71020,
+      "bounds": [
+        -74.078,
+        40.628,
+        -74.074,
+        40.631
+      ],
+      "sourceCounts": {
+        "buildings": 97,
+        "streets": 30
+      },
+      "renderableBuildings": 86,
+      "streetLines": 30,
+      "missingHeights": 3,
+      "missingHeightRecords": [
+        {
+          "id": 1285108,
+          "sourceId": 65603,
+          "bin": 5113073,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1282563,
+          "sourceId": 942709,
+          "bin": 5158987,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1264504,
+          "sourceId": 949420,
+          "bin": 5165933,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        }
+      ],
+      "borough": "staten",
+      "sourceSHA256": "af91239d30b5774fd0022743f1257f8367f86f3bc3fcb9901d95abaef66ee615",
+      "missingHeightFootprints": 2
+    },
+    "grid-48-47": {
+      "file": "grid-48-47-da78eb27c59a42cb.json.gz",
+      "sha256": "da78eb27c59a42cb8d442a89cbb82b4efed70fe31ce9889cb0366091081d18d7",
+      "bytes": 29306,
+      "decodedBytes": 91369,
+      "bounds": [
+        -74.078,
+        40.631,
+        -74.074,
+        40.634
+      ],
+      "sourceCounts": {
+        "buildings": 143,
+        "streets": 30
+      },
+      "renderableBuildings": 133,
+      "streetLines": 29,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "321b329ee738bd0c4c83aadcb34f2796159de7c1ba539bacaf7b726c4e2c66a4",
+      "missingHeightFootprints": 0
+    },
+    "grid-48-48": {
+      "file": "grid-48-48-17a2620acdbbb8bc.json.gz",
+      "sha256": "17a2620acdbbb8bcbe6fa746b004d2dc3efdddb3b4f1bd7747f0e6fe5860060f",
+      "bytes": 31418,
+      "decodedBytes": 100496,
+      "bounds": [
+        -74.078,
+        40.634,
+        -74.074,
+        40.637
+      ],
+      "sourceCounts": {
+        "buildings": 161,
+        "streets": 39
+      },
+      "renderableBuildings": 152,
+      "streetLines": 39,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "50ab89ff5f21a77203ac1b6dd72ceada899025cf5884ce45edd440dceeccb8d3",
+      "missingHeightFootprints": 0
+    },
+    "grid-48-49": {
+      "file": "grid-48-49-ae5d54e630666812.json.gz",
+      "sha256": "ae5d54e630666812d406a2565f16b368750f44300ec2afe65fd3634f8ea63d75",
+      "bytes": 21937,
+      "decodedBytes": 68464,
+      "bounds": [
+        -74.078,
+        40.637,
+        -74.074,
+        40.64
+      ],
+      "sourceCounts": {
+        "buildings": 85,
+        "streets": 32
+      },
+      "renderableBuildings": 75,
+      "streetLines": 32,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1286523,
+          "sourceId": 60118,
+          "bin": 5799502,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "staten",
+      "sourceSHA256": "d00bbceb4eb6eaae9dbab168fa6f14802778dd0974975a5a3c5a59ebb40e726a",
+      "missingHeightFootprints": 1
+    },
+    "grid-48-50": {
+      "file": "grid-48-50-e73fd72876dccac7.json.gz",
+      "sha256": "e73fd72876dccac7b92b06688bd50ce68a8918bb6fad873485adb0cba90825a8",
+      "bytes": 19704,
+      "decodedBytes": 60531,
+      "bounds": [
+        -74.078,
+        40.64,
+        -74.074,
+        40.643
+      ],
+      "sourceCounts": {
+        "buildings": 51,
+        "streets": 48
+      },
+      "renderableBuildings": 42,
+      "streetLines": 48,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1289973,
+          "sourceId": 984522,
+          "bin": 5166155,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "staten",
+      "sourceSHA256": "23bdeb7b9e4ba78b4cafb5f3f90c6d4a19ff1f92023f491ef9c90ac4d61fb986",
+      "missingHeightFootprints": 1
+    },
+    "grid-48-51": {
+      "file": "grid-48-51-d86792e188e99846.json.gz",
+      "sha256": "d86792e188e9984651cb690c5ce80f1da28ecc7e84d8bf9af523fc4aa1d904d3",
+      "bytes": 13563,
+      "decodedBytes": 40777,
+      "bounds": [
+        -74.078,
+        40.643,
+        -74.074,
+        40.646
+      ],
+      "sourceCounts": {
+        "buildings": 30,
+        "streets": 27
+      },
+      "renderableBuildings": 27,
+      "streetLines": 27,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "90969fffbf5fec13344e04fc1c46472f13afd39c13d3a06e1887dc8655c33fdb",
+      "missingHeightFootprints": 0
+    },
+    "grid-49-45": {
+      "file": "grid-49-45-3184ea5c3893abfc.json.gz",
+      "sha256": "3184ea5c3893abfc6f69a06443f1406552dd8c98541b89ba19a59be833fcddee",
+      "bytes": 898,
+      "decodedBytes": 1959,
+      "bounds": [
+        -74.074,
+        40.625,
+        -74.07,
+        40.628
+      ],
+      "sourceCounts": {
+        "buildings": 0,
+        "streets": 5
+      },
+      "renderableBuildings": 0,
+      "streetLines": 5,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "6d16b75c9726f5ba9bb91ef01549ec6feb135af554ffbb3d9af7f06c932ee0de",
+      "missingHeightFootprints": 0
+    },
+    "grid-49-46": {
+      "file": "grid-49-46-c9f0500ef144c64f.json.gz",
+      "sha256": "c9f0500ef144c64f23f2c123805d4663c28ee4a1f0fc5066db2368b75fc0f51d",
+      "bytes": 2294,
+      "decodedBytes": 6604,
+      "bounds": [
+        -74.074,
+        40.628,
+        -74.07,
+        40.631
+      ],
+      "sourceCounts": {
+        "buildings": 4,
+        "streets": 11
+      },
+      "renderableBuildings": 1,
+      "streetLines": 11,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1282563,
+          "sourceId": 942709,
+          "bin": 5158987,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        },
+        {
+          "id": 1264504,
+          "sourceId": 949420,
+          "bin": 5165933,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "staten",
+      "sourceSHA256": "07bf6852514d63098058b83a9f546d1c8154b4f989bca157eef07bb8c83c59f8",
+      "missingHeightFootprints": 1
+    },
+    "grid-49-47": {
+      "file": "grid-49-47-32a2d8899e3878b4.json.gz",
+      "sha256": "32a2d8899e3878b4e3e001b021d28588bef2bd790a6aa63d34a007d4754e6b0a",
+      "bytes": 1081,
+      "decodedBytes": 2660,
+      "bounds": [
+        -74.074,
+        40.631,
+        -74.07,
+        40.634
+      ],
+      "sourceCounts": {
+        "buildings": 2,
+        "streets": 5
+      },
+      "renderableBuildings": 2,
+      "streetLines": 5,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "ed67570684bc1325a7e415b9a16257edc0e4e583983c6cb9cbdc7a4984dbf091",
+      "missingHeightFootprints": 0
+    },
+    "grid-49-48": {
+      "file": "grid-49-48-a478884a59fdc743.json.gz",
+      "sha256": "a478884a59fdc743fd314a6c3376287d0eb2abf599c35f53c1993b69a0ecfb8b",
+      "bytes": 2144,
+      "decodedBytes": 5531,
+      "bounds": [
+        -74.074,
+        40.634,
+        -74.07,
+        40.637
+      ],
+      "sourceCounts": {
+        "buildings": 3,
+        "streets": 6
+      },
+      "renderableBuildings": 2,
+      "streetLines": 6,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "2b57f69fdf7897092ab9d9ab1a92aea2fa81d33a752ea12c86cdd9f1b9fd7a68",
+      "missingHeightFootprints": 0
+    },
+    "grid-49-49": {
+      "file": "grid-49-49-8694b744cd22f3a2.json.gz",
+      "sha256": "8694b744cd22f3a253f8400c7f2bb317e9c12ab97eb77f516f949bb4bdf3f925",
+      "bytes": 1473,
+      "decodedBytes": 3739,
+      "bounds": [
+        -74.074,
+        40.637,
+        -74.07,
+        40.64
+      ],
+      "sourceCounts": {
+        "buildings": 5,
+        "streets": 4
+      },
+      "renderableBuildings": 4,
+      "streetLines": 4,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "c351b1f18b80cbabe71c020008e164871c540c1f00b6ff7b142f8befcb4ca9fd",
+      "missingHeightFootprints": 0
+    },
+    "grid-49-50": {
+      "file": "grid-49-50-ed6221416368f020.json.gz",
+      "sha256": "ed6221416368f020459bf68e647aa796a667c4a5ccf35a0d973356065812460c",
+      "bytes": 6889,
+      "decodedBytes": 19597,
+      "bounds": [
+        -74.074,
+        40.64,
+        -74.07,
+        40.643
+      ],
+      "sourceCounts": {
+        "buildings": 5,
+        "streets": 21
+      },
+      "renderableBuildings": 5,
+      "streetLines": 21,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "f0dc8b006088ce3f6c72349a4567525aa72bf2b36f466e375a5e474716d582b0",
+      "missingHeightFootprints": 0
+    },
+    "grid-49-51": {
+      "file": "grid-49-51-c02266aeaf503278.json.gz",
+      "sha256": "c02266aeaf503278f3186b227b9b6d4e41188290401298c5a338ad3640683c3c",
+      "bytes": 8163,
+      "decodedBytes": 22234,
+      "bounds": [
+        -74.074,
+        40.643,
+        -74.07,
+        40.646
+      ],
+      "sourceCounts": {
+        "buildings": 7,
+        "streets": 12
+      },
+      "renderableBuildings": 4,
+      "streetLines": 12,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1286520,
+          "sourceId": 60117,
+          "bin": 5799501,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "staten",
+      "sourceSHA256": "6ed826c73c3bcf161abb14791058c7974082b97576a0f4cf586d64cbeb6eb7cb",
+      "missingHeightFootprints": 1
+    },
+    "grid-50-51": {
+      "file": "grid-50-51-e2a023b563a0c92b.json.gz",
+      "sha256": "e2a023b563a0c92b3c377ebf2e6e804b2267398042e928b5e58e7c74c74746a5",
+      "bytes": 546,
+      "decodedBytes": 881,
+      "bounds": [
+        -74.07,
+        40.643,
+        -74.066,
+        40.646
+      ],
+      "sourceCounts": {
+        "buildings": 0,
+        "streets": 1
+      },
+      "renderableBuildings": 0,
+      "streetLines": 1,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "staten",
+      "sourceSHA256": "a0fd1f97a6f942fe99d988a398eb1dca02bf2d7035f18da421cdcaf1490c3e7e",
+      "missingHeightFootprints": 0
+    },
+    "grid-68-64": {
+      "file": "grid-68-64-c3eaec5e35dcce15.json.gz",
+      "sha256": "c3eaec5e35dcce158a582f75ae8db98e8564001a7598ad40abc1e587a2f4ca6e",
+      "bytes": 53778,
+      "decodedBytes": 184528,
+      "bounds": [
+        -73.998,
+        40.682,
+        -73.994,
+        40.685
+      ],
+      "sourceCounts": {
+        "buildings": 402,
+        "streets": 24
+      },
+      "renderableBuildings": 376,
+      "streetLines": 24,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "12f0f0a56bb7a2e26acc66258c2cea5ecb7e3b507297a145f92a428d43e1dea2",
+      "missingHeightFootprints": 0
+    },
+    "grid-68-65": {
+      "file": "grid-68-65-92efd44ca74a11bb.json.gz",
+      "sha256": "92efd44ca74a11bb04dc5481a355b139645492fa7da9a7db0027750f672e912f",
+      "bytes": 51004,
+      "decodedBytes": 172815,
+      "bounds": [
+        -73.998,
+        40.685,
+        -73.994,
+        40.688
+      ],
+      "sourceCounts": {
+        "buildings": 371,
+        "streets": 28
+      },
+      "renderableBuildings": 342,
+      "streetLines": 28,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "9ec8290d7064231eb62138851079d99ae62f0fbeefe5b954561e8b0601538eae",
+      "missingHeightFootprints": 0
+    },
+    "grid-68-66": {
+      "file": "grid-68-66-fb91bd4eac5d4462.json.gz",
+      "sha256": "fb91bd4eac5d4462e8c7334a60642c8d80898714d1ab07958be727d04cbb7b57",
+      "bytes": 40168,
+      "decodedBytes": 135630,
+      "bounds": [
+        -73.998,
+        40.688,
+        -73.994,
+        40.691
+      ],
+      "sourceCounts": {
+        "buildings": 277,
+        "streets": 32
+      },
+      "renderableBuildings": 247,
+      "streetLines": 32,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1276702,
+          "sourceId": 63414,
+          "bin": 3398697,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "09eb40a9256d89d0b720140ffe8c909429a76ad45e7d92bf75dd331695fd4585",
+      "missingHeightFootprints": 0
+    },
+    "grid-68-67": {
+      "file": "grid-68-67-c34e393d60f69878.json.gz",
+      "sha256": "c34e393d60f69878a25f6cc1468b944f6c63e08af5f14509bd2847a2796c0f00",
+      "bytes": 67592,
+      "decodedBytes": 217052,
+      "bounds": [
+        -73.998,
+        40.691,
+        -73.994,
+        40.694
+      ],
+      "sourceCounts": {
+        "buildings": 417,
+        "streets": 32
+      },
+      "renderableBuildings": 387,
+      "streetLines": 32,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "f85be3ed9bf5f28e5f31debf26f01df65d010fe41e6ac1ec7a49990e92a02fe9",
+      "missingHeightFootprints": 0
+    },
+    "grid-68-68": {
+      "file": "grid-68-68-6a6577e3679aa5db.json.gz",
+      "sha256": "6a6577e3679aa5db243b93e6c2ac2ad273ef7e2ecc632e74dc40af9203aea0b3",
+      "bytes": 53506,
+      "decodedBytes": 165563,
+      "bounds": [
+        -73.998,
+        40.694,
+        -73.994,
+        40.697
+      ],
+      "sourceCounts": {
+        "buildings": 249,
+        "streets": 36
+      },
+      "renderableBuildings": 226,
+      "streetLines": 36,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "8c86f47eeee4f14a15ec1040812d79c2fd40c96a551ca46a364f4007cf473bad",
+      "missingHeightFootprints": 0
+    },
+    "grid-68-69": {
+      "file": "grid-68-69-0ae1bbbc67b07290.json.gz",
+      "sha256": "0ae1bbbc67b0729067c282269aed29c4083bbe263597a1d66d639ddd23dd6e02",
+      "bytes": 43355,
+      "decodedBytes": 135397,
+      "bounds": [
+        -73.998,
+        40.697,
+        -73.994,
+        40.7
+      ],
+      "sourceCounts": {
+        "buildings": 182,
+        "streets": 33
+      },
+      "renderableBuildings": 166,
+      "streetLines": 33,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "662432d72346cbb73264633c59de43cbd97bf5b8b76eb5be4cb5ea97db59852d",
+      "missingHeightFootprints": 0
+    },
+    "grid-68-70": {
+      "file": "grid-68-70-a6e4181e8276ba26.json.gz",
+      "sha256": "a6e4181e8276ba26a2b722703f074105b406661a387f6cfde63b03e99cd88954",
+      "bytes": 17019,
+      "decodedBytes": 54927,
+      "bounds": [
+        -73.998,
+        40.7,
+        -73.994,
+        40.703
+      ],
+      "sourceCounts": {
+        "buildings": 58,
+        "streets": 48
+      },
+      "renderableBuildings": 44,
+      "streetLines": 48,
+      "missingHeights": 3,
+      "missingHeightRecords": [
+        {
+          "id": 1276612,
+          "sourceId": 62962,
+          "bin": 3401675,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1281465,
+          "sourceId": 1009820,
+          "bin": 3398446,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1281464,
+          "sourceId": 1080474,
+          "bin": 3398447,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "a2d566601604e0a6dc5c3abaeb4722439a7f8d9529faa214d316470b5d1b1281",
+      "missingHeightFootprints": 3
+    },
+    "grid-69-64": {
+      "file": "grid-69-64-54f1f3d1fd8cf9c0.json.gz",
+      "sha256": "54f1f3d1fd8cf9c0a41d3dc2e7e2acdfed8e62d98497ed1c93e7aa38102872cc",
+      "bytes": 50957,
+      "decodedBytes": 176780,
+      "bounds": [
+        -73.994,
+        40.682,
+        -73.99,
+        40.685
+      ],
+      "sourceCounts": {
+        "buildings": 394,
+        "streets": 22
+      },
+      "renderableBuildings": 368,
+      "streetLines": 22,
+      "missingHeights": 4,
+      "missingHeightRecords": [
+        {
+          "id": 1285356,
+          "sourceId": 54671,
+          "bin": 3006835,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1273149,
+          "sourceId": 62614,
+          "bin": 3421395,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1285361,
+          "sourceId": 949201,
+          "bin": 3424127,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1292506,
+          "sourceId": 1081590,
+          "bin": 3006423,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "794bbed1020ab3c8e4410eae9de8f465bf62fd868cc25b48a2bc6861af671172",
+      "missingHeightFootprints": 4
+    },
+    "grid-69-65": {
+      "file": "grid-69-65-473d90c22937538e.json.gz",
+      "sha256": "473d90c22937538e450aab2388ed860299c93e67d3454446e5365ef1a16f6b01",
+      "bytes": 51015,
+      "decodedBytes": 171646,
+      "bounds": [
+        -73.994,
+        40.685,
+        -73.99,
+        40.688
+      ],
+      "sourceCounts": {
+        "buildings": 352,
+        "streets": 26
+      },
+      "renderableBuildings": 317,
+      "streetLines": 26,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1285367,
+          "sourceId": 65089,
+          "bin": 3005772,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "0fd0f1d74510cffcf2627a0da0ab1963066a6d8ad0823115f255318949b47566",
+      "missingHeightFootprints": 1
+    },
+    "grid-69-66": {
+      "file": "grid-69-66-1402cc097937241c.json.gz",
+      "sha256": "1402cc097937241cbfa96b33a921add97368f790e5cc5dce5afb7bc25c2c1da1",
+      "bytes": 35974,
+      "decodedBytes": 122245,
+      "bounds": [
+        -73.994,
+        40.688,
+        -73.99,
+        40.691
+      ],
+      "sourceCounts": {
+        "buildings": 231,
+        "streets": 26
+      },
+      "renderableBuildings": 210,
+      "streetLines": 26,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1273074,
+          "sourceId": 55810,
+          "bin": 3421795,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1282535,
+          "sourceId": 1013967,
+          "bin": 3250390,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "ac35ddbb4a2513fe5192e4bfd36c4124bac3f7b0f104ca37ab353606c9b776c8",
+      "missingHeightFootprints": 2
+    },
+    "grid-69-67": {
+      "file": "grid-69-67-56d7d91d7116eee2.json.gz",
+      "sha256": "56d7d91d7116eee22998ec94c5612c7bbbe94e484da9514167a7b604eee2d256",
+      "bytes": 32398,
+      "decodedBytes": 106926,
+      "bounds": [
+        -73.994,
+        40.691,
+        -73.99,
+        40.694
+      ],
+      "sourceCounts": {
+        "buildings": 194,
+        "streets": 31
+      },
+      "renderableBuildings": 170,
+      "streetLines": 31,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1284626,
+          "sourceId": 59167,
+          "bin": 3002104,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "638cc9973318598b1366acafe4d0bb40ccf4ebb1e2f23e4cb87813a546611235",
+      "missingHeightFootprints": 0
+    },
+    "grid-69-68": {
+      "file": "grid-69-68-8f6e1048ce298b15.json.gz",
+      "sha256": "8f6e1048ce298b15a75dda085e45c46d4942f30b00a230a9460c68e646255de4",
+      "bytes": 29366,
+      "decodedBytes": 98734,
+      "bounds": [
+        -73.994,
+        40.694,
+        -73.99,
+        40.697
+      ],
+      "sourceCounts": {
+        "buildings": 150,
+        "streets": 50
+      },
+      "renderableBuildings": 139,
+      "streetLines": 50,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1284626,
+          "sourceId": 59167,
+          "bin": 3002104,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "e801d68a72ab1c4adc07315a95e28ca9bedd28c7841e557d7c315c226e903700",
+      "missingHeightFootprints": 1
+    },
+    "grid-69-69": {
+      "file": "grid-69-69-57cc01a109a3959c.json.gz",
+      "sha256": "57cc01a109a3959cc017bea22b8bd4df2432f3212b555f0fb7247b8f7bcafd90",
+      "bytes": 30781,
+      "decodedBytes": 96781,
+      "bounds": [
+        -73.994,
+        40.697,
+        -73.99,
+        40.7
+      ],
+      "sourceCounts": {
+        "buildings": 121,
+        "streets": 35
+      },
+      "renderableBuildings": 110,
+      "streetLines": 35,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "6fad48d8c34c5906f6c9051ab678b71496a7a693be7d18d4654bfbbc1cded896",
+      "missingHeightFootprints": 0
+    },
+    "grid-69-70": {
+      "file": "grid-69-70-9e5b78fd5080704c.json.gz",
+      "sha256": "9e5b78fd5080704c430b9dd15e3553bbfb3cc0f021f5f6ff5776d9bc4edfd315",
+      "bytes": 29465,
+      "decodedBytes": 99594,
+      "bounds": [
+        -73.994,
+        40.7,
+        -73.99,
+        40.703
+      ],
+      "sourceCounts": {
+        "buildings": 104,
+        "streets": 112
+      },
+      "renderableBuildings": 90,
+      "streetLines": 113,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "f6eb1c2ec40d2631ce013589c6cf836951cdd1951e8ee70a79e1fc48cb351ffc",
+      "missingHeightFootprints": 0
+    },
+    "grid-70-64": {
+      "file": "grid-70-64-a63850f8780bc1f3.json.gz",
+      "sha256": "a63850f8780bc1f366c12faeb861cb2c8d13ab7e6610a9e6f0483f137bcc47a2",
+      "bytes": 30567,
+      "decodedBytes": 99665,
+      "bounds": [
+        -73.99,
+        40.682,
+        -73.986,
+        40.685
+      ],
+      "sourceCounts": {
+        "buildings": 190,
+        "streets": 20
+      },
+      "renderableBuildings": 158,
+      "streetLines": 20,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "bfeb13127eb0c745fc5abb13fc5266a0308c34afd26fbcdecbbfdc94fd6f477e",
+      "missingHeightFootprints": 0
+    },
+    "grid-70-65": {
+      "file": "grid-70-65-230664d5c9113ff8.json.gz",
+      "sha256": "230664d5c9113ff8034b8460289ab2251e9d67c1d16f9776b570c6e070b50850",
+      "bytes": 46614,
+      "decodedBytes": 165677,
+      "bounds": [
+        -73.99,
+        40.685,
+        -73.986,
+        40.688
+      ],
+      "sourceCounts": {
+        "buildings": 400,
+        "streets": 22
+      },
+      "renderableBuildings": 360,
+      "streetLines": 20,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1288560,
+          "sourceId": 944927,
+          "bin": 3428624,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "20afbc4b9f82f642cbe7284071b1d909a4f9f642adaa4136cf45fb4721d3bfe9",
+      "missingHeightFootprints": 1
+    },
+    "grid-70-66": {
+      "file": "grid-70-66-1cae611ecf7b29ae.json.gz",
+      "sha256": "1cae611ecf7b29ae54e7ff0b1f4f10c5c70b8c2b66b548b718eeadec975c038f",
+      "bytes": 21582,
+      "decodedBytes": 78693,
+      "bounds": [
+        -73.99,
+        40.688,
+        -73.986,
+        40.691
+      ],
+      "sourceCounts": {
+        "buildings": 163,
+        "streets": 32
+      },
+      "renderableBuildings": 137,
+      "streetLines": 32,
+      "missingHeights": 3,
+      "missingHeightRecords": [
+        {
+          "id": 1282534,
+          "sourceId": 62289,
+          "bin": 3255604,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1285389,
+          "sourceId": 65190,
+          "bin": 3000634,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1288560,
+          "sourceId": 944927,
+          "bin": 3428624,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "9b27ef2c67dc2dc6d90e4ca81073dfc20ba1ff3cc995f3aa28bdcbd61fce3886",
+      "missingHeightFootprints": 2
+    },
+    "grid-70-67": {
+      "file": "grid-70-67-ef16a23c3052157b.json.gz",
+      "sha256": "ef16a23c3052157b1ceee2cd568699acd7ab629fece60fc298a18bd5c375d07b",
+      "bytes": 13409,
+      "decodedBytes": 47609,
+      "bounds": [
+        -73.99,
+        40.691,
+        -73.986,
+        40.694
+      ],
+      "sourceCounts": {
+        "buildings": 75,
+        "streets": 45
+      },
+      "renderableBuildings": 59,
+      "streetLines": 45,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "91351f3a5491d4cfae511defef9398f876ce00a496e4a937df777005241dfa35",
+      "missingHeightFootprints": 0
+    },
+    "grid-70-68": {
+      "file": "grid-70-68-bac3c80defacdde9.json.gz",
+      "sha256": "bac3c80defacdde9fca1c7c776ee57df5a0d99c3cf5b9d3bd0a4058d02d1015d",
+      "bytes": 12809,
+      "decodedBytes": 39465,
+      "bounds": [
+        -73.99,
+        40.694,
+        -73.986,
+        40.697
+      ],
+      "sourceCounts": {
+        "buildings": 22,
+        "streets": 55
+      },
+      "renderableBuildings": 13,
+      "streetLines": 55,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1264063,
+          "sourceId": 104163,
+          "bin": 3414138,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "cef85d14100bffd10964ec2b2b7bedb673111002922ee2d86de57b764fc683ba",
+      "missingHeightFootprints": 1
+    },
+    "grid-70-69": {
+      "file": "grid-70-69-0b641f40b6faa224.json.gz",
+      "sha256": "0b641f40b6faa224294e673f51ff8d5e7d3f6312bf7b08bc20eb2471ba517876",
+      "bytes": 14517,
+      "decodedBytes": 45853,
+      "bounds": [
+        -73.99,
+        40.697,
+        -73.986,
+        40.7
+      ],
+      "sourceCounts": {
+        "buildings": 22,
+        "streets": 72
+      },
+      "renderableBuildings": 21,
+      "streetLines": 73,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "5d6dbef8bbbcdf43ecc8defb22ffd233b0e9d936b56da8131e1b6084f968d2ed",
+      "missingHeightFootprints": 0
+    },
+    "grid-70-70": {
+      "file": "grid-70-70-88b110e7f0e66f24.json.gz",
+      "sha256": "88b110e7f0e66f244fe0e585847c00ad19f104efcd7d7395c53b7ea241e4e47c",
+      "bytes": 17875,
+      "decodedBytes": 72294,
+      "bounds": [
+        -73.99,
+        40.7,
+        -73.986,
+        40.703
+      ],
+      "sourceCounts": {
+        "buildings": 39,
+        "streets": 173
+      },
+      "renderableBuildings": 33,
+      "streetLines": 173,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1283368,
+          "sourceId": 60395,
+          "bin": 3413894,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "4c7e86e3aad54c6fa045f3a08c12b6aca61deec45d3cbcb2f539c6cd715f492d",
+      "missingHeightFootprints": 1
+    },
+    "grid-71-64": {
+      "file": "grid-71-64-ab5c101825c249d6.json.gz",
+      "sha256": "ab5c101825c249d6928441963c9623d1ef9251731c8d85001c3808698dc699f6",
+      "bytes": 33743,
+      "decodedBytes": 121325,
+      "bounds": [
+        -73.986,
+        40.682,
+        -73.982,
+        40.685
+      ],
+      "sourceCounts": {
+        "buildings": 241,
+        "streets": 38
+      },
+      "renderableBuildings": 221,
+      "streetLines": 38,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "d63e19863fcdb1fb50abd46a30d595fed6ff2b157b255f8cddccbe7207a151b3",
+      "missingHeightFootprints": 0
+    },
+    "grid-71-65": {
+      "file": "grid-71-65-f26bf85c1e35910b.json.gz",
+      "sha256": "f26bf85c1e35910b0a3493e1f4d01f0a772af81ba798be98ec3c9342326b14f0",
+      "bytes": 43816,
+      "decodedBytes": 154162,
+      "bounds": [
+        -73.986,
+        40.685,
+        -73.982,
+        40.688
+      ],
+      "sourceCounts": {
+        "buildings": 356,
+        "streets": 21
+      },
+      "renderableBuildings": 327,
+      "streetLines": 21,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1282634,
+          "sourceId": 942716,
+          "bin": 3424212,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "b7ab61730aee0c7ad88898f7018e88ce1a1e04867b180d1f48a7cc977df31dc9",
+      "missingHeightFootprints": 1
+    },
+    "grid-71-66": {
+      "file": "grid-71-66-a6a25299ba87fcc0.json.gz",
+      "sha256": "a6a25299ba87fcc03527c70c71d6e5dbfc50f174df2e40b23c45a655604812ca",
+      "bytes": 13826,
+      "decodedBytes": 49218,
+      "bounds": [
+        -73.986,
+        40.688,
+        -73.982,
+        40.691
+      ],
+      "sourceCounts": {
+        "buildings": 90,
+        "streets": 32
+      },
+      "renderableBuildings": 67,
+      "streetLines": 32,
+      "missingHeights": 3,
+      "missingHeightRecords": [
+        {
+          "id": 1288393,
+          "sourceId": 695374,
+          "bin": 3424448,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 142680,
+          "sourceId": 983498,
+          "bin": 3329438,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1299683,
+          "sourceId": 991855,
+          "bin": 3378520,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "81c5de5455e8f5bf24d90306d8862ada3cc435d699cd6b36bb0acf2e258ba372",
+      "missingHeightFootprints": 3
+    },
+    "grid-71-67": {
+      "file": "grid-71-67-99d8f687682a84d9.json.gz",
+      "sha256": "99d8f687682a84d9a779fa155baf3226513b1f73699a80e3871a9212f2d2643f",
+      "bytes": 13728,
+      "decodedBytes": 46260,
+      "bounds": [
+        -73.986,
+        40.691,
+        -73.982,
+        40.694
+      ],
+      "sourceCounts": {
+        "buildings": 54,
+        "streets": 54
+      },
+      "renderableBuildings": 45,
+      "streetLines": 54,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "5330d06dc75112ee3114a86a89663de1e071e66d9c189f2bba5d4d2067dea5a2",
+      "missingHeightFootprints": 0
+    },
+    "grid-71-68": {
+      "file": "grid-71-68-c4de1b39e334d5a7.json.gz",
+      "sha256": "c4de1b39e334d5a72e6cf73b91c419c83169124389c2bd8f711310985d6cbf4d",
+      "bytes": 13897,
+      "decodedBytes": 46773,
+      "bounds": [
+        -73.986,
+        40.694,
+        -73.982,
+        40.697
+      ],
+      "sourceCounts": {
+        "buildings": 49,
+        "streets": 58
+      },
+      "renderableBuildings": 44,
+      "streetLines": 58,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1288966,
+          "sourceId": 431209,
+          "bin": 3379684,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "35282948b4f4574eebe4a6b70f75317ca827464b9eb33fa61356b22098f81a72",
+      "missingHeightFootprints": 1
+    },
+    "grid-71-69": {
+      "file": "grid-71-69-5c7c3c668496e33b.json.gz",
+      "sha256": "5c7c3c668496e33b737c152be5b3ac5f4e652a0d2108bd21ffc6875060fa2113",
+      "bytes": 20073,
+      "decodedBytes": 66879,
+      "bounds": [
+        -73.986,
+        40.697,
+        -73.982,
+        40.7
+      ],
+      "sourceCounts": {
+        "buildings": 49,
+        "streets": 97
+      },
+      "renderableBuildings": 40,
+      "streetLines": 97,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1289239,
+          "sourceId": 59077,
+          "bin": 3426052,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1292431,
+          "sourceId": 984893,
+          "bin": 3424594,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "bd95cdbde953c57fc5840b3c638078c10a1255eb2d06e79c135b72e714b768eb",
+      "missingHeightFootprints": 2
+    },
+    "grid-71-70": {
+      "file": "grid-71-70-55958dbc7fd1b838.json.gz",
+      "sha256": "55958dbc7fd1b838a7cd0df9acb248d85fe8e733a3cbabeb1258a954dcfedea5",
+      "bytes": 15990,
+      "decodedBytes": 49507,
+      "bounds": [
+        -73.986,
+        40.7,
+        -73.982,
+        40.703
+      ],
+      "sourceCounts": {
+        "buildings": 62,
+        "streets": 27
+      },
+      "renderableBuildings": 56,
+      "streetLines": 27,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1283368,
+          "sourceId": 60395,
+          "bin": 3413894,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "4a5357329463fab388da04c225ac68b9853af2a8bbb97001d787d0703c96f6fd",
+      "missingHeightFootprints": 0
+    },
+    "grid-72-64": {
+      "file": "grid-72-64-da6d8b4203a70719.json.gz",
+      "sha256": "da6d8b4203a70719566bb6efe0d44212629e652907ecc1579024b114c2cc7a12",
+      "bytes": 31679,
+      "decodedBytes": 111850,
+      "bounds": [
+        -73.982,
+        40.682,
+        -73.978,
+        40.685
+      ],
+      "sourceCounts": {
+        "buildings": 240,
+        "streets": 31
+      },
+      "renderableBuildings": 212,
+      "streetLines": 31,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1285383,
+          "sourceId": 52156,
+          "bin": 3424423,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "e01965fc24ee03a0bf9920da9654e93d8d2b108ab4143273dfcf5705a54a4684",
+      "missingHeightFootprints": 1
+    },
+    "grid-72-65": {
+      "file": "grid-72-65-44023febac59659b.json.gz",
+      "sha256": "44023febac59659bd28178429c7b546a6678089d9b9cfdd7e1d454d7c8e1d35e",
+      "bytes": 22833,
+      "decodedBytes": 83097,
+      "bounds": [
+        -73.982,
+        40.685,
+        -73.978,
+        40.688
+      ],
+      "sourceCounts": {
+        "buildings": 170,
+        "streets": 38
+      },
+      "renderableBuildings": 154,
+      "streetLines": 38,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "03bd3e020f6714a601f79726ad869c8ecded4556843b675a20fb19b490eb0b11",
+      "missingHeightFootprints": 0
+    },
+    "grid-72-66": {
+      "file": "grid-72-66-9759f49e828f51a8.json.gz",
+      "sha256": "9759f49e828f51a867fb4c72b4387a6d9add696f5f753f414619ef9e68792215",
+      "bytes": 16896,
+      "decodedBytes": 55097,
+      "bounds": [
+        -73.982,
+        40.688,
+        -73.978,
+        40.691
+      ],
+      "sourceCounts": {
+        "buildings": 89,
+        "streets": 36
+      },
+      "renderableBuildings": 70,
+      "streetLines": 36,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1299683,
+          "sourceId": 991855,
+          "bin": 3378520,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "20bdad3ac3660b2863689d6f0ecc974b24baf74111909bebc47512224ec32873",
+      "missingHeightFootprints": 0
+    },
+    "grid-72-67": {
+      "file": "grid-72-67-fab0f6be833073f7.json.gz",
+      "sha256": "fab0f6be833073f754fe1cc73a54dc236597020e7256eeb99b3b3680b8fb70e2",
+      "bytes": 11364,
+      "decodedBytes": 32562,
+      "bounds": [
+        -73.982,
+        40.691,
+        -73.978,
+        40.694
+      ],
+      "sourceCounts": {
+        "buildings": 34,
+        "streets": 27
+      },
+      "renderableBuildings": 24,
+      "streetLines": 27,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "563adbb704ec45694e2d5a8d531cd97a5ccb0de848c850dc70c11b958217b2c0",
+      "missingHeightFootprints": 0
+    },
+    "grid-72-68": {
+      "file": "grid-72-68-fc4c60d25fa6a3e3.json.gz",
+      "sha256": "fc4c60d25fa6a3e301a44d9302ac9e8fa2bc854dcd04981318a89a7bef4a53bf",
+      "bytes": 20894,
+      "decodedBytes": 65819,
+      "bounds": [
+        -73.982,
+        40.694,
+        -73.978,
+        40.697
+      ],
+      "sourceCounts": {
+        "buildings": 21,
+        "streets": 98
+      },
+      "renderableBuildings": 18,
+      "streetLines": 99,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "54163385f9800af1ddb940dca6bd455e2a385ed2358221f0c3ef136dfab55ecf",
+      "missingHeightFootprints": 0
+    },
+    "grid-72-69": {
+      "file": "grid-72-69-708f01455463e1f0.json.gz",
+      "sha256": "708f01455463e1f0b17eda8ab282db89e57d10bbb43923b0ad32751ef8e8f5b1",
+      "bytes": 7899,
+      "decodedBytes": 23691,
+      "bounds": [
+        -73.982,
+        40.697,
+        -73.978,
+        40.7
+      ],
+      "sourceCounts": {
+        "buildings": 17,
+        "streets": 30
+      },
+      "renderableBuildings": 14,
+      "streetLines": 30,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1289785,
+          "sourceId": 990447,
+          "bin": 3425612,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "384e20f2e66b35eda882e3c7930b2861f8c8740d24f8714419f35d77e57fa2fd",
+      "missingHeightFootprints": 1
+    },
+    "grid-72-70": {
+      "file": "grid-72-70-846d9d684cbb444d.json.gz",
+      "sha256": "846d9d684cbb444d00d72489e7c9e9bb1bc758dace1bd7df1bb0218f654c0352",
+      "bytes": 13309,
+      "decodedBytes": 40124,
+      "bounds": [
+        -73.982,
+        40.7,
+        -73.978,
+        40.703
+      ],
+      "sourceCounts": {
+        "buildings": 45,
+        "streets": 28
+      },
+      "renderableBuildings": 38,
+      "streetLines": 28,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1289785,
+          "sourceId": 990447,
+          "bin": 3425612,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "3841e0bd7b456f59533ce97111d8996a84fdbb733f49f5bb8e721cbc212d60b7",
+      "missingHeightFootprints": 0
+    },
+    "grid-73-64": {
+      "file": "grid-73-64-a9107512da29bb68.json.gz",
+      "sha256": "a9107512da29bb685b42bbcae343ad52ac6da7f76fba0e4d0fede2754dfa7bc0",
+      "bytes": 13121,
+      "decodedBytes": 44570,
+      "bounds": [
+        -73.978,
+        40.682,
+        -73.974,
+        40.685
+      ],
+      "sourceCounts": {
+        "buildings": 77,
+        "streets": 20
+      },
+      "renderableBuildings": 70,
+      "streetLines": 20,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "2e0dc01a56a7d3bda8190ff35525e2b7e7f10c9c6d42e6ee20a539f503cfc452",
+      "missingHeightFootprints": 0
+    },
+    "grid-73-65": {
+      "file": "grid-73-65-746ff24ff651d299.json.gz",
+      "sha256": "746ff24ff651d299bae38510cf70be5512f382499411bfcdc5004982976d8270",
+      "bytes": 34478,
+      "decodedBytes": 122039,
+      "bounds": [
+        -73.978,
+        40.685,
+        -73.974,
+        40.688
+      ],
+      "sourceCounts": {
+        "buildings": 256,
+        "streets": 33
+      },
+      "renderableBuildings": 232,
+      "streetLines": 33,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1290250,
+          "sourceId": 942966,
+          "bin": 3059307,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "1e2a28f650988179ed6b5206d1a95af06d268f8849a4d1117be2f2bbcfab9d8c",
+      "missingHeightFootprints": 1
+    },
+    "grid-73-66": {
+      "file": "grid-73-66-e3a1d02271ed5da0.json.gz",
+      "sha256": "e3a1d02271ed5da0257cca986513c020b23acec6c480aefc14f254a38f176881",
+      "bytes": 27246,
+      "decodedBytes": 97682,
+      "bounds": [
+        -73.978,
+        40.688,
+        -73.974,
+        40.691
+      ],
+      "sourceCounts": {
+        "buildings": 208,
+        "streets": 14
+      },
+      "renderableBuildings": 191,
+      "streetLines": 14,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "139663b2648d9169aec1e42fa35382abd8dc9763dac44411ecbc50ace80d3973",
+      "missingHeightFootprints": 0
+    },
+    "grid-73-67": {
+      "file": "grid-73-67-8cb6cf57b51cb498.json.gz",
+      "sha256": "8cb6cf57b51cb498ac7d849a31ddc38eb5d6ff5136dd3318ca3b17d297edb72b",
+      "bytes": 7072,
+      "decodedBytes": 19807,
+      "bounds": [
+        -73.978,
+        40.691,
+        -73.974,
+        40.694
+      ],
+      "sourceCounts": {
+        "buildings": 17,
+        "streets": 17
+      },
+      "renderableBuildings": 9,
+      "streetLines": 17,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "1778ba7d334913548e5cc6934d67fc6ba83a7aef367e316136229d1e83f1becc",
+      "missingHeightFootprints": 0
+    },
+    "grid-73-68": {
+      "file": "grid-73-68-895b48ff74264c37.json.gz",
+      "sha256": "895b48ff74264c37d516f6612ecfc9262cbc60ad944684a5902c64651ed0ec8b",
+      "bytes": 18886,
+      "decodedBytes": 58236,
+      "bounds": [
+        -73.978,
+        40.694,
+        -73.974,
+        40.697
+      ],
+      "sourceCounts": {
+        "buildings": 56,
+        "streets": 51
+      },
+      "renderableBuildings": 49,
+      "streetLines": 51,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1290089,
+          "sourceId": 951825,
+          "bin": 3425242,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "80ebdaaa950920739a6a3cda2665e85465559389d4d724f80922ee9e9c364a56",
+      "missingHeightFootprints": 1
+    },
+    "grid-73-69": {
+      "file": "grid-73-69-8bb7962d06263989.json.gz",
+      "sha256": "8bb7962d06263989659210d6a70783570884dab6e65baca122f35d992a616947",
+      "bytes": 13819,
+      "decodedBytes": 46238,
+      "bounds": [
+        -73.978,
+        40.697,
+        -73.974,
+        40.7
+      ],
+      "sourceCounts": {
+        "buildings": 74,
+        "streets": 27
+      },
+      "renderableBuildings": 68,
+      "streetLines": 27,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "939d9499c5429abb86ea3498a5188c012b85e1a0a473279e94a8fcc7cee64a62",
+      "missingHeightFootprints": 0
+    },
+    "grid-73-70": {
+      "file": "grid-73-70-d16c0ba6a99a61f5.json.gz",
+      "sha256": "d16c0ba6a99a61f5a8d25cd09a4cea05a19f2af88679b4f143334804b59f1300",
+      "bytes": 4597,
+      "decodedBytes": 14867,
+      "bounds": [
+        -73.978,
+        40.7,
+        -73.974,
+        40.703
+      ],
+      "sourceCounts": {
+        "buildings": 19,
+        "streets": 24
+      },
+      "renderableBuildings": 13,
+      "streetLines": 24,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1297298,
+          "sourceId": 983594,
+          "bin": 3427261,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "9a033b2695e0777c728d841145d0c01931e5f258bf8e1d8ee03a64701d874ea2",
+      "missingHeightFootprints": 1
+    },
+    "grid-74-64": {
+      "file": "grid-74-64-eb268eafa52d935d.json.gz",
+      "sha256": "eb268eafa52d935ddad255b2e864bd5d5bdede7121fd19e75f2c687cc823cd02",
+      "bytes": 23464,
+      "decodedBytes": 86092,
+      "bounds": [
+        -73.974,
+        40.682,
+        -73.97,
+        40.685
+      ],
+      "sourceCounts": {
+        "buildings": 167,
+        "streets": 36
+      },
+      "renderableBuildings": 151,
+      "streetLines": 36,
+      "missingHeights": 4,
+      "missingHeightRecords": [
+        {
+          "id": 1292214,
+          "sourceId": 953362,
+          "bin": 3426979,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1292213,
+          "sourceId": 953364,
+          "bin": 3426978,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1292211,
+          "sourceId": 985675,
+          "bin": 3426976,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        },
+        {
+          "id": 1292210,
+          "sourceId": 986121,
+          "bin": 3426977,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "1d5e78c332429ec8aa8939f779cb59dd08df9866aac8461aefa87814e504b3e6",
+      "missingHeightFootprints": 3
+    },
+    "grid-74-65": {
+      "file": "grid-74-65-38319d8a6ab1621c.json.gz",
+      "sha256": "38319d8a6ab1621cd09eb1ecd9c58138534870ee0fef6b9b00e1be758b20880b",
+      "bytes": 43733,
+      "decodedBytes": 151837,
+      "bounds": [
+        -73.974,
+        40.685,
+        -73.97,
+        40.688
+      ],
+      "sourceCounts": {
+        "buildings": 316,
+        "streets": 31
+      },
+      "renderableBuildings": 298,
+      "streetLines": 31,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "02aaaab75c374d81f0843d1b81b6a269a8f47f5df8fb135921dbe98872a24d82",
+      "missingHeightFootprints": 0
+    },
+    "grid-74-66": {
+      "file": "grid-74-66-edce7981e8b8fc08.json.gz",
+      "sha256": "edce7981e8b8fc087f5a93321a383bf988260d01024c50bdbf7e657f7ce42cc9",
+      "bytes": 39602,
+      "decodedBytes": 134388,
+      "bounds": [
+        -73.974,
+        40.688,
+        -73.97,
+        40.691
+      ],
+      "sourceCounts": {
+        "buildings": 297,
+        "streets": 14
+      },
+      "renderableBuildings": 276,
+      "streetLines": 14,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "4cf1156420e93f63e91e984630f3aebe45c5f426db1485edc749513f5c308395",
+      "missingHeightFootprints": 0
+    },
+    "grid-74-67": {
+      "file": "grid-74-67-c6f6f5f53ba74e62.json.gz",
+      "sha256": "c6f6f5f53ba74e6245051b6113b3e8ca866750df3b7c922b7d1bc8df2fcf09da",
+      "bytes": 35175,
+      "decodedBytes": 120350,
+      "bounds": [
+        -73.974,
+        40.691,
+        -73.97,
+        40.694
+      ],
+      "sourceCounts": {
+        "buildings": 254,
+        "streets": 24
+      },
+      "renderableBuildings": 238,
+      "streetLines": 24,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "490bf3eb2939d1f2530eab630ed77f5575a75b158dabc3d15d64d380781f38e8",
+      "missingHeightFootprints": 0
+    },
+    "grid-74-68": {
+      "file": "grid-74-68-80ddd2b19c9a510a.json.gz",
+      "sha256": "80ddd2b19c9a510ac566de2d52ea71c3b606c559f49652a66fd571056ab86351",
+      "bytes": 35328,
+      "decodedBytes": 117718,
+      "bounds": [
+        -73.974,
+        40.694,
+        -73.97,
+        40.697
+      ],
+      "sourceCounts": {
+        "buildings": 220,
+        "streets": 46
+      },
+      "renderableBuildings": 201,
+      "streetLines": 46,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1290908,
+          "sourceId": 334238,
+          "bin": 3426996,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "efb00ad3d40b7d7a65d539199ee6e71aac73aa7cbff520d1ccc317ec4ff81c97",
+      "missingHeightFootprints": 1
+    },
+    "grid-74-69": {
+      "file": "grid-74-69-07c1b7b2d137d921.json.gz",
+      "sha256": "07c1b7b2d137d921d5501840c74236f0625179b355fc86894c6f794d64490eaf",
+      "bytes": 13149,
+      "decodedBytes": 45769,
+      "bounds": [
+        -73.974,
+        40.697,
+        -73.97,
+        40.7
+      ],
+      "sourceCounts": {
+        "buildings": 77,
+        "streets": 31
+      },
+      "renderableBuildings": 70,
+      "streetLines": 31,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "brooklyn",
+      "sourceSHA256": "e3ac9152eec35878d96d356feb32d9b5ee7064f8703228b2ac872d3f495103cd",
+      "missingHeightFootprints": 0
+    },
+    "grid-74-70": {
+      "file": "grid-74-70-da6cabad24e2db22.json.gz",
+      "sha256": "da6cabad24e2db229640108e49d31b249ca85d409597d12cb7423c44f5065d5d",
+      "bytes": 2350,
+      "decodedBytes": 6080,
+      "bounds": [
+        -73.974,
+        40.7,
+        -73.97,
+        40.703
+      ],
+      "sourceCounts": {
+        "buildings": 12,
+        "streets": 2
+      },
+      "renderableBuildings": 8,
+      "streetLines": 2,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1290951,
+          "sourceId": 941920,
+          "bin": 3426946,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "brooklyn",
+      "sourceSHA256": "caedc9226663b9bf14ca8171f99742fc629ce6d305b11ffe24d25542381fcd69",
+      "missingHeightFootprints": 1
+    },
+    "grid-78-82": {
+      "file": "grid-78-82-e17f07e62dd20a24.json.gz",
+      "sha256": "e17f07e62dd20a245c2d5e16359578d135111b107073666ac25046dd4af7b0ad",
+      "bytes": 15614,
+      "decodedBytes": 52238,
+      "bounds": [
+        -73.958,
+        40.736,
+        -73.954,
+        40.739
+      ],
+      "sourceCounts": {
+        "buildings": 116,
+        "streets": 11
+      },
+      "renderableBuildings": 98,
+      "streetLines": 11,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "385a427cabee5eabde7515bf72d8ee1c57f7807e7ee5da540760228a12fc838f",
+      "missingHeightFootprints": 0
+    },
+    "grid-78-83": {
+      "file": "grid-78-83-c4c012ec663bc987.json.gz",
+      "sha256": "c4c012ec663bc987453c09f4d29fe73143f097dce13d2e4dde7141669a505809",
+      "bytes": 6169,
+      "decodedBytes": 19518,
+      "bounds": [
+        -73.958,
+        40.739,
+        -73.954,
+        40.742
+      ],
+      "sourceCounts": {
+        "buildings": 26,
+        "streets": 31
+      },
+      "renderableBuildings": 15,
+      "streetLines": 31,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "14b2e86b6708ebdf368c704294fb96205526372c4dbf59ebde3823bee33c21a4",
+      "missingHeightFootprints": 0
+    },
+    "grid-78-84": {
+      "file": "grid-78-84-e3704b278bfceb2d.json.gz",
+      "sha256": "e3704b278bfceb2db688ff53283398b9ba32edc0dded17cd698b2ef5e6819956",
+      "bytes": 25819,
+      "decodedBytes": 84295,
+      "bounds": [
+        -73.958,
+        40.742,
+        -73.954,
+        40.745
+      ],
+      "sourceCounts": {
+        "buildings": 142,
+        "streets": 32
+      },
+      "renderableBuildings": 131,
+      "streetLines": 32,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "685851b28c0c1c747ee58dd40d50d8849b8e1bb210518b497d97eb0f118b9301",
+      "missingHeightFootprints": 0
+    },
+    "grid-78-85": {
+      "file": "grid-78-85-6975ad6ea7c44532.json.gz",
+      "sha256": "6975ad6ea7c445320d0ccb38421547f7bdaa45f88b237e738c275ec8cbea9eeb",
+      "bytes": 10591,
+      "decodedBytes": 35092,
+      "bounds": [
+        -73.958,
+        40.745,
+        -73.954,
+        40.748
+      ],
+      "sourceCounts": {
+        "buildings": 62,
+        "streets": 22
+      },
+      "renderableBuildings": 43,
+      "streetLines": 22,
+      "missingHeights": 3,
+      "missingHeightRecords": [
+        {
+          "id": 1288592,
+          "sourceId": 492056,
+          "bin": 4594828,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1288594,
+          "sourceId": 1081405,
+          "bin": 4594829,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1288595,
+          "sourceId": 1081406,
+          "bin": 4594151,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "d02df2945c6384d3f65e4d973f1f89be5aafc66a5f139a18ef065a969efa9b7e",
+      "missingHeightFootprints": 2
+    },
+    "grid-78-86": {
+      "file": "grid-78-86-ab313ed595aaba77.json.gz",
+      "sha256": "ab313ed595aaba77a5e200e6bb24ecf9f0da6c62d91c63f82993de2cb2791c42",
+      "bytes": 4426,
+      "decodedBytes": 11373,
+      "bounds": [
+        -73.958,
+        40.748,
+        -73.954,
+        40.751
+      ],
+      "sourceCounts": {
+        "buildings": 6,
+        "streets": 6
+      },
+      "renderableBuildings": 4,
+      "streetLines": 6,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "8478f7b7d444ca39ac4431e908c726a9737f54f6959dc09cd43284344c816e30",
+      "missingHeightFootprints": 0
+    },
+    "grid-78-87": {
+      "file": "grid-78-87-a4011b531277986c.json.gz",
+      "sha256": "a4011b531277986cdc6a483850f20577a0aaa30edf86e27b484dfcc4e0e5f7b0",
+      "bytes": 1083,
+      "decodedBytes": 2597,
+      "bounds": [
+        -73.958,
+        40.751,
+        -73.954,
+        40.754
+      ],
+      "sourceCounts": {
+        "buildings": 0,
+        "streets": 5
+      },
+      "renderableBuildings": 0,
+      "streetLines": 5,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "5b4c9c1cf8b8d921ecd6ab2dbe065e1da5abab1e8116e9cc3967e086e668a61c",
+      "missingHeightFootprints": 0
+    },
+    "grid-78-88": {
+      "file": "grid-78-88-39700ef166d6bf35.json.gz",
+      "sha256": "39700ef166d6bf35c0df7756db7fd2552c9b62fb65bb6f3ea88ad1b2776caeda",
+      "bytes": 5141,
+      "decodedBytes": 15138,
+      "bounds": [
+        -73.958,
+        40.754,
+        -73.954,
+        40.757
+      ],
+      "sourceCounts": {
+        "buildings": 9,
+        "streets": 18
+      },
+      "renderableBuildings": 5,
+      "streetLines": 18,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1281894,
+          "sourceId": 65725,
+          "bin": 1090299,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1281891,
+          "sourceId": 1006799,
+          "bin": 1089785,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "2c4d7a5f210e35eeef94827c578583aa7bc98611272c33c218bf07d231377d86",
+      "missingHeightFootprints": 2
+    },
+    "grid-79-82": {
+      "file": "grid-79-82-38ad39ea1d5a334e.json.gz",
+      "sha256": "38ad39ea1d5a334ee9c9329c655fdafc57ca0c1328269c5fc19df4a6e07df574",
+      "bytes": 11949,
+      "decodedBytes": 43367,
+      "bounds": [
+        -73.954,
+        40.736,
+        -73.95,
+        40.739
+      ],
+      "sourceCounts": {
+        "buildings": 70,
+        "streets": 49
+      },
+      "renderableBuildings": 61,
+      "streetLines": 49,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "912122aa8e42822d5f45681bc45fc1dafcc1c3aaa65f7acfe706c49d47cdf098",
+      "missingHeightFootprints": 0
+    },
+    "grid-79-83": {
+      "file": "grid-79-83-44de1f7139bc4549.json.gz",
+      "sha256": "44de1f7139bc454906db8f652f58273fd18c10133fd785fa757d26244b4564b1",
+      "bytes": 9617,
+      "decodedBytes": 38863,
+      "bounds": [
+        -73.954,
+        40.739,
+        -73.95,
+        40.742
+      ],
+      "sourceCounts": {
+        "buildings": 30,
+        "streets": 101
+      },
+      "renderableBuildings": 22,
+      "streetLines": 101,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "04ae85d15717159f63fa8de3bc1d3d12b8e264297e2ba3d753481e71792008a4",
+      "missingHeightFootprints": 0
+    },
+    "grid-79-84": {
+      "file": "grid-79-84-ae290afd30bceed6.json.gz",
+      "sha256": "ae290afd30bceed69753b691b2639c625f9419791c6ff042eabacff78ca3245e",
+      "bytes": 35213,
+      "decodedBytes": 116897,
+      "bounds": [
+        -73.954,
+        40.742,
+        -73.95,
+        40.745
+      ],
+      "sourceCounts": {
+        "buildings": 198,
+        "streets": 62
+      },
+      "renderableBuildings": 173,
+      "streetLines": 62,
+      "missingHeights": 3,
+      "missingHeightRecords": [
+        {
+          "id": 1272479,
+          "sourceId": 52390,
+          "bin": 4607791,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1273161,
+          "sourceId": 263178,
+          "bin": 4615148,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        },
+        {
+          "id": 1284731,
+          "sourceId": 1003876,
+          "bin": 4618509,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "f008089a0f369de6d3d0d46e88d3b58cced6cbb1c43034eaf1111dac5b86b496",
+      "missingHeightFootprints": 2
+    },
+    "grid-79-85": {
+      "file": "grid-79-85-f1f7c077c1a23089.json.gz",
+      "sha256": "f1f7c077c1a230899b60cde386c01722ee8614e306c90f31341624843f8d5c69",
+      "bytes": 26624,
+      "decodedBytes": 92846,
+      "bounds": [
+        -73.954,
+        40.745,
+        -73.95,
+        40.748
+      ],
+      "sourceCounts": {
+        "buildings": 171,
+        "streets": 31
+      },
+      "renderableBuildings": 157,
+      "streetLines": 31,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1273161,
+          "sourceId": 263178,
+          "bin": 4615148,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1292711,
+          "sourceId": 952993,
+          "bin": 4622985,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "b264fd96678d91fd45fbff6efb81f4a0ec490405c15f5d3afcf1b6bc002f0653",
+      "missingHeightFootprints": 2
+    },
+    "grid-79-86": {
+      "file": "grid-79-86-db412ee568dc5db6.json.gz",
+      "sha256": "db412ee568dc5db6db81f18ec7bc87e9afed14b3fb029319cd681bb5f74e270d",
+      "bytes": 9890,
+      "decodedBytes": 34564,
+      "bounds": [
+        -73.954,
+        40.748,
+        -73.95,
+        40.751
+      ],
+      "sourceCounts": {
+        "buildings": 61,
+        "streets": 24
+      },
+      "renderableBuildings": 53,
+      "streetLines": 24,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "196d920a977343793a3e656c523ae693087ab90f8b7d7bde6865b6a73c8f47e2",
+      "missingHeightFootprints": 0
+    },
+    "grid-79-87": {
+      "file": "grid-79-87-941b3f3bc2184934.json.gz",
+      "sha256": "941b3f3bc21849345391628233589fd9409948665872f6bbbc4fc80fc6d7370f",
+      "bytes": 5108,
+      "decodedBytes": 17036,
+      "bounds": [
+        -73.954,
+        40.751,
+        -73.95,
+        40.754
+      ],
+      "sourceCounts": {
+        "buildings": 38,
+        "streets": 9
+      },
+      "renderableBuildings": 28,
+      "streetLines": 9,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "0a2b1637962efca9ad968f4932ded92703755972d4d0f3224b48584597bed3bf",
+      "missingHeightFootprints": 0
+    },
+    "grid-79-88": {
+      "file": "grid-79-88-ce7d68d5b703222e.json.gz",
+      "sha256": "ce7d68d5b703222e473de8f0f1a5074e9bcf0c2fa42481ed2cbf2849f8f2d909",
+      "bytes": 1890,
+      "decodedBytes": 8442,
+      "bounds": [
+        -73.954,
+        40.754,
+        -73.95,
+        40.757
+      ],
+      "sourceCounts": {
+        "buildings": 2,
+        "streets": 30
+      },
+      "renderableBuildings": 0,
+      "streetLines": 30,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "7044da360c7d624ef3a6fe296fc25f62b8f2813eb585dc1580539a335869824a",
+      "missingHeightFootprints": 0
+    },
+    "grid-80-82": {
+      "file": "grid-80-82-ba95e4d7a5da6897.json.gz",
+      "sha256": "ba95e4d7a5da6897d4bc7020ab7cedd55d56c11da19a5d2c9753d63d74c9003d",
+      "bytes": 2451,
+      "decodedBytes": 5886,
+      "bounds": [
+        -73.95,
+        40.736,
+        -73.946,
+        40.739
+      ],
+      "sourceCounts": {
+        "buildings": 9,
+        "streets": 2
+      },
+      "renderableBuildings": 6,
+      "streetLines": 2,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1296122,
+          "sourceId": 980954,
+          "bin": 4454809,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "b46d6342d30ecd1dc99259e27a3726080fd2c68a89f06b5d7deefcd40a8ae0e8",
+      "missingHeightFootprints": 0
+    },
+    "grid-80-83": {
+      "file": "grid-80-83-f616453387a45584.json.gz",
+      "sha256": "f616453387a4558465c19d3b3defbde51581ea476d66a9c6765368259a594ca9",
+      "bytes": 8496,
+      "decodedBytes": 27526,
+      "bounds": [
+        -73.95,
+        40.739,
+        -73.946,
+        40.742
+      ],
+      "sourceCounts": {
+        "buildings": 25,
+        "streets": 39
+      },
+      "renderableBuildings": 20,
+      "streetLines": 39,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1296122,
+          "sourceId": 980954,
+          "bin": 4454809,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "3297461e10cf1571958f8b39539710f734d70a70af100edca10c859269a13a74",
+      "missingHeightFootprints": 1
+    },
+    "grid-80-84": {
+      "file": "grid-80-84-2c2a127227f642c8.json.gz",
+      "sha256": "2c2a127227f642c8b67b6300a8db35e481f5ee2b504ebc22e191191e32969772",
+      "bytes": 9214,
+      "decodedBytes": 29113,
+      "bounds": [
+        -73.95,
+        40.742,
+        -73.946,
+        40.745
+      ],
+      "sourceCounts": {
+        "buildings": 43,
+        "streets": 21
+      },
+      "renderableBuildings": 35,
+      "streetLines": 21,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "59cd5b1be32289465811df77687f1234238a81efcc339390b8f7af714331002e",
+      "missingHeightFootprints": 0
+    },
+    "grid-80-85": {
+      "file": "grid-80-85-557633b7bb99a4c2.json.gz",
+      "sha256": "557633b7bb99a4c2cdce53c9a4b58d1db3a57e488175555c491b751e65482aed",
+      "bytes": 25156,
+      "decodedBytes": 87262,
+      "bounds": [
+        -73.95,
+        40.745,
+        -73.946,
+        40.748
+      ],
+      "sourceCounts": {
+        "buildings": 179,
+        "streets": 28
+      },
+      "renderableBuildings": 153,
+      "streetLines": 28,
+      "missingHeights": 3,
+      "missingHeightRecords": [
+        {
+          "id": 1276099,
+          "sourceId": 63674,
+          "bin": 4539161,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1282489,
+          "sourceId": 942482,
+          "bin": 4617740,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1292711,
+          "sourceId": 952993,
+          "bin": 4622985,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "04e2939f3ffe0b6b6eb47e63244b820911fe44b00103b3403f847e51f0d3832a",
+      "missingHeightFootprints": 2
+    },
+    "grid-80-86": {
+      "file": "grid-80-86-ec68905c640ffec0.json.gz",
+      "sha256": "ec68905c640ffec061665e8d5874bece4ebafdfa7781af668fd6cfcb630e70b5",
+      "bytes": 14318,
+      "decodedBytes": 48262,
+      "bounds": [
+        -73.95,
+        40.748,
+        -73.946,
+        40.751
+      ],
+      "sourceCounts": {
+        "buildings": 80,
+        "streets": 27
+      },
+      "renderableBuildings": 65,
+      "streetLines": 27,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "4bf4f0f2e928acdd5d36916fa3c33ac047fa654c8afae4d95743b29ef9891b94",
+      "missingHeightFootprints": 0
+    },
+    "grid-80-87": {
+      "file": "grid-80-87-aae9b92b9189ea15.json.gz",
+      "sha256": "aae9b92b9189ea1545509410a159085a0ad50e0f1bcaa844791146766341f4f4",
+      "bytes": 14691,
+      "decodedBytes": 56109,
+      "bounds": [
+        -73.95,
+        40.751,
+        -73.946,
+        40.754
+      ],
+      "sourceCounts": {
+        "buildings": 81,
+        "streets": 52
+      },
+      "renderableBuildings": 66,
+      "streetLines": 52,
+      "missingHeights": 3,
+      "missingHeightRecords": [
+        {
+          "id": 1289115,
+          "sourceId": 358412,
+          "bin": 4619887,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1289116,
+          "sourceId": 945126,
+          "bin": 4619888,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1289119,
+          "sourceId": 945127,
+          "bin": 4619889,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "11e28e92bde030600689af6eacf6a14939576acb06b6e5dd665314b93f50a44c",
+      "missingHeightFootprints": 3
+    },
+    "grid-80-88": {
+      "file": "grid-80-88-11962b80ef856277.json.gz",
+      "sha256": "11962b80ef85627782ea2c46cfd431499e680b2a266d5955b21ebb7bf81d743c",
+      "bytes": 12470,
+      "decodedBytes": 39974,
+      "bounds": [
+        -73.95,
+        40.754,
+        -73.946,
+        40.757
+      ],
+      "sourceCounts": {
+        "buildings": 40,
+        "streets": 36
+      },
+      "renderableBuildings": 30,
+      "streetLines": 36,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1289114,
+          "sourceId": 358411,
+          "bin": 4619885,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1293427,
+          "sourceId": 1078114,
+          "bin": 4620598,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "23a7bf39c5f5d18307db9131eeb23d00f3e03df083bca9d7bc37884fe1b3c2d6",
+      "missingHeightFootprints": 2
+    },
+    "grid-81-82": {
+      "file": "grid-81-82-d53995aeea412b34.json.gz",
+      "sha256": "d53995aeea412b34d9ed5221cd0ec1916181fa3547c55adbe170d8a69ebf9711",
+      "bytes": 3698,
+      "decodedBytes": 10060,
+      "bounds": [
+        -73.946,
+        40.736,
+        -73.942,
+        40.739
+      ],
+      "sourceCounts": {
+        "buildings": 18,
+        "streets": 4
+      },
+      "renderableBuildings": 16,
+      "streetLines": 4,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "40678c3f8768ea9b15d99915c3c1dda7b2e48dd7b815bdecc9275ece9b14a65f",
+      "missingHeightFootprints": 0
+    },
+    "grid-81-83": {
+      "file": "grid-81-83-cfd74b102ff72897.json.gz",
+      "sha256": "cfd74b102ff7289763811b6249730f6e059509622b8996d0f772291d3259e617",
+      "bytes": 6465,
+      "decodedBytes": 22639,
+      "bounds": [
+        -73.946,
+        40.739,
+        -73.942,
+        40.742
+      ],
+      "sourceCounts": {
+        "buildings": 31,
+        "streets": 39
+      },
+      "renderableBuildings": 23,
+      "streetLines": 39,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "72af88fa23e3b1109ad473765f2d235189c5761fe06d6afed685d5467dd4f420",
+      "missingHeightFootprints": 0
+    },
+    "grid-81-84": {
+      "file": "grid-81-84-01c2944b349aad3d.json.gz",
+      "sha256": "01c2944b349aad3d78db4d8824039aebac681d1d6a2a5a40d29df5a31f22ae14",
+      "bytes": 4408,
+      "decodedBytes": 12635,
+      "bounds": [
+        -73.946,
+        40.742,
+        -73.942,
+        40.745
+      ],
+      "sourceCounts": {
+        "buildings": 23,
+        "streets": 13
+      },
+      "renderableBuildings": 15,
+      "streetLines": 13,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "29f403dd64e87f2b6aeba59f73149fb9b25e7078a728b8eee4db1b381d2faa60",
+      "missingHeightFootprints": 0
+    },
+    "grid-81-85": {
+      "file": "grid-81-85-83adac6fe7e6550e.json.gz",
+      "sha256": "83adac6fe7e6550ec6cc8960bfa3771dc04069b3c22efb0a3e858c599d62f552",
+      "bytes": 16268,
+      "decodedBytes": 55908,
+      "bounds": [
+        -73.946,
+        40.745,
+        -73.942,
+        40.748
+      ],
+      "sourceCounts": {
+        "buildings": 93,
+        "streets": 40
+      },
+      "renderableBuildings": 81,
+      "streetLines": 40,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1300765,
+          "sourceId": 1076920,
+          "bin": 4620870,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "c88aaedbd286485c8f08e7d341cac706e912f4a65e340668e57f219e6616b36f",
+      "missingHeightFootprints": 1
+    },
+    "grid-81-86": {
+      "file": "grid-81-86-adea3b369c878de5.json.gz",
+      "sha256": "adea3b369c878de5c148a1c51a4fbccf54a477023db9d074159347b36c9cafaf",
+      "bytes": 10803,
+      "decodedBytes": 38521,
+      "bounds": [
+        -73.946,
+        40.748,
+        -73.942,
+        40.751
+      ],
+      "sourceCounts": {
+        "buildings": 49,
+        "streets": 58
+      },
+      "renderableBuildings": 33,
+      "streetLines": 58,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1286115,
+          "sourceId": 56858,
+          "bin": 4618849,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1281868,
+          "sourceId": 947391,
+          "bin": 4615211,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "044a591e32572b01171e56b950866b0d99059385b50de8bf30519ba81f2e172a",
+      "missingHeightFootprints": 2
+    },
+    "grid-81-87": {
+      "file": "grid-81-87-a4076c2819e81ad4.json.gz",
+      "sha256": "a4076c2819e81ad43c5dced67781fab57f5e33e58a0cd833a51064c9a0b4e155",
+      "bytes": 11629,
+      "decodedBytes": 50811,
+      "bounds": [
+        -73.946,
+        40.751,
+        -73.942,
+        40.754
+      ],
+      "sourceCounts": {
+        "buildings": 39,
+        "streets": 119
+      },
+      "renderableBuildings": 30,
+      "streetLines": 119,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "405800309db79d3a3addc04c87321426870e2aa31f10511d51a0d8485cbeb058",
+      "missingHeightFootprints": 0
+    },
+    "grid-81-88": {
+      "file": "grid-81-88-e1ef4eb30f9948b6.json.gz",
+      "sha256": "e1ef4eb30f9948b66d1600b898f95173155e99caeaee81ff4890b98c6df21990",
+      "bytes": 18604,
+      "decodedBytes": 59438,
+      "bounds": [
+        -73.946,
+        40.754,
+        -73.942,
+        40.757
+      ],
+      "sourceCounts": {
+        "buildings": 94,
+        "streets": 19
+      },
+      "renderableBuildings": 79,
+      "streetLines": 19,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "760dbb70914315eb8a1cd610a887bcc6b540f4f426b470418ab9ee2f681b1328",
+      "missingHeightFootprints": 0
+    },
+    "grid-82-82": {
+      "file": "grid-82-82-d82be0d34bc8cc5e.json.gz",
+      "sha256": "d82be0d34bc8cc5e4dc0321b837959777594c01112b1faac1ad827d2b6e738c4",
+      "bytes": 5947,
+      "decodedBytes": 19772,
+      "bounds": [
+        -73.942,
+        40.736,
+        -73.938,
+        40.739
+      ],
+      "sourceCounts": {
+        "buildings": 19,
+        "streets": 38
+      },
+      "renderableBuildings": 11,
+      "streetLines": 38,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "4f5d66b7b5fba271efa439b8e2a7436f1648a80dde8b6ed0c505d7a2c12f4898",
+      "missingHeightFootprints": 0
+    },
+    "grid-82-83": {
+      "file": "grid-82-83-b1124f212287ccf2.json.gz",
+      "sha256": "b1124f212287ccf2b03beabe06163e9da96b96e4050a6fad6d872d92566016ed",
+      "bytes": 6545,
+      "decodedBytes": 18861,
+      "bounds": [
+        -73.942,
+        40.739,
+        -73.938,
+        40.742
+      ],
+      "sourceCounts": {
+        "buildings": 19,
+        "streets": 22
+      },
+      "renderableBuildings": 12,
+      "streetLines": 22,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "9d8f66e2772ecad6a5dbd9127073cb1a767e374e28a9beb602c8b4582db74991",
+      "missingHeightFootprints": 0
+    },
+    "grid-82-84": {
+      "file": "grid-82-84-42798df92eecaade.json.gz",
+      "sha256": "42798df92eecaade402487d53d2754c46f9752863d9919de7ba7ddbfca5b9eb9",
+      "bytes": 6550,
+      "decodedBytes": 20518,
+      "bounds": [
+        -73.942,
+        40.742,
+        -73.938,
+        40.745
+      ],
+      "sourceCounts": {
+        "buildings": 26,
+        "streets": 16
+      },
+      "renderableBuildings": 22,
+      "streetLines": 16,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "809cf8e14939514d4263ccf5a4b2de250243304f1bb83f4e52546905a4088a89",
+      "missingHeightFootprints": 0
+    },
+    "grid-82-85": {
+      "file": "grid-82-85-1b09bb70d3642d24.json.gz",
+      "sha256": "1b09bb70d3642d24b39d2f92170a88f39a25b9d672f944fa51fd5d1447380294",
+      "bytes": 8426,
+      "decodedBytes": 29658,
+      "bounds": [
+        -73.942,
+        40.745,
+        -73.938,
+        40.748
+      ],
+      "sourceCounts": {
+        "buildings": 38,
+        "streets": 40
+      },
+      "renderableBuildings": 31,
+      "streetLines": 40,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1280944,
+          "sourceId": 60854,
+          "bin": 4005129,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        },
+        {
+          "id": 1301361,
+          "sourceId": 1079410,
+          "bin": 4620885,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "31339650ee5aad5a3e91fdf1d60f9821a14614d545bfdbd1869c8f77e97b4dd2",
+      "missingHeightFootprints": 1
+    },
+    "grid-82-86": {
+      "file": "grid-82-86-2ce80edc339208ea.json.gz",
+      "sha256": "2ce80edc339208eabe4ddaab36b1a9bf421c97e156f71261d01052815f68bafd",
+      "bytes": 14301,
+      "decodedBytes": 54129,
+      "bounds": [
+        -73.942,
+        40.748,
+        -73.938,
+        40.751
+      ],
+      "sourceCounts": {
+        "buildings": 68,
+        "streets": 87
+      },
+      "renderableBuildings": 54,
+      "streetLines": 87,
+      "missingHeights": 4,
+      "missingHeightRecords": [
+        {
+          "id": 1280944,
+          "sourceId": 60854,
+          "bin": 4005129,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1281868,
+          "sourceId": 947391,
+          "bin": 4615211,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        },
+        {
+          "id": 1302206,
+          "sourceId": 983927,
+          "bin": 4623859,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1302376,
+          "sourceId": 1078046,
+          "bin": 4624843,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "1165aacda2ba307b85b56f42b32f68fda2b2b51145f434e8d59923dbd1e8c137",
+      "missingHeightFootprints": 2
+    },
+    "grid-82-87": {
+      "file": "grid-82-87-351afe392bf9c304.json.gz",
+      "sha256": "351afe392bf9c3045b761717289dbfef06d36a718c525cb956c4c4bd49fab2d0",
+      "bytes": 26197,
+      "decodedBytes": 85176,
+      "bounds": [
+        -73.942,
+        40.751,
+        -73.938,
+        40.754
+      ],
+      "sourceCounts": {
+        "buildings": 118,
+        "streets": 36
+      },
+      "renderableBuildings": 100,
+      "streetLines": 37,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1284393,
+          "sourceId": 1014229,
+          "bin": 4004953,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1302376,
+          "sourceId": 1078046,
+          "bin": 4624843,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "106bb4647705a87f36f8545dfb74a6d839f6ce2d20092d2316ac4266f845dd10",
+      "missingHeightFootprints": 2
+    },
+    "grid-82-88": {
+      "file": "grid-82-88-2924a00ffd66b5f0.json.gz",
+      "sha256": "2924a00ffd66b5f0a0966acb08d365c28659317f277654a2c0166b216ecf9ed2",
+      "bytes": 19360,
+      "decodedBytes": 63332,
+      "bounds": [
+        -73.942,
+        40.754,
+        -73.938,
+        40.757
+      ],
+      "sourceCounts": {
+        "buildings": 103,
+        "streets": 20
+      },
+      "renderableBuildings": 83,
+      "streetLines": 20,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "23f1ecbdfd9e07de11d50588dde332eb655acb1bf22cd29b1d211b49a931760f",
+      "missingHeightFootprints": 0
+    },
+    "grid-83-82": {
+      "file": "grid-83-82-b3ab4faa446b70d9.json.gz",
+      "sha256": "b3ab4faa446b70d976c064b094fce5c54709241eeaaf9dbb37d06ca0ec319ec6",
+      "bytes": 15783,
+      "decodedBytes": 54225,
+      "bounds": [
+        -73.938,
+        40.736,
+        -73.934,
+        40.739
+      ],
+      "sourceCounts": {
+        "buildings": 82,
+        "streets": 63
+      },
+      "renderableBuildings": 61,
+      "streetLines": 63,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1286243,
+          "sourceId": 706360,
+          "bin": 4620266,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "f1368bc9013891cffe2afbcfda5c44ae93ca5e7a11a979676996722d8b0f9596",
+      "missingHeightFootprints": 1
+    },
+    "grid-83-83": {
+      "file": "grid-83-83-625832fbbdd0e919.json.gz",
+      "sha256": "625832fbbdd0e919e4d2b2eb770550c87a230c046ae4a9079c43cccd7ecb0603",
+      "bytes": 6654,
+      "decodedBytes": 22599,
+      "bounds": [
+        -73.938,
+        40.739,
+        -73.934,
+        40.742
+      ],
+      "sourceCounts": {
+        "buildings": 31,
+        "streets": 28
+      },
+      "renderableBuildings": 22,
+      "streetLines": 28,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1281409,
+          "sourceId": 64645,
+          "bin": 4518799,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1281410,
+          "sourceId": 64646,
+          "bin": 4518802,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "d35c85166d551d62060fe7fe7c0683a1dc7eede5d6af6fb34a7220a2a0d17dba",
+      "missingHeightFootprints": 2
+    },
+    "grid-83-84": {
+      "file": "grid-83-84-c8e1c68b5f068302.json.gz",
+      "sha256": "c8e1c68b5f068302897c30621423366879fa197ed1930549f92fc2eabb862805",
+      "bytes": 4928,
+      "decodedBytes": 13979,
+      "bounds": [
+        -73.938,
+        40.742,
+        -73.934,
+        40.745
+      ],
+      "sourceCounts": {
+        "buildings": 15,
+        "streets": 15
+      },
+      "renderableBuildings": 10,
+      "streetLines": 15,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "622f816fd364b4278e867e2de8036c291540303881accaa19fcaf6700b56634e",
+      "missingHeightFootprints": 0
+    },
+    "grid-83-85": {
+      "file": "grid-83-85-bd81d3384c277b4e.json.gz",
+      "sha256": "bd81d3384c277b4e287310b1d1aad038dc381b73b9814c9c51606e29d92688b2",
+      "bytes": 3085,
+      "decodedBytes": 9629,
+      "bounds": [
+        -73.938,
+        40.745,
+        -73.934,
+        40.748
+      ],
+      "sourceCounts": {
+        "buildings": 11,
+        "streets": 16
+      },
+      "renderableBuildings": 6,
+      "streetLines": 16,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1286839,
+          "sourceId": 59525,
+          "bin": 4619079,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "07ed2308cfc1a6b24398a2275def3276614db85e1654cec532c2d27bc5b88154",
+      "missingHeightFootprints": 0
+    },
+    "grid-83-86": {
+      "file": "grid-83-86-9d544ecc737fefc0.json.gz",
+      "sha256": "9d544ecc737fefc0da681285703190895622f5637d1f49eeb79251804c4596c0",
+      "bytes": 11522,
+      "decodedBytes": 38685,
+      "bounds": [
+        -73.938,
+        40.748,
+        -73.934,
+        40.751
+      ],
+      "sourceCounts": {
+        "buildings": 41,
+        "streets": 42
+      },
+      "renderableBuildings": 33,
+      "streetLines": 42,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1282301,
+          "sourceId": 60510,
+          "bin": 4617788,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1282302,
+          "sourceId": 60511,
+          "bin": 4617789,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "5a799b893913c6ed4e62f485282d3253dfed16412b345f4e616f62d1a90537a2",
+      "missingHeightFootprints": 2
+    },
+    "grid-83-87": {
+      "file": "grid-83-87-804594fa22b5f088.json.gz",
+      "sha256": "804594fa22b5f088f45f049e74e6cd2428c12dacfb67fa6f7cd7c088322a4638",
+      "bytes": 25792,
+      "decodedBytes": 85536,
+      "bounds": [
+        -73.938,
+        40.751,
+        -73.934,
+        40.754
+      ],
+      "sourceCounts": {
+        "buildings": 160,
+        "streets": 29
+      },
+      "renderableBuildings": 142,
+      "streetLines": 29,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "15db26c2d55d19c7d976c7add67bef4b7ffc4de4b4fcbbb0232051b42ac7b375",
+      "missingHeightFootprints": 0
+    },
+    "grid-83-88": {
+      "file": "grid-83-88-1b5995b9e42f1451.json.gz",
+      "sha256": "1b5995b9e42f14518edb827887f3f6e625f5ab2eb083db5e7b5349604589e5d7",
+      "bytes": 38541,
+      "decodedBytes": 121400,
+      "bounds": [
+        -73.938,
+        40.754,
+        -73.934,
+        40.757
+      ],
+      "sourceCounts": {
+        "buildings": 195,
+        "streets": 27
+      },
+      "renderableBuildings": 169,
+      "streetLines": 27,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1276950,
+          "sourceId": 63527,
+          "bin": 4004428,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": false
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "3f456b0f9916528479dee6cbc3dd7caeb122c42375cd56ac6a1252996056bc39",
+      "missingHeightFootprints": 0
+    },
+    "grid-83-109": {
+      "file": "grid-83-109-c6262073a6dc0b11.json.gz",
+      "sha256": "c6262073a6dc0b11012d0a5d81a587ae9cccc55aa18f454c305c349b0583b19f",
+      "bytes": 11390,
+      "decodedBytes": 38227,
+      "bounds": [
+        -73.938,
+        40.817,
+        -73.934,
+        40.82
+      ],
+      "sourceCounts": {
+        "buildings": 32,
+        "streets": 51
+      },
+      "renderableBuildings": 23,
+      "streetLines": 52,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "286c20e721ba190a328d8647019fa4b035f764320997cbc8223df6d20daad891",
+      "missingHeightFootprints": 0
+    },
+    "grid-83-110": {
+      "file": "grid-83-110-5b1ed5a137480398.json.gz",
+      "sha256": "5b1ed5a137480398b14905552ee64b12d156d5eac7264caf82356081220a0da9",
+      "bytes": 10780,
+      "decodedBytes": 34705,
+      "bounds": [
+        -73.938,
+        40.82,
+        -73.934,
+        40.823
+      ],
+      "sourceCounts": {
+        "buildings": 47,
+        "streets": 14
+      },
+      "renderableBuildings": 39,
+      "streetLines": 14,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "dbe3eeac90d53cd019c1d5ec0b683e6380f36a35800071f383942f64c073543c",
+      "missingHeightFootprints": 0
+    },
+    "grid-83-111": {
+      "file": "grid-83-111-8828bc71d6916419.json.gz",
+      "sha256": "8828bc71d6916419f34fbcedbd8d51259e378497c73a2f029488fe8b9efcbbd9",
+      "bytes": 13928,
+      "decodedBytes": 43638,
+      "bounds": [
+        -73.938,
+        40.823,
+        -73.934,
+        40.826
+      ],
+      "sourceCounts": {
+        "buildings": 37,
+        "streets": 27
+      },
+      "renderableBuildings": 32,
+      "streetLines": 27,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "b9aa1c6a24e601455768352ef4f7e4787abd06c1f586fff69cf258c9dfb7570e",
+      "missingHeightFootprints": 0
+    },
+    "grid-83-112": {
+      "file": "grid-83-112-416ef973783905a5.json.gz",
+      "sha256": "416ef973783905a5272480cf5a0058d8d559c5d7fdd11570910158a7faec8d31",
+      "bytes": 21011,
+      "decodedBytes": 70999,
+      "bounds": [
+        -73.938,
+        40.826,
+        -73.934,
+        40.829
+      ],
+      "sourceCounts": {
+        "buildings": 41,
+        "streets": 90
+      },
+      "renderableBuildings": 31,
+      "streetLines": 90,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1273203,
+          "sourceId": 1019058,
+          "bin": 1089911,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "bronx",
+      "sourceSHA256": "dd1752dae705d44b66c7acfd2464193f9bfd5d26a44696cf598dfe78a44a9b3d",
+      "missingHeightFootprints": 1
+    },
+    "grid-83-113": {
+      "file": "grid-83-113-77f16c7b38332efb.json.gz",
+      "sha256": "77f16c7b38332efb516c1c612deaefefafd80bae8fd02ba70b2b14ab815e2d00",
+      "bytes": 7701,
+      "decodedBytes": 24837,
+      "bounds": [
+        -73.938,
+        40.829,
+        -73.934,
+        40.832
+      ],
+      "sourceCounts": {
+        "buildings": 15,
+        "streets": 35
+      },
+      "renderableBuildings": 11,
+      "streetLines": 35,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "9ddf4e578e370d576b42cb4e71e603b2341f2d993e7b7ab71bcc07399a773cc2",
+      "missingHeightFootprints": 0
+    },
+    "grid-83-114": {
+      "file": "grid-83-114-7d27019bbc349e67.json.gz",
+      "sha256": "7d27019bbc349e67c6f798efcb8d9a5d3b13321a8eb7d962ec6b576a148ff823",
+      "bytes": 10021,
+      "decodedBytes": 27973,
+      "bounds": [
+        -73.938,
+        40.832,
+        -73.934,
+        40.835
+      ],
+      "sourceCounts": {
+        "buildings": 12,
+        "streets": 19
+      },
+      "renderableBuildings": 11,
+      "streetLines": 20,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "6e1cfcef27e98070ffdc3784be636d322fc2b67897037302200b65a2fe601c8d",
+      "missingHeightFootprints": 0
+    },
+    "grid-83-115": {
+      "file": "grid-83-115-eb5bc334d170111b.json.gz",
+      "sha256": "eb5bc334d170111b8a01e6e8e8bb00eba7a16e5ddc1d263690ac74814272b8e4",
+      "bytes": 12671,
+      "decodedBytes": 39463,
+      "bounds": [
+        -73.938,
+        40.835,
+        -73.934,
+        40.838
+      ],
+      "sourceCounts": {
+        "buildings": 27,
+        "streets": 32
+      },
+      "renderableBuildings": 20,
+      "streetLines": 32,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "ad74e16809838fecf370613ae4e36be5bc3bbddd4c46999e06dd8d077a599b72",
+      "missingHeightFootprints": 0
+    },
+    "grid-84-82": {
+      "file": "grid-84-82-98e9dee9702618f9.json.gz",
+      "sha256": "98e9dee9702618f93e8cc841d7a85fdf735d5a650cb565d257bae7d14210084a",
+      "bytes": 11571,
+      "decodedBytes": 37648,
+      "bounds": [
+        -73.934,
+        40.736,
+        -73.93,
+        40.739
+      ],
+      "sourceCounts": {
+        "buildings": 37,
+        "streets": 45
+      },
+      "renderableBuildings": 31,
+      "streetLines": 45,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "e3b1d8e0a87b02172cdf7c2af7f1461c1cc8bf840eb2f7a315234dbd588dcf34",
+      "missingHeightFootprints": 0
+    },
+    "grid-84-83": {
+      "file": "grid-84-83-fd5801d3ac3d466b.json.gz",
+      "sha256": "fd5801d3ac3d466b0cb037692260edbe7c74b093407046897d72f81bbb93bce3",
+      "bytes": 11113,
+      "decodedBytes": 33604,
+      "bounds": [
+        -73.934,
+        40.739,
+        -73.93,
+        40.742
+      ],
+      "sourceCounts": {
+        "buildings": 38,
+        "streets": 16
+      },
+      "renderableBuildings": 26,
+      "streetLines": 16,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "f8dfd4a67c811744879b76c01eb09178cca10bb54fbc3d7cf98ae71256f79480",
+      "missingHeightFootprints": 0
+    },
+    "grid-84-84": {
+      "file": "grid-84-84-dc0f9d49d4c22fed.json.gz",
+      "sha256": "dc0f9d49d4c22fedc115300fe1b5ca50dc8932f348edab2b5422cac2d542fc06",
+      "bytes": 6747,
+      "decodedBytes": 23477,
+      "bounds": [
+        -73.934,
+        40.742,
+        -73.93,
+        40.745
+      ],
+      "sourceCounts": {
+        "buildings": 26,
+        "streets": 40
+      },
+      "renderableBuildings": 15,
+      "streetLines": 40,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "26ee2257ab5aa95fbf44a9b1122e8d331a3d9b7d34f98f7265bb512ec2db5dc6",
+      "missingHeightFootprints": 0
+    },
+    "grid-84-85": {
+      "file": "grid-84-85-aca87042f6c920ff.json.gz",
+      "sha256": "aca87042f6c920ffd3ca9f868192aef89652873575b1364f0884c6c5fecaf268",
+      "bytes": 6900,
+      "decodedBytes": 23168,
+      "bounds": [
+        -73.934,
+        40.745,
+        -73.93,
+        40.748
+      ],
+      "sourceCounts": {
+        "buildings": 32,
+        "streets": 20
+      },
+      "renderableBuildings": 27,
+      "streetLines": 20,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1286837,
+          "sourceId": 59524,
+          "bin": 4619078,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1286839,
+          "sourceId": 59525,
+          "bin": 4619079,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "6c988973395b5156d7426b65908af8b3d5ea1e4a852cd2343db063d88da1f650",
+      "missingHeightFootprints": 2
+    },
+    "grid-84-86": {
+      "file": "grid-84-86-f427e2a6e6dddc26.json.gz",
+      "sha256": "f427e2a6e6dddc269066ad29c3094ea1755028551c0802f4273ee42ea6b7d2ba",
+      "bytes": 2111,
+      "decodedBytes": 5259,
+      "bounds": [
+        -73.934,
+        40.748,
+        -73.93,
+        40.751
+      ],
+      "sourceCounts": {
+        "buildings": 12,
+        "streets": 1
+      },
+      "renderableBuildings": 9,
+      "streetLines": 1,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "b9cd420c0204487e47ec30afe8ea24368d72f8f490528b13ea8b4b4c1485de2e",
+      "missingHeightFootprints": 0
+    },
+    "grid-84-87": {
+      "file": "grid-84-87-d4a703dd9edfd1bc.json.gz",
+      "sha256": "d4a703dd9edfd1bc4ec3906eeb35ae16a54667d0af8a0ce843310ab8d7509494",
+      "bytes": 20733,
+      "decodedBytes": 68320,
+      "bounds": [
+        -73.934,
+        40.751,
+        -73.93,
+        40.754
+      ],
+      "sourceCounts": {
+        "buildings": 127,
+        "streets": 25
+      },
+      "renderableBuildings": 109,
+      "streetLines": 25,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "queens",
+      "sourceSHA256": "f7f67ce1bd82e6e43039cf63fc86fc03a2f09d2a05ca524b231c9e20c221659f",
+      "missingHeightFootprints": 0
+    },
+    "grid-84-88": {
+      "file": "grid-84-88-de9c99a687137718.json.gz",
+      "sha256": "de9c99a687137718d0642b49ccc0b723faf8eec1e936c75251b07adbc97a4901",
+      "bytes": 32704,
+      "decodedBytes": 108920,
+      "bounds": [
+        -73.934,
+        40.754,
+        -73.93,
+        40.757
+      ],
+      "sourceCounts": {
+        "buildings": 202,
+        "streets": 29
+      },
+      "renderableBuildings": 180,
+      "streetLines": 29,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1289378,
+          "sourceId": 985098,
+          "bin": 4607283,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "queens",
+      "sourceSHA256": "1e83107fcc85f91f721f3427d1443afacd44e45e3a801ff83f1ae3693e492785",
+      "missingHeightFootprints": 1
+    },
+    "grid-84-109": {
+      "file": "grid-84-109-c8d60bbf644c50f4.json.gz",
+      "sha256": "c8d60bbf644c50f4af3d3530a0deabba7cf6a86d5ad5b170b29043ae154610df",
+      "bytes": 7563,
+      "decodedBytes": 30932,
+      "bounds": [
+        -73.934,
+        40.817,
+        -73.93,
+        40.82
+      ],
+      "sourceCounts": {
+        "buildings": 9,
+        "streets": 89
+      },
+      "renderableBuildings": 7,
+      "streetLines": 91,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "0e182d9471b71ef2d234e371425c0f53e836ff2a8a5a200a503fb0cd496667b7",
+      "missingHeightFootprints": 0
+    },
+    "grid-84-110": {
+      "file": "grid-84-110-44d3c06dc6e5e91f.json.gz",
+      "sha256": "44d3c06dc6e5e91fa85da3d0f0fc584839cc85dcf20384df69ccfde03b23ee78",
+      "bytes": 2782,
+      "decodedBytes": 9334,
+      "bounds": [
+        -73.934,
+        40.82,
+        -73.93,
+        40.823
+      ],
+      "sourceCounts": {
+        "buildings": 6,
+        "streets": 20
+      },
+      "renderableBuildings": 3,
+      "streetLines": 20,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "8412c0e771310b455cf2cd62a16a1a531859e1b1547bb9fe3055c2b6d1b9dc2d",
+      "missingHeightFootprints": 0
+    },
+    "grid-84-111": {
+      "file": "grid-84-111-8b84dbb782601a98.json.gz",
+      "sha256": "8b84dbb782601a98a33481e3a333271fc89a0f2f8924601ad2feebb1080a4b69",
+      "bytes": 4060,
+      "decodedBytes": 14590,
+      "bounds": [
+        -73.934,
+        40.823,
+        -73.93,
+        40.826
+      ],
+      "sourceCounts": {
+        "buildings": 7,
+        "streets": 40
+      },
+      "renderableBuildings": 4,
+      "streetLines": 40,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "c032f64d8e8768309a932e8f3562546f001561f574e0cd1098c3452fddafaa31",
+      "missingHeightFootprints": 0
+    },
+    "grid-84-112": {
+      "file": "grid-84-112-3ff2107d8ba70e97.json.gz",
+      "sha256": "3ff2107d8ba70e97fba07a658f3680c03e4b0c06ecc4796cd0b7463699e00675",
+      "bytes": 10261,
+      "decodedBytes": 39812,
+      "bounds": [
+        -73.934,
+        40.826,
+        -73.93,
+        40.829
+      ],
+      "sourceCounts": {
+        "buildings": 3,
+        "streets": 102
+      },
+      "renderableBuildings": 0,
+      "streetLines": 102,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "45af854c58fd3dbc6a7fa05dc20f4c4bb25fe6bd86b78c026d66818a1020d6c6",
+      "missingHeightFootprints": 0
+    },
+    "grid-84-113": {
+      "file": "grid-84-113-c2b0aca22090d34c.json.gz",
+      "sha256": "c2b0aca22090d34ccbaf5a1778b47a25d4597b8588fd895f853e28858384e487",
+      "bytes": 17521,
+      "decodedBytes": 55579,
+      "bounds": [
+        -73.934,
+        40.829,
+        -73.93,
+        40.832
+      ],
+      "sourceCounts": {
+        "buildings": 49,
+        "streets": 44
+      },
+      "renderableBuildings": 43,
+      "streetLines": 44,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "3876f045a01f3c837c661e9fe68b9e5ca062b58cda3222693798cd1ad0ec6c19",
+      "missingHeightFootprints": 0
+    },
+    "grid-84-114": {
+      "file": "grid-84-114-4b19c7bd5fd127e4.json.gz",
+      "sha256": "4b19c7bd5fd127e4e47a61450a11f3e54dd5c35e64bc1f38fa0a38c464198bfd",
+      "bytes": 16647,
+      "decodedBytes": 49627,
+      "bounds": [
+        -73.934,
+        40.832,
+        -73.93,
+        40.835
+      ],
+      "sourceCounts": {
+        "buildings": 53,
+        "streets": 16
+      },
+      "renderableBuildings": 36,
+      "streetLines": 16,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "b9d15d98341ca470e327394c7908f751bbf6562709d22019c689be7693f20a09",
+      "missingHeightFootprints": 0
+    },
+    "grid-84-115": {
+      "file": "grid-84-115-6225f7712fad623f.json.gz",
+      "sha256": "6225f7712fad623f1485c9acd6043518384c0a842665adcf7f433a03990f7130",
+      "bytes": 4166,
+      "decodedBytes": 10778,
+      "bounds": [
+        -73.934,
+        40.835,
+        -73.93,
+        40.838
+      ],
+      "sourceCounts": {
+        "buildings": 5,
+        "streets": 9
+      },
+      "renderableBuildings": 4,
+      "streetLines": 9,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "b9022ce4321eb00cce3ab6787c27463a8b39e89d8c2808faaae45f9edc2ae96a",
+      "missingHeightFootprints": 0
+    },
+    "grid-85-109": {
+      "file": "grid-85-109-d15d9b0e4c6c3b94.json.gz",
+      "sha256": "d15d9b0e4c6c3b940b12cce41ba94919ed10c57a951f0083c22f0b69d0523967",
+      "bytes": 20821,
+      "decodedBytes": 67435,
+      "bounds": [
+        -73.93,
+        40.817,
+        -73.926,
+        40.82
+      ],
+      "sourceCounts": {
+        "buildings": 81,
+        "streets": 42
+      },
+      "renderableBuildings": 70,
+      "streetLines": 42,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1291489,
+          "sourceId": 944058,
+          "bin": 2097079,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "bronx",
+      "sourceSHA256": "e49ac9129330d5d99c4f35441e81ee4ee1d29aa7af08b0f83b6392ac87fe2566",
+      "missingHeightFootprints": 1
+    },
+    "grid-85-110": {
+      "file": "grid-85-110-c0d51ef807d44b4f.json.gz",
+      "sha256": "c0d51ef807d44b4f31adf76d6355dc1cf2df8dc3abae9ad592101fc9b1fa01aa",
+      "bytes": 14066,
+      "decodedBytes": 47189,
+      "bounds": [
+        -73.93,
+        40.82,
+        -73.926,
+        40.823
+      ],
+      "sourceCounts": {
+        "buildings": 57,
+        "streets": 33
+      },
+      "renderableBuildings": 49,
+      "streetLines": 33,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "e824e1b6c33fc1c3fc7227801561d98338409547a53588a5e3adf3fea5e5b36f",
+      "missingHeightFootprints": 0
+    },
+    "grid-85-111": {
+      "file": "grid-85-111-e968b0b703131e71.json.gz",
+      "sha256": "e968b0b703131e71fdeb657abc84cb91d0642695b99bc8358b85ba20cd11a208",
+      "bytes": 16481,
+      "decodedBytes": 45302,
+      "bounds": [
+        -73.93,
+        40.823,
+        -73.926,
+        40.826
+      ],
+      "sourceCounts": {
+        "buildings": 24,
+        "streets": 23
+      },
+      "renderableBuildings": 16,
+      "streetLines": 23,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1283739,
+          "sourceId": 65013,
+          "bin": 2128988,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "bronx",
+      "sourceSHA256": "f77704b04d9f054c50f2bf2ca4e2ae2f254a2070b1846374b25eb0a6879a6d7f",
+      "missingHeightFootprints": 1
+    },
+    "grid-85-112": {
+      "file": "grid-85-112-c7896698a09eae5d.json.gz",
+      "sha256": "c7896698a09eae5d663edb8bebb6c3c7e6709d961a108b792ea45de2271db719",
+      "bytes": 5216,
+      "decodedBytes": 16589,
+      "bounds": [
+        -73.93,
+        40.826,
+        -73.926,
+        40.829
+      ],
+      "sourceCounts": {
+        "buildings": 16,
+        "streets": 30
+      },
+      "renderableBuildings": 9,
+      "streetLines": 30,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "d2249a0e9558b971f846881627c765d9cce43e1bdfbffc061dcf9f1478a473c5",
+      "missingHeightFootprints": 0
+    },
+    "grid-85-113": {
+      "file": "grid-85-113-e0c36afd76794838.json.gz",
+      "sha256": "e0c36afd76794838e82bd106a1a3620705079090474c7e752e4e78a7becdfa48",
+      "bytes": 27960,
+      "decodedBytes": 83851,
+      "bounds": [
+        -73.93,
+        40.829,
+        -73.926,
+        40.832
+      ],
+      "sourceCounts": {
+        "buildings": 53,
+        "streets": 44
+      },
+      "renderableBuildings": 46,
+      "streetLines": 44,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "d9c2d874e36fc792e7b40ceaf70a075ea12a49aee6ea0af58e185f3637c9b5e0",
+      "missingHeightFootprints": 0
+    },
+    "grid-85-114": {
+      "file": "grid-85-114-30a3bfafb9e189f7.json.gz",
+      "sha256": "30a3bfafb9e189f7a0686ca4bc2774b46fbd9cb53b64e6192119709efed8eef3",
+      "bytes": 49768,
+      "decodedBytes": 150216,
+      "bounds": [
+        -73.93,
+        40.832,
+        -73.926,
+        40.835
+      ],
+      "sourceCounts": {
+        "buildings": 199,
+        "streets": 25
+      },
+      "renderableBuildings": 180,
+      "streetLines": 25,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1285038,
+          "sourceId": 64806,
+          "bin": 2003143,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "bronx",
+      "sourceSHA256": "90a8458df2ae7b29465af78b90a6afb0cccd36e4a43be4ebb54e3955c50b987a",
+      "missingHeightFootprints": 1
+    },
+    "grid-85-115": {
+      "file": "grid-85-115-9b56b4d2f1d0e523.json.gz",
+      "sha256": "9b56b4d2f1d0e523f5bc5521e5b505f681b3b272856a15e1a2b3ca82457fd178",
+      "bytes": 26227,
+      "decodedBytes": 80836,
+      "bounds": [
+        -73.93,
+        40.835,
+        -73.926,
+        40.838
+      ],
+      "sourceCounts": {
+        "buildings": 92,
+        "streets": 26
+      },
+      "renderableBuildings": 76,
+      "streetLines": 28,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "e23199673e3ab3884071eccd855673202fd1528d3873a739d5ece96136570780",
+      "missingHeightFootprints": 0
+    },
+    "grid-86-109": {
+      "file": "grid-86-109-b8b7e958cedfb3e5.json.gz",
+      "sha256": "b8b7e958cedfb3e5a26a1df26c0571450a80c92afde0ae6c9f292347df8ae0f1",
+      "bytes": 12720,
+      "decodedBytes": 37152,
+      "bounds": [
+        -73.926,
+        40.817,
+        -73.922,
+        40.82
+      ],
+      "sourceCounts": {
+        "buildings": 42,
+        "streets": 20
+      },
+      "renderableBuildings": 33,
+      "streetLines": 20,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "87c243c85c58b66c67851abc8dcd9e51be17970033cd0c80a65a4574ff2c5568",
+      "missingHeightFootprints": 0
+    },
+    "grid-86-110": {
+      "file": "grid-86-110-a1e6a4eaaa2ccc57.json.gz",
+      "sha256": "a1e6a4eaaa2ccc57c4730402f3ce33dc629122a9030235b628c95d64adfebe2a",
+      "bytes": 10675,
+      "decodedBytes": 29885,
+      "bounds": [
+        -73.926,
+        40.82,
+        -73.922,
+        40.823
+      ],
+      "sourceCounts": {
+        "buildings": 19,
+        "streets": 16
+      },
+      "renderableBuildings": 13,
+      "streetLines": 16,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "e10e1b328c1d230389fd435aa5d1b7a9bc22a752f13fcfa34355f549f1b1a47d",
+      "missingHeightFootprints": 0
+    },
+    "grid-86-111": {
+      "file": "grid-86-111-761cf21827922ed7.json.gz",
+      "sha256": "761cf21827922ed7f55edd558b9b59e1ef73cce3520eeea5a1c8bc6b825f850d",
+      "bytes": 17342,
+      "decodedBytes": 47167,
+      "bounds": [
+        -73.926,
+        40.823,
+        -73.922,
+        40.826
+      ],
+      "sourceCounts": {
+        "buildings": 27,
+        "streets": 23
+      },
+      "renderableBuildings": 15,
+      "streetLines": 23,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "85b598625d07b0800dbe614eb11b5d70a24fd260055aaaa249a7af48913b9454",
+      "missingHeightFootprints": 0
+    },
+    "grid-86-112": {
+      "file": "grid-86-112-3b9405bf4a97b9a4.json.gz",
+      "sha256": "3b9405bf4a97b9a4aa8b423c266e760324636178ea8a01804c3cdd57806acff2",
+      "bytes": 20292,
+      "decodedBytes": 63123,
+      "bounds": [
+        -73.926,
+        40.826,
+        -73.922,
+        40.829
+      ],
+      "sourceCounts": {
+        "buildings": 44,
+        "streets": 54
+      },
+      "renderableBuildings": 36,
+      "streetLines": 54,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1273073,
+          "sourceId": 62558,
+          "bin": 2127419,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "bronx",
+      "sourceSHA256": "46595bca78a7b477a0224faf42954e14140dd8ef84c08b34bafe6d499fce4d6f",
+      "missingHeightFootprints": 1
+    },
+    "grid-86-113": {
+      "file": "grid-86-113-397506799c8c5fbf.json.gz",
+      "sha256": "397506799c8c5fbffa924306e376f913103cc24dd7cd1c684eba1fe80e472811",
+      "bytes": 16297,
+      "decodedBytes": 47151,
+      "bounds": [
+        -73.926,
+        40.829,
+        -73.922,
+        40.832
+      ],
+      "sourceCounts": {
+        "buildings": 39,
+        "streets": 20
+      },
+      "renderableBuildings": 32,
+      "streetLines": 20,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "9a60af65a8cfa5cb98930e32efee86512137ae9c2395b8985b006cd98c6c6dc0",
+      "missingHeightFootprints": 0
+    },
+    "grid-86-114": {
+      "file": "grid-86-114-65b420e4943892d1.json.gz",
+      "sha256": "65b420e4943892d11a01c27dc94a0069feee87fe5c28cf3c55345dc020f5f6cb",
+      "bytes": 22959,
+      "decodedBytes": 65591,
+      "bounds": [
+        -73.926,
+        40.832,
+        -73.922,
+        40.835
+      ],
+      "sourceCounts": {
+        "buildings": 46,
+        "streets": 17
+      },
+      "renderableBuildings": 32,
+      "streetLines": 17,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "732d0f8a45b69c14477866895247908f953576b3253e2e7312a027692b4de647",
+      "missingHeightFootprints": 0
+    },
+    "grid-86-115": {
+      "file": "grid-86-115-914234b246cc07f5.json.gz",
+      "sha256": "914234b246cc07f55dc9b7421c16bf1cf27c2a2c43086df000519523dd25b9be",
+      "bytes": 52108,
+      "decodedBytes": 154761,
+      "bounds": [
+        -73.926,
+        40.835,
+        -73.922,
+        40.838
+      ],
+      "sourceCounts": {
+        "buildings": 112,
+        "streets": 29
+      },
+      "renderableBuildings": 101,
+      "streetLines": 29,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1292738,
+          "sourceId": 979561,
+          "bin": 2003281,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "bronx",
+      "sourceSHA256": "f730cbfc6bf5befb19216fa72591c9c6cce9eef7999b73ee6bae8370386446b8",
+      "missingHeightFootprints": 1
+    },
+    "grid-87-109": {
+      "file": "grid-87-109-bbc46d62d6bec95b.json.gz",
+      "sha256": "bbc46d62d6bec95b8ba2c369bdb404436ac90216f743cefebdaf2179d6a9611e",
+      "bytes": 34104,
+      "decodedBytes": 104214,
+      "bounds": [
+        -73.922,
+        40.817,
+        -73.918,
+        40.82
+      ],
+      "sourceCounts": {
+        "buildings": 152,
+        "streets": 25
+      },
+      "renderableBuildings": 130,
+      "streetLines": 25,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1283848,
+          "sourceId": 988006,
+          "bin": 2128483,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "bronx",
+      "sourceSHA256": "68635ff926963a3f647fae24fb0f2a11268884b501d275f074d0ed3f4e557d77",
+      "missingHeightFootprints": 1
+    },
+    "grid-87-110": {
+      "file": "grid-87-110-e027c95169ee6114.json.gz",
+      "sha256": "e027c95169ee6114ea1de7e6189f9cfde4d88ac4607922706b8f9d4b2573a6f7",
+      "bytes": 15012,
+      "decodedBytes": 45784,
+      "bounds": [
+        -73.922,
+        40.82,
+        -73.918,
+        40.823
+      ],
+      "sourceCounts": {
+        "buildings": 24,
+        "streets": 54
+      },
+      "renderableBuildings": 19,
+      "streetLines": 54,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "82c3f7636bb397fd26b8de9e3b089c546883cfdc45dc7d950504d4ae9f040ad6",
+      "missingHeightFootprints": 0
+    },
+    "grid-87-111": {
+      "file": "grid-87-111-cd94a527ca1f5933.json.gz",
+      "sha256": "cd94a527ca1f5933c99ebabf644898cf6e1ba48673a766b9a37c15e0d1372bf9",
+      "bytes": 8927,
+      "decodedBytes": 24885,
+      "bounds": [
+        -73.922,
+        40.823,
+        -73.918,
+        40.826
+      ],
+      "sourceCounts": {
+        "buildings": 25,
+        "streets": 16
+      },
+      "renderableBuildings": 17,
+      "streetLines": 16,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "daf93a2ddfa463d3fa1f7fb1ac478b97c5fef7d7d8bfc817a45eb0396302b1b7",
+      "missingHeightFootprints": 0
+    },
+    "grid-87-112": {
+      "file": "grid-87-112-36fee15c0ef843ee.json.gz",
+      "sha256": "36fee15c0ef843ee80a84adb4be59e10f82e4324d1f23431392068b88082cab6",
+      "bytes": 31585,
+      "decodedBytes": 91936,
+      "bounds": [
+        -73.922,
+        40.826,
+        -73.918,
+        40.829
+      ],
+      "sourceCounts": {
+        "buildings": 72,
+        "streets": 29
+      },
+      "renderableBuildings": 54,
+      "streetLines": 29,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "8c511d41f251a6b86c9a206b106ea3e3619b257af50b5f4e376a78f9de0959d1",
+      "missingHeightFootprints": 0
+    },
+    "grid-87-113": {
+      "file": "grid-87-113-e3916112760d6d09.json.gz",
+      "sha256": "e3916112760d6d09e619e61febc95054061d71c5b748a724a1e5992a41f8efed",
+      "bytes": 37212,
+      "decodedBytes": 108305,
+      "bounds": [
+        -73.922,
+        40.829,
+        -73.918,
+        40.832
+      ],
+      "sourceCounts": {
+        "buildings": 67,
+        "streets": 46
+      },
+      "renderableBuildings": 55,
+      "streetLines": 46,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "e37f624a552fccd3a98106a437aa3063d04b646cc185172a7e4a540d4fee6ce9",
+      "missingHeightFootprints": 0
+    },
+    "grid-87-114": {
+      "file": "grid-87-114-216d9b8d8afc8174.json.gz",
+      "sha256": "216d9b8d8afc81741b7ab9f92184d429272d846ac948c89d76a5f3e62772fcfb",
+      "bytes": 33137,
+      "decodedBytes": 95155,
+      "bounds": [
+        -73.922,
+        40.832,
+        -73.918,
+        40.835
+      ],
+      "sourceCounts": {
+        "buildings": 57,
+        "streets": 43
+      },
+      "renderableBuildings": 46,
+      "streetLines": 43,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "8925992cd25a63f025911e4cf9bcc05980e7a527b346e6f330a3ba44f443bd62",
+      "missingHeightFootprints": 0
+    },
+    "grid-87-115": {
+      "file": "grid-87-115-20fdcc69f51eb658.json.gz",
+      "sha256": "20fdcc69f51eb65813c6b06befd1a943bd2b4c88d5f6ed0bb36fd2fb3e0a93a4",
+      "bytes": 27087,
+      "decodedBytes": 80573,
+      "bounds": [
+        -73.922,
+        40.835,
+        -73.918,
+        40.838
+      ],
+      "sourceCounts": {
+        "buildings": 73,
+        "streets": 37
+      },
+      "renderableBuildings": 59,
+      "streetLines": 37,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1285856,
+          "sourceId": 60127,
+          "bin": 2129189,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "bronx",
+      "sourceSHA256": "789a81af43ad55195ee5c29b58a610e2338d161c577f55eececac3e9f1fe4e03",
+      "missingHeightFootprints": 1
+    },
+    "grid-88-109": {
+      "file": "grid-88-109-f17d83bfc7847737.json.gz",
+      "sha256": "f17d83bfc7847737d24b4a6f6d6ee899e198d1ada99f6f5d5428e044e26749da",
+      "bytes": 46892,
+      "decodedBytes": 150682,
+      "bounds": [
+        -73.918,
+        40.817,
+        -73.914,
+        40.82
+      ],
+      "sourceCounts": {
+        "buildings": 239,
+        "streets": 34
+      },
+      "renderableBuildings": 220,
+      "streetLines": 34,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "851623d5b72cdb6e6a963fa4938055bdea752c960603efff0c17ab6ce5f4f66e",
+      "missingHeightFootprints": 0
+    },
+    "grid-88-110": {
+      "file": "grid-88-110-7ca210d237875c0f.json.gz",
+      "sha256": "7ca210d237875c0f4b066e248c90934ee0cae766b2202d3a8aa0cfc806344085",
+      "bytes": 29347,
+      "decodedBytes": 94793,
+      "bounds": [
+        -73.918,
+        40.82,
+        -73.914,
+        40.823
+      ],
+      "sourceCounts": {
+        "buildings": 141,
+        "streets": 40
+      },
+      "renderableBuildings": 120,
+      "streetLines": 39,
+      "missingHeights": 3,
+      "missingHeightRecords": [
+        {
+          "id": 1280608,
+          "sourceId": 64233,
+          "bin": 2127602,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1280649,
+          "sourceId": 64234,
+          "bin": 2129068,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1291893,
+          "sourceId": 944027,
+          "bin": 2129512,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "bronx",
+      "sourceSHA256": "70deee9ca89fa520f494b3d876530e32a2a4f7f81e503c43fc27e0ef27ae4f14",
+      "missingHeightFootprints": 3
+    },
+    "grid-88-111": {
+      "file": "grid-88-111-f58bce93ff2f3ea6.json.gz",
+      "sha256": "f58bce93ff2f3ea6d33f6133cb069719339feefb13c37301a0e9e637954806c4",
+      "bytes": 27745,
+      "decodedBytes": 86708,
+      "bounds": [
+        -73.918,
+        40.823,
+        -73.914,
+        40.826
+      ],
+      "sourceCounts": {
+        "buildings": 112,
+        "streets": 39
+      },
+      "renderableBuildings": 98,
+      "streetLines": 39,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1281310,
+          "sourceId": 946877,
+          "bin": 2127131,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "bronx",
+      "sourceSHA256": "ab8b4af4b8cbc46e8532c38945298026acd96f82b57ca3ccadf59105cea49ce7",
+      "missingHeightFootprints": 1
+    },
+    "grid-88-112": {
+      "file": "grid-88-112-d6b2d84694b82a60.json.gz",
+      "sha256": "d6b2d84694b82a60de5583384e32f9120ffdd5360ea9737fc5f477910820b8a6",
+      "bytes": 41858,
+      "decodedBytes": 129785,
+      "bounds": [
+        -73.918,
+        40.826,
+        -73.914,
+        40.829
+      ],
+      "sourceCounts": {
+        "buildings": 177,
+        "streets": 32
+      },
+      "renderableBuildings": 161,
+      "streetLines": 32,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "56eba607358eb4b5142dd7f87c17d552beb68363f58af7c8cc317f6d40210c88",
+      "missingHeightFootprints": 0
+    },
+    "grid-88-113": {
+      "file": "grid-88-113-3ab1f62a9be1ba10.json.gz",
+      "sha256": "3ab1f62a9be1ba10b56e8ab94cfab64708dba3bea1d1f339fb5c9c964ca3433d",
+      "bytes": 53940,
+      "decodedBytes": 167373,
+      "bounds": [
+        -73.918,
+        40.829,
+        -73.914,
+        40.832
+      ],
+      "sourceCounts": {
+        "buildings": 215,
+        "streets": 25
+      },
+      "renderableBuildings": 198,
+      "streetLines": 25,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "f5c6720673e4fe3363786b9e8c2b3d95db8bf8f52aa5f45d1ba4d471267471f5",
+      "missingHeightFootprints": 0
+    },
+    "grid-88-114": {
+      "file": "grid-88-114-8b5765d78ab353ac.json.gz",
+      "sha256": "8b5765d78ab353ac1e407ff23ce33755fab1d7a22f1064015167e98c6efef0f9",
+      "bytes": 45599,
+      "decodedBytes": 138710,
+      "bounds": [
+        -73.918,
+        40.832,
+        -73.914,
+        40.835
+      ],
+      "sourceCounts": {
+        "buildings": 131,
+        "streets": 62
+      },
+      "renderableBuildings": 115,
+      "streetLines": 62,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "ddd88546701c5bc19ae41f18fd86f9e51e243aba98062d735dc0c709739fcabb",
+      "missingHeightFootprints": 0
+    },
+    "grid-88-115": {
+      "file": "grid-88-115-bacac75596e9e109.json.gz",
+      "sha256": "bacac75596e9e109f6c71f1820eefa4d9f53c8aa5831e1d86b2e0fcb74ed1202",
+      "bytes": 46261,
+      "decodedBytes": 133866,
+      "bounds": [
+        -73.918,
+        40.835,
+        -73.914,
+        40.838
+      ],
+      "sourceCounts": {
+        "buildings": 84,
+        "streets": 44
+      },
+      "renderableBuildings": 74,
+      "streetLines": 44,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "3da7062f899ef2d79f195a194878625abe018300f995a4392055228aad23d5e0",
+      "missingHeightFootprints": 0
+    },
+    "grid-89-109": {
+      "file": "grid-89-109-9e15ad375e59d484.json.gz",
+      "sha256": "9e15ad375e59d48476e34937a0ceb8ac281c0797295c61b230fece5dd7620d24",
+      "bytes": 24765,
+      "decodedBytes": 84704,
+      "bounds": [
+        -73.914,
+        40.817,
+        -73.91,
+        40.82
+      ],
+      "sourceCounts": {
+        "buildings": 143,
+        "streets": 23
+      },
+      "renderableBuildings": 120,
+      "streetLines": 23,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "c064b7337210a8401465dd1b74ea3a9579c380e61e79c034368b96c4a1fc5dea",
+      "missingHeightFootprints": 0
+    },
+    "grid-89-110": {
+      "file": "grid-89-110-7ec897cc7844ad41.json.gz",
+      "sha256": "7ec897cc7844ad4137ae1dbe9304cc673a8cd2570b0bd3dee9e8cbc457b95712",
+      "bytes": 41868,
+      "decodedBytes": 138466,
+      "bounds": [
+        -73.914,
+        40.82,
+        -73.91,
+        40.823
+      ],
+      "sourceCounts": {
+        "buildings": 193,
+        "streets": 48
+      },
+      "renderableBuildings": 182,
+      "streetLines": 48,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "59f5520676a726238a6c0f24f42b35e12f2735df9fb62827206ac8cc4111a5db",
+      "missingHeightFootprints": 0
+    },
+    "grid-89-111": {
+      "file": "grid-89-111-dac3abbf4b63ad67.json.gz",
+      "sha256": "dac3abbf4b63ad670254e51457e9f4099c9d90eb22d2d0dde449b3b9e8256ce6",
+      "bytes": 17365,
+      "decodedBytes": 54173,
+      "bounds": [
+        -73.914,
+        40.823,
+        -73.91,
+        40.826
+      ],
+      "sourceCounts": {
+        "buildings": 61,
+        "streets": 32
+      },
+      "renderableBuildings": 49,
+      "streetLines": 32,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1280663,
+          "sourceId": 64235,
+          "bin": 2129325,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "bronx",
+      "sourceSHA256": "451b741b07ffe9da7324f96d770c4b80fa4ae8713bce7b407cf7c5017a25e83d",
+      "missingHeightFootprints": 1
+    },
+    "grid-89-112": {
+      "file": "grid-89-112-23fe7dbe01158c4b.json.gz",
+      "sha256": "23fe7dbe01158c4b21d5662fa96a23bff3f0c631af90a7493c1cae889cd5a4e0",
+      "bytes": 16515,
+      "decodedBytes": 56158,
+      "bounds": [
+        -73.914,
+        40.826,
+        -73.91,
+        40.829
+      ],
+      "sourceCounts": {
+        "buildings": 80,
+        "streets": 34
+      },
+      "renderableBuildings": 67,
+      "streetLines": 34,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "5fe45bd1109c52a1874e22240a9a7abe5fd48bb33f88b0113dce068dc3c1c6ca",
+      "missingHeightFootprints": 0
+    },
+    "grid-89-113": {
+      "file": "grid-89-113-6b2e4b7371e4e847.json.gz",
+      "sha256": "6b2e4b7371e4e847d82d3bae747bb261058a4697a74fc86b17c52b2989ce9a34",
+      "bytes": 33254,
+      "decodedBytes": 101819,
+      "bounds": [
+        -73.914,
+        40.829,
+        -73.91,
+        40.832
+      ],
+      "sourceCounts": {
+        "buildings": 121,
+        "streets": 26
+      },
+      "renderableBuildings": 100,
+      "streetLines": 26,
+      "missingHeights": 2,
+      "missingHeightRecords": [
+        {
+          "id": 1281315,
+          "sourceId": 60795,
+          "bin": 2128743,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        },
+        {
+          "id": 1281199,
+          "sourceId": 60908,
+          "bin": 2124470,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "bronx",
+      "sourceSHA256": "419423aaa8628adedf6c4edd677c7c56161724644cb1f97e66bfd3a58b918da2",
+      "missingHeightFootprints": 2
+    },
+    "grid-89-114": {
+      "file": "grid-89-114-69bbb859b1fdd8b5.json.gz",
+      "sha256": "69bbb859b1fdd8b50f6dd5d9feaa6531fc160b852036927b7be03eeed50cf050",
+      "bytes": 51575,
+      "decodedBytes": 160392,
+      "bounds": [
+        -73.914,
+        40.832,
+        -73.91,
+        40.835
+      ],
+      "sourceCounts": {
+        "buildings": 222,
+        "streets": 26
+      },
+      "renderableBuildings": 194,
+      "streetLines": 26,
+      "missingHeights": 0,
+      "missingHeightRecords": [],
+      "borough": "bronx",
+      "sourceSHA256": "dd67d0b378b6cbd7ee8de94b5103a6e5164875a82d5e9b40d189a8a2b64f3699",
+      "missingHeightFootprints": 0
+    },
+    "grid-89-115": {
+      "file": "grid-89-115-03748045f7c5a8c9.json.gz",
+      "sha256": "03748045f7c5a8c98e8b84eaaf8498431c078c5cc6ea066861486403d2591a75",
+      "bytes": 45815,
+      "decodedBytes": 140215,
+      "bounds": [
+        -73.914,
+        40.835,
+        -73.91,
+        40.838
+      ],
+      "sourceCounts": {
+        "buildings": 192,
+        "streets": 23
+      },
+      "renderableBuildings": 167,
+      "streetLines": 23,
+      "missingHeights": 1,
+      "missingHeightRecords": [
+        {
+          "id": 1280886,
+          "sourceId": 64365,
+          "bin": 2129332,
+          "reason": "nonpositive-roof-height",
+          "footprintRetained": true
+        }
+      ],
+      "borough": "bronx",
+      "sourceSHA256": "a288bfc8eceae86bc8046f9cbec4062207694c6ff41ff3719c874a5306c5e645",
+      "missingHeightFootprints": 1
+    }
+  }
+}
