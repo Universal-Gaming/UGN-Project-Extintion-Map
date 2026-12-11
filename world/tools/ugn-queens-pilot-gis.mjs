@@ -28,7 +28,10 @@ for(const [i,tile] of candidates.entries()){
   if(err?.code==='UNRENDERABLE_TILE'){unrenderable[tile.id]={sourceCounts:err.sourceCounts};continue;}
   failures[tile.id]=err?.message||'Unknown GIS error';continue;
  }
- // Intersecting GIS queries repeat features in adjacent tiles. Keep only\n // geometries owned by this tile, and clip road segments at tile edges.\n const owned=ownedTileData(raw,tile);\n const payload={version:TILE_FORMAT,id:tile.id,bounds:tile.bounds,raw:owned};
+ // Intersecting GIS queries repeat features in adjacent tiles. Keep only
+ // geometries owned by this tile, and clip road segments at tile edges.
+ const owned=ownedTileData(raw,tile);
+ const payload={version:TILE_FORMAT,id:tile.id,bounds:tile.bounds,raw:owned};
  validateTilePayload(payload,tile);
  const json=Buffer.from(JSON.stringify(payload)),compressed=gzipSync(json,{level:9});
  if(json.length>TILE_MAX_DECODED||compressed.length>TILE_MAX_COMPRESSED)throw Error('Tile exceeds payload budget: '+tile.id);
