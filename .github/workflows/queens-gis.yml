@@ -1,0 +1,38 @@
+name: Queens GIS pilot generation
+on:
+  push:
+    branches: [development/queens-geography-audit]
+    paths:
+      - 'world/tools/ugn-queens-pilot-gis.mjs'
+      - '.github/workflows/queens-gis.yml'
+      - 'world/js/nyc-survey.mjs'
+      - 'world/js/survey-offline.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  queens-gis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check geographic generation source
+        run: |
+          node --check world/tools/ugn-queens-pilot-gis.mjs
+          node world/tools/ugn-queens-coverage-audit.mjs
+      - name: Download and validate real Queens pilot buildings and roads
+        timeout-minutes: 20
+        run: node world/tools/ugn-queens-pilot-gis.mjs queens-pilot-tiles
+      - name: Upload Queens pilot GIS data and manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: queens-pilot-gis
+          path: |
+            queens-pilot-tiles/
+            queens-audit.json
+          if-no-files-found: warn
+          retention-days: 14
