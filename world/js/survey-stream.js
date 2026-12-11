@@ -21,7 +21,10 @@ export function createSurveyStream(scene,boroughs,controller,{name,initial,repor
  const value=await buildSurveyPilot(scene,boroughs,tile);
  if(!desired.has(tile.id)){value.dispose();return;}
  controller.colliders.push(...value.colliders);controller._colliderCells=null;active.set(tile.id,value);value.setExtinction?.(extinction);
- report('NYC survey · '+active.size+' nearby tiles · '+[...active.values()].reduce((n,v)=>n+v.colliders.length,0)+' building polygons · '+(boroughs.surveyTerrain?'survey elevation preview':'flat terrain'));
+ const values=[...active.values()],roadOnly=values.filter(v=>v.data.coverage==='roads-only').length;
+ report(roadOnly===active.size?'Road survey · '+roadOnly+' nearby tiles · building surveys pending':
+  'NYC survey · '+active.size+' nearby tiles · '+values.reduce((n,v)=>n+v.colliders.length,0)+' building polygons'+
+  (roadOnly?' · '+roadOnly+' road tiles; building surveys pending':'')+' · '+(boroughs.surveyTerrain?'survey elevation preview':'flat terrain'));
  }catch(error){retry.set(tile.id,performance.now()+60000);report('Some NYC survey tiles unavailable; original scenery retained.');console.warn('Survey stream',error);}
  finally{busy=false;}
  }

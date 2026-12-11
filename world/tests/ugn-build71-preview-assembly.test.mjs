@@ -99,7 +99,9 @@ test('assembled preview loads every enriched tile through the browser offline re
   const output = path.join(temporary, 'preview');
   try {
     const result = await assemblePreview({assetsRoot, threeRoot, output, revision: 'working-tree'});
-    assert.equal(result.generatedTiles, 183);
+    assert.equal(result.detailedTiles, 183);
+    assert.ok(result.roadOnlyTiles > 1000, 'measured streets extend beyond the four detailed clusters');
+    assert.equal(result.generatedTiles, result.detailedTiles + result.roadOnlyTiles);
     assert.equal(result.measuredBuildings, 17506);
     const base = pathToFileURL(path.join(output, 'js/survey-tiles/'));
     const manifestBytes = await readFile(new URL('manifest.json', base));
@@ -110,7 +112,8 @@ test('assembled preview loads every enriched tile through the browser offline re
       try { return new Response(await readFile(url)); }
       catch (error) { if (error.code === 'ENOENT') return new Response('', {status: 404}); throw error; }
     }});
-    let measured = 0, footprints = 0, streets = 0;
+    let measured = 0, footprints = 0, streets = 0, roadOnlyStreets = 0,
+      roadSurfaceLines = 0, edgeOnlyTiles = 0, roadOnlyTiles = 0, detailedTiles = 0;
     const ids = new Set();
     for (const [id, entry] of Object.entries(manifest.tiles)) {
       const bounds = entry.bounds;
@@ -120,7 +123,25 @@ test('assembled preview loads every enriched tile through the browser offline re
       assert.equal(raw.source, 'offline');
       assert.equal(raw.dataSource.missingHeightFootprintsRetained, true);
       assert.equal(raw.dataSource.sha256, entry.sha256);
-      measured += raw.buildings.length; streets += raw.streets.length;
+      measured += raw.buildings.length;
+      if (raw.coverage === 'roads-only') {
+        roadOnlyTiles++; roadOnlyStreets += raw.streets.length;
+        assert.equal(entry.coverage, 'roads-only');
+        assert.equal(raw.buildings.length, 0, 'street cells cannot masquerade as surveyed buildings');
+        assert.equal(raw.sourceCounts.buildings, 0);
+        assert.equal(raw.missingHeightFootprints.length, 0);
+        assert.ok(raw.surfaceStreets.length > 0, 'measured width support is packaged for each road cell');
+        roadSurfaceLines += raw.surfaceStreets.length;
+        if (!raw.streets.length) edgeOnlyTiles++;
+        assert.equal(entry.surfaceStreetLines, raw.surfaceStreets.length);
+        assert.equal(raw.sourceCounts.streets, new Set([...raw.streets, ...raw.surfaceStreets].map(road => road.sourceId)).size);
+        for (const road of [...raw.streets, ...raw.surfaceStreets]) {
+          assert.equal(road.roadType, 1);
+          assert.deepEqual(road.levels, [13, 13]);
+          assert.ok(road.width >= 2 && road.width <= 80);
+          assert.ok(Number.isSafeInteger(road.sourceId) && road.sourceId > 0);
+        }
+      } else { detailedTiles++; streets += raw.streets.length; }
       for (const record of raw.missingHeightFootprints) {
         assert.equal(record.height, null);
         assert.equal(record.sourceHeight, 0);
@@ -131,7 +152,14 @@ test('assembled preview loads every enriched tile through the browser offline re
         footprints++;
       }
     }
-    assert.equal(requests, 184, 'one manifest and exactly one request per tile');
+    assert.equal(requests, result.generatedTiles + 1, 'one manifest and exactly one request per tile');
+    assert.equal(detailedTiles, 183);
+    assert.equal(roadOnlyTiles, result.roadOnlyTiles);
+    assert.equal(roadOnlyStreets, result.roadOnlyStreetLines);
+    assert.equal(roadSurfaceLines, result.roadOnlySurfaceStreetLines);
+    assert.equal(edgeOnlyTiles, result.roadOnlyEdgeCells);
+    assert.equal(manifest.generatedTiles, detailedTiles + roadOnlyTiles);
+    assert.equal(manifest.detailedTiles, 183);
     assert.equal(measured, 17506); assert.equal(streets, 6090); assert.equal(footprints, 101);
     const supplement = JSON.parse(await readFile(new URL('missing-height-footprints.geojson', base)));
     assert.equal(supplement.features.length, 105);
@@ -172,6 +200,15 @@ test('assembled preview loads every enriched tile through the browser offline re
     const pin = JSON.parse(await readFile(new URL('../tools/data/build71-geography/sources.json', import.meta.url))).threeEngine;
     await assert.rejects(validatePinnedThree(fileURLToPath(new URL('../..', import.meta.url)), pin), /exact Build 71 Three revision/);
     assert.equal(report.citywideStreets.records, 119135);
+    assert.equal(Object.keys(report.sources.originalTiles).length, 183);
+    assert.equal(report.citywideRoadSurface.roadOnlyTiles, roadOnlyTiles);
+    assert.equal(report.citywideRoadSurface.roadOnlyStreetLines, roadOnlyStreets);
+    assert.equal(report.citywideRoadSurface.roadOnlySurfaceStreetLines, roadSurfaceLines);
+    assert.equal(report.citywideRoadSurface.roadOnlyEdgeCells, edgeOnlyTiles);
+    assert.equal(report.coverage.detailedTiles, 183);
+    assert.equal(report.coverage.roadOnlyTiles, roadOnlyTiles);
+    const roadProvenance = JSON.parse(await readFile(path.join(output, 'provenance/citywide-road-surface.json')));
+    assert.deepEqual(roadProvenance, report.citywideRoadSurface);
     assert.equal(report.terrain.validSamples, 1536 * 1536);
     assert.equal(report.verification.browserRendering, 'not-run');
     assert.equal(report.coverage.recoveredFootprintsBeyondPresentOwnerTiles, 4);

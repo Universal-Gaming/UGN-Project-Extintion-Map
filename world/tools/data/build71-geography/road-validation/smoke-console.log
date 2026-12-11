@@ -1,0 +1,88 @@
+2026-12-11T13:04:04.824Z pw:browser <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AcceptCHFrame,AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-dev-shm-usage --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --enable-unsafe-webgpu --ignore-gpu-blocklist --user-data-dir=/tmp/playwright_chromiumdev_profile-URFNcz --remote-debugging-pipe --no-startup-window
+2026-12-11T13:04:04.828Z pw:browser <launched> pid=17
+2026-12-11T13:04:04.851Z pw:browser [pid=17][err] [1211/070404.850352:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-11T13:04:04.888Z pw:browser [pid=17][err] [1211/070404.888442:WARNING:../sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+environment {"browser":"158.0.8127.0","mode":"smoke","root":"/workspace/scratch/1f2768ea7c29/build71-road-preview/world","renderer":"Pinned Three WebGPU / headless Chromium SwiftShader","scope":"Unmodified full game entry, bounded startup attempt"}
+external-request-blocked https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Overpass:wght@600;700&display=swap
+game-state {"ready":null,"stage":null}
+game-state {"ready":null,"stage":"Loading city code and data..."}
+requestfailed {"url":"https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Overpass:wght@600;700&display=swap","failure":{"errorText":"net::ERR_BLOCKED_BY_CLIENT.Inspector"}}
+console:error Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector
+game-state {"ready":null,"stage":"Initializing graphics..."}
+game-state {"ready":null,"stage":"Creating sky and environment lighting..."}
+game-state {"ready":null,"stage":"Building streets, parks and waterfronts..."}
+game-state {"ready":null,"stage":"Building bridges and surrounding boroughs..."}
+2026-12-11T13:04:09.023Z pw:browser [pid=17][err] [1211/070409.023143:INFO:CONSOLE:3289] "[boroughs] 119016 buildings {"signature":57,"upper":8085,"bronx":14517,"queens":12977,"queenseast":4582,"bknorth":11568,"bksouth":21055,"nj":9291,"njheights":34549,"njwest":645,"bayonne":1615,"si":27} built in 848 ms", source: http://127.0.0.1:45379/js/boroughs.js (3289)
+game-state {"ready":null,"stage":"Building landmarks..."}
+game-state {"ready":null,"stage":"Generating building footprints and facades..."}
+2026-12-11T13:04:12.066Z pw:browser [pid=17][err] [1211/070412.066396:INFO:CONSOLE:171] "Verified DEM loaded https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage", source: http://127.0.0.1:45379/js/main.js (171)
+console:info Verified DEM loaded https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage
+game-state {"ready":null,"stage":"Placing trees, streetlights and street furniture..."}
+2026-12-11T13:04:13.517Z pw:browser [pid=17][err] [1211/070413.517304:INFO:CONSOLE:929] "[streetDetails] 54607 trees (23783 street trees)", source: http://127.0.0.1:45379/js/street-details.js (929)
+game-state {"ready":null,"stage":"Creating traffic and pedestrian routes..."}
+2026-12-11T13:04:13.696Z pw:browser [pid=17][err] [1211/070413.696097:INFO:CONSOLE:197] "[roads] avenues 11th Ave x=-1683.5 half=10.1 free=6.9km | 10th Ave x=-1409.0 half=9.0 free=9.4km | 9th Ave x=-1135.0 half=9.0 free=7.9km | Manhattan Ave x=-1000.0 half=6.0 free=1.9km | 8th Ave x=-859.5 half=10.5 free=9.3km | 7th Ave x=-584.0 half=9.0 free=5.5km | 6th Ave x=-309.5 half=9.5 free=6.0km | 5th Ave x=0.0 half=8.0 free=9.6km | Madison x=155.0 half=8.0 free=8.6km | University Pl x=166.0 half=8.6 free=0.3km | Vanderbilt x=242.0 half=6.0 free=0.4km | Park Ave x=311.0 half=17.0 free=8.8km | Lexington x=466.5 half=7.5 free=8.8km | Irving Pl x=468.0 half=5.0 free=0.5km | 3rd Ave x=621.5 half=10.5 free=9.7km | 2nd Ave x=838.0 half=9.0 free=10.3km | 1st Ave x=1066.5 half=10.5 free=10.0km | York/Ave A x=1284.3 half=9.3 free=4.4km | East End/Ave B x=1506.8 half=5.8 free=2.0km | Ave C x=1733.5 half=6.5 free=1.3km | Ave D x=1964.3 half=7.3 free=1.0km", source: http://127.0.0.1:45379/js/road-network.js (197)
+2026-12-11T13:04:13.758Z pw:browser [pid=17][err] [1211/070413.758216:INFO:CONSOLE:429] "[roads] centreline streets: 2749 links not on the grid, 2583 straight runs", source: http://127.0.0.1:45379/js/road-network.js (429)
+2026-12-11T13:04:13.999Z pw:browser [pid=17][err] [1211/070413.998964:INFO:CONSOLE:1002] "[roads] centreline edges: 2756 with clear lanes, 2752 long enough, 2160 connected", source: http://127.0.0.1:45379/js/road-network.js (1002)
+game-state {"ready":null,"stage":"Adding road markings..."}
+game-state {"ready":null,"stage":"Preparing player, vehicles and controls..."}
+game-state {"ready":null,"stage":"Preparing scene visibility and shadows..."}
+game-state {"ready":null,"stage":"Setting up visual effects, map and interface..."}
+game-state {"ready":null,"stage":"Preparing reflections and bloom..."}
+2026-12-11T13:04:15.608Z pw:browser [pid=17][err] [1211/070415.602147:ERROR:../gpu/command_buffer/service/shared_image/shared_image_factory.cc:882] Could not find SharedImageBackingFactory with params: usage: Gles2Read|RasterRead|DisplayRead|WebgpuRead|WebgpuSwapChainTexture|RasterWrite|WebgpuWrite, format: RGBA_8888, share_between_threads: 0, gmb_type: empty, size: 1004x770, debug_label: WebGPUSwapBufferProvider_Pid:52
+2026-12-11T13:04:15.608Z pw:browser [pid=17][err] [1211/070415.608330:ERROR:../gpu/command_buffer/service/shared_image/shared_image_factory.cc:950] CreateSharedImage: could not create backing.
+2026-12-11T13:04:15.608Z pw:browser [pid=17][err] [1211/070415.608814:ERROR:../gpu/ipc/service/shared_image_stub.cc:246] SharedImageStub: Unable to create shared image
+game-state {"ready":null,"stage":"Compiling scene shaders... 0 / 622 batches"}
+2026-12-11T13:04:15.721Z pw:browser [pid=17][err] [1211/070415.720939:INFO:CONSOLE:0] "A valid external Instance reference no longer exists.", source: http://127.0.0.1:45379/?diagnostics (0)
+console:warning A valid external Instance reference no longer exists.
+2026-12-11T13:04:15.724Z pw:browser [pid=17][err] [1211/070415.723976:INFO:CONSOLE:2115] "THREE.THREE.WebGPURenderer: WebGPU Device Lost:
+2026-12-11T13:04:15.724Z pw:browser [pid=17][err] 
+2026-12-11T13:04:15.724Z pw:browser [pid=17][err] Message: A valid external Instance reference no longer exists.
+2026-12-11T13:04:15.724Z pw:browser [pid=17][err] Reason: unknown", source: http://127.0.0.1:45379/vendor/three/build/three.core.js (2115)
+2026-12-11T13:04:15.724Z pw:browser [pid=17][err] [1211/070415.724363:INFO:CONSOLE:142] "Graphics device lost. A valid external Instance reference no longer exists.", source: http://127.0.0.1:45379/js/main.js (142)
+console:error THREE.THREE.WebGPURenderer: WebGPU Device Lost:
+
+Message: A valid external Instance reference no longer exists.
+Reason: unknown
+console:error Graphics device lost. A valid external Instance reference no longer exists.
+game-state {"ready":"false","stage":"Graphics device lost. Open reduced graphics"}
+2026-12-11T13:04:15.841Z pw:browser [pid=17][err] [1211/070415.841416:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.841Z pw:browser [pid=17][err] [1211/070415.841716:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.841Z pw:browser [pid=17][err] [1211/070415.841751:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.842Z pw:browser [pid=17][err] [1211/070415.841831:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.842Z pw:browser [pid=17][err] [1211/070415.841946:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.842Z pw:browser [pid=17][err] [1211/070415.842000:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.842Z pw:browser [pid=17][err] [1211/070415.842028:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.842Z pw:browser [pid=17][err] [1211/070415.842061:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.842Z pw:browser [pid=17][err] [1211/070415.842088:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.842Z pw:browser [pid=17][err] [1211/070415.842167:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.842Z pw:browser [pid=17][err] [1211/070415.842210:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.842Z pw:browser [pid=17][err] [1211/070415.842247:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.842Z pw:browser [pid=17][err] [1211/070415.842297:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.842Z pw:browser [pid=17][err] [1211/070415.842348:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.842Z pw:browser [pid=17][err] [1211/070415.842395:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.842Z pw:browser [pid=17][err] [1211/070415.842429:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+2026-12-11T13:04:15.842Z pw:browser [pid=17][err] [1211/070415.842462:INFO:CONSOLE:0] "Uncaught (in promise) OperationError: Instance dropped in popErrorScope", source: http://127.0.0.1:45379/?diagnostics (0)
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+pageerror Instance dropped in popErrorScope
+game-final-state {"ready":"false","terrain":"true","position":null,"stage":"Graphics device lost. Open reduced graphics"}
+full-game-result {"ready":false,"boundedSeconds":38,"externalRequests":1}
+2026-12-11T13:04:43.934Z pw:browser [pid=17] <gracefully close start>
+2026-12-11T13:04:44.019Z pw:browser [pid=17] <process did exit: exitCode=0, signal=null>
+2026-12-11T13:04:44.019Z pw:browser [pid=17] starting temporary directories cleanup
+2026-12-11T13:04:44.025Z pw:browser [pid=17] finished temporary directories cleanup
+2026-12-11T13:04:44.025Z pw:browser [pid=17] <gracefully close end>

@@ -1,0 +1,34 @@
+{
+  "js/main.js": {
+    "sha256": "e3eaca8084da0f432c47bc1a869dd6a463658236929a757b1cc81751fa9c34a7",
+    "bytes": 45489
+  },
+  "js/survey-pilot.js": {
+    "sha256": "e69910594a298d9252525cc0dc760d65adc43b5ab19c9ed003b074f88f79a71a",
+    "bytes": 13824
+  },
+  "js/survey-stream.js": {
+    "sha256": "dfd9dbf10ccbfc6c103392212f0d0cb144df4974e9295435cd83afe1aa80ee46",
+    "bytes": 3400
+  },
+  "js/nyc-survey.mjs": {
+    "sha256": "a9840c9b07962339ddb22f02ec118a586e6b27e14a7751572e72590917d7985a",
+    "bytes": 13746
+  },
+  "js/boroughs.js": {
+    "sha256": "cc78b989b32e24085b6d6b711ccca90a7bdcc71dd94f91447171e456e19f845a",
+    "bytes": 163771
+  },
+  "js/nyc-terrain.mjs": {
+    "sha256": "55e73b1c0aa4c0f4416687860bc31d8fd5bf1f4097090e94b6e8ba74c4dad087",
+    "bytes": 1972
+  },
+  "js/ugn-wgsl-floats.mjs": {
+    "sha256": "39670b37a109123017fabc36f7eaa1726c2378694aa1b3a98d23f69fe515fa36",
+    "bytes": 1042
+  },
+  "vendor/three/build/three.webgpu.js": {
+    "sha256": "c3a858c036622510af733b0aa432e4034108f9d4aaa8e756b4c65d9bb7338b8f",
+    "bytes": 1369577
+  }
+}

@@ -190,5 +190,5 @@
     "Excluded source geometries, traffic direction, original widths and all level codes remain in the raw snapshot.",
     "Construction status is not in this source query; accepted features may include unbuilt or changed roads in this archived source."
   ],
-  "integrationStatus": "Prepared source only. Not yet connected to the 3D runtime or included in the preview package."
+  "integrationStatus": "The exact accepted snapshot is packaged into canonical street-only cells by build-citywide-road-tiles.mjs. Detailed cells take precedence; the runtime streams eligible outer-borough cells only. Full-city building coverage and game-device acceptance remain separate."
 }

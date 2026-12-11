@@ -52,7 +52,7 @@ The atlas suite passes 20 tests with no failures or skips, including every coast
 
 The complete current geography validation passes 287 source/behavior tests and 4 complete-asset assembly tests, totaling 291 passes with zero failures or skips. Outline generation and diff checks also pass. The actual portrait atlas capture is included as `world/css/geography-overview.png` and linked from the preview landing page.
 
-No citywide 3D measured-road layer is integrated in this stage. Procedural grids remain outside active survey areas, and detailed building coverage remains bounded to the four packaged clusters. The phone-confirmed startup and protected runtime anchors are preserved.
+At the street/atlas checkpoint the citywide measured-road input was prepared but not integrated. The subsequent street-only extension described below uses that same source, while detailed building coverage remains bounded to the four packaged clusters. The phone-confirmed startup and protected runtime anchors are preserved.
 
 ## External asset layout
 
@@ -88,7 +88,7 @@ The source can change; newly retrieved bytes require deliberate review before ch
 
 `preview-verification.json` contains source and output hashes, revision, source commit, canonical grid and unique polygon ownership results, per-borough coverage, the 119,135-record citywide street source, and the 1536 × 1536 DEM. The test also reads every assembled tile through the browser's actual offline reader and verifies a deterministic repeated assembly.
 
-Coverage is bounded: 196 requested tiles, 183 generated tiles, 13 confirmed empty tiles, 17,506 measured building polygons, 6,090 clipped street lines, and 105 missing-height source records. The report does not claim complete citywide building coverage, verified terrain seams, browser appearance, movement, or gameplay. Those require separate observation.
+The detailed building input remains bounded: 196 requested cells, 183 generated cells, 13 confirmed empty cells, 17,506 measured building polygons, 6,090 clipped street lines, and 105 missing-height source records. The street-only extension below is counted separately. The report does not claim complete citywide building coverage or verified gameplay. Those require separate observation.
 
 ## Citywide road source preparation
 
@@ -96,6 +96,43 @@ Coverage is bounded: 196 requested tiles, 183 generated tiles, 13 confirmed empt
 verified local snapshot. The metadata in `citywide-road-source.json` records a
 complete 119,135-record source and 96,678 street candidates with recorded width
 and at-grade endpoint codes. Two independent local builds produced the same
-compressed SHA256. This preparation is not wired into the 3D runtime or shipped
-as a replacement for the existing citywide navigation dataset. Construction
-status and continuous elevation profiles are not established by these records.
+compressed SHA256. The accepted compact snapshot, accepted/source ID inventories,
+retrieval provenance and service metadata are now checked in under
+`citywide-road-source/`. The raw 119,135-feature GeoJSON is represented by its
+recorded hash and retrieval provenance; it is not included in this directory.
+The accepted compact snapshot is sufficient to reproduce every new road cell.
+
+`build-citywide-road-tiles.mjs` verifies the compact snapshot's compressed and
+decoded hashes and byte lengths, policy and coordinate frame, then clips all
+nonzero lines to the existing canonical grid. It produces 6,715 centerline cells
+plus 32 width-only neighboring cells, for 6,747 candidates.
+All 196,431 nonzero source segments are retained; 3,458 zero-length consecutive
+duplicates are accounted separately. No source segment lies outside the usable
+grid. Half-open edge ownership and long-segment clipping prevent tile-boundary
+duplication or missing crossing roads.
+
+The assembler preserves all 183 detailed cells and all explicit empty/error
+outcomes before adding 6,565 street-only cells. It packages 6,748 cells total:
+6,565 contain only streets, 183 retain the detailed source. The 130,395 added
+canonical clipped line records retain their audit ownership. Another 136,582
+width-support line records represent 93,390 distinct source IDs, not that many named
+streets or buildings. The citywide input includes Manhattan records, but the
+runtime continues to select the existing eligible outer-borough and upper-Manhattan survey land. The full-city
+navigation dataset is unchanged.
+
+Each new payload declares `coverage: "roads-only"` and
+`buildingCoverage: "not-included"`. Zero building records means the building
+survey is not supplied, not that the real location contains no buildings.
+Detailed cells take precedence; street-only cells do not query live building
+enrichment in this stage. `surfaceStreets` preserves original road geometry
+within a width/sidewalk buffer so the renderer can clip full-width ribbons to
+each cell's actual ground triangles without border wedges. Pavement and ground
+queries use those same retained Float32 triangles to avoid hill burial. The
+existing streamer retains its nine-cell limit and
+one request at a time. Road-only cells avoid external signal requests and
+generated furniture/textures. Their source and packaging counts are recorded in
+`provenance/citywide-road-surface.json` and `preview-verification.json`.
+
+Construction status, bridges/tunnels and continuous surveyed road elevations
+are not established by the street records. Distant generated scenery persists
+outside the nearby streamed region. Full-city buildings remain unfinished.

@@ -65,11 +65,66 @@ Actual streets named Ferry St remain eligible; bridges and tunnels remain in
 the atlas. This atlas filter is separate from the stricter 3D surface-road
 filter.
 
-These corrections apply to the existing atlas and streamed survey tiles.
-**A citywide 3D measured-road layer has not been integrated.** The procedural
-street grids outside the active survey areas remain, and the detailed building
-coverage is still limited to the four packaged areas. The phone-confirmed main
-entry, renderer, controls, and Manhattan geometry are unchanged by this stage.
+At that checkpoint these corrections applied to the atlas and the original
+streamed survey tiles. The measured street source was prepared but had not yet
+been connected beyond those detailed areas. The following stage extends that
+coverage while retaining the phone-confirmed entry, renderer, controls and
+Manhattan geometry.
+
+### Streamed measured streets beyond the four detailed areas
+
+The new package adds **6,565 street-only cells**, alongside all **183 detailed
+building cells**, for **6,748 available cells**. The unchanged nearby streamer
+keeps at most nine active cells and one load in flight. It draws this extension
+only on the existing eligible outer-borough and upper-Manhattan survey land;
+the protected central Manhattan world and runtime anchors remain unchanged.
+
+The source is the previously prepared, checksum-verified CSCL snapshot. It
+contains 96,678 eligible street records with recorded widths and two documented
+at-grade endpoints. Partitioning retains all 196,431 nonzero source segments in
+6,715 centerline cells, with 3,458 zero-length consecutive duplicate segments
+accounted separately. Thirty-two additional cells preserve road width across
+tile edges, making 6,747 source candidates. Existing detailed cells take precedence in 182 overlapping
+cells; another detailed cell has no eligible citywide road candidate. The
+additional cells retain 130,395 canonical centerline pieces and 136,582
+width-support line records representing 93,390 distinct source IDs. Clipped
+records are not a count of unique streets or new buildings.
+
+Every output cell has compressed and decoded size limits and a pinned SHA256,
+and is read through the existing integrity-checking offline reader. Explicit
+empty/error outcomes of the original detailed dataset remain authoritative.
+Source integrity failure cannot silently select a different live dataset.
+
+Street-only cells contain **no building survey**. They cover the generated
+street material and hide generic building instances within their attached
+outer-borough area, restoring those instances on disposal. They supply the
+recorded pavement widths, sidewalks and markings, without generated sign
+textures/furniture or an external signal request. The status badge explicitly
+says building surveys are pending. The original detailed cells keep their
+measured buildings and decorations.
+
+Road surfaces and ground queries share the actual retained ground triangles,
+including the renderer's Float32 coordinates. Clipping road ribbons to those
+triangles prevents the independently sampled DEM from putting pavement beneath
+the displayed ground on hills. A pinned E 175 Street fixture reproduces the
+earlier greater-than-one-metre burial and verifies the corrected production
+geometry.
+
+Canonical centerlines remain the audit geometry. Separate `surfaceStreets`
+retain source geometry inside a measured half-width plus 1.8-metre sidewalk
+buffer, allowing neighboring cells to draw the full width at a shared edge.
+They never extend a real source endpoint. Exact terrain-triangle clipping owns
+the displayed area; regression tests cover diagonal crossings and roads parallel
+to a tile border without missing or duplicated paved area. Coastline exclusion
+still uses the existing land mask and sampled ground grid, so this does not
+certify every narrow inlet against exact polygon intersections.
+
+The terrain and coastline checks do not establish finished architecture or
+complete street engineering. Bridge/tunnel geometry, construction status,
+continuous surveyed road elevations and realistic building facades remain
+unfinished. Generated distant scenery remains beyond the nearby streaming
+window. Street-only cells take priority over live building queries in this
+stage; future building enrichment is separate work.
 
 ## Reproduce the preview
 
@@ -127,6 +182,51 @@ Source references and checksums are in
 and the generated `world/js/outer-borough-geodata.mjs` provenance header.
 
 ## Verification recorded on December 11, 2026
+
+### Street-only extension validation
+
+The final local gate passes **308 source/behavior tests and four complete-asset
+assembly tests: 312 total, zero failures and zero skips**. The complete-asset
+test reads every one of the 6,748 assembled cells through the actual offline
+reader, checks detailed-building preservation and street-only identities, and
+repeats assembly to compare deterministic output hashes. The DCP outline source
+check and diff/whitespace check pass.
+
+Actual browser evidence is recorded in
+[`road-validation/evidence-summary.json`](world/tools/data/build71-geography/road-validation/evidence-summary.json).
+The production road geometry, actual coastline mask and actual DEM rendered in
+the pinned Three.js WebGPU engine in two nine-cell areas: E 175 Street in the
+Bronx (340 canonical street records) and Flushing in Queens (194). Each produced
+two different camera views with zero device-loss events, GPU errors, page errors
+or external requests. Same-camera images show the demonstrated hill burial and
+tile-boundary wedges corrected. The report contains screenshots, source hashes
+and the scope of this visual review.
+
+This is **component rendering**, using an offscreen GPU target and pixel
+readback. A single bounded full-game attempt reached shader preparation, then
+headless Chromium failed to allocate its WebGPU swapchain backing and reported
+device loss. Its protected entry and engine match the final package, but it ran
+before the last road-only fixes. No full-game frame, movement result, mobile FPS
+or phone acceptance is claimed for this new revision. The user's earlier working
+preview remains the device-confirmed checkpoint below.
+
+`world/tools/verify-road-preview.mjs` reproduces the browser probes with the
+assembled world supplied through `PREVIEW_ROOT`, a separate output directory
+through `PREVIEW_EVIDENCE`, and installed Playwright/Chromium modules supplied
+through `PREVIEW_PLAYWRIGHT_MODULE` and `PREVIEW_CHROMIUM_MODULE` when they are not
+on the normal module path. Use `component <label> <longitude> <latitude>` to
+inspect geometry, or `smoke <label>` for one bounded full-game attempt. These
+optional browser dependencies are separate from the game and its pinned engine.
+
+### User-confirmed street and atlas revision
+
+The user tested preview `fa361484b59ee83ad7abd85fc142a863085ae96a`, generated
+from source `9edca6901ebd61b9be55d14f8b35ee7683fe8259`, and reported:
+"Okay, tested it. It seems to be working fine." The subsequently supplied phone
+screenshot shows the full-city navigation map. This confirmation applies to that
+published checkpoint. It does not establish measured frame rate or acceptance
+of the newer street-only extension above. The working preview remains available
+at its immutable commit.
 
 ### User-confirmed corrected startup
 

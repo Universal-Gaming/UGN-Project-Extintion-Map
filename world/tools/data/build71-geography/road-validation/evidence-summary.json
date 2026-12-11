@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "repository": "Universal-Gaming/UGN-Project-Extintion-Map",
+  "branch": "development/build71-nyc-geography",
+  "date": "2026-12-11",
+  "method": {
+    "browser": "Chromium 158.0.8127.0",
+    "renderer": "Pinned Three.js WebGPU with SwiftShader",
+    "engineCommit": "1d3772857eb8970ce24b3757980c5e9d46c0d6ff",
+    "geometry": "Actual buildSurveyPilot, boroughLandAt coast mask, loadTerrain DEM and tileAt production code; nine real packaged road-only cells per location",
+    "output": "Offscreen WebGPU render target read back into an sRGB display canvas, then browser screenshot",
+    "scope": "Component rendering and camera changes only. No full-game movement, collision, mobile frame rate, architectural completeness or citywide visual acceptance claimed."
+  },
+  "cases": [
+    {
+      "name": "bronx-final",
+      "coordinatesWGS84": [
+        -73.90954766944532,
+        40.84651011583574
+      ],
+      "tiles": 9,
+      "canonicalStreetRecords": 340,
+      "buildingRecords": 0,
+      "geometry": {
+        "meshes": 36,
+        "vertices": 249999,
+        "triangles": 98498
+      },
+      "gpuBackend": "webgpu",
+      "deviceLost": [],
+      "gpuErrors": [],
+      "pageErrors": [],
+      "externalRequests": [],
+      "twoCameraRenderResult": {
+        "rendered": true,
+        "cameraChanged": true,
+        "screenshotsDiffer": true,
+        "beforeSHA256": "95947b17c667e7ecc118ce8cca18c3b4eb3fec6e99bd49a046cc2e098aa3d5fd",
+        "afterSHA256": "127b86b6e501aa07e9c899843f838ddd036da13c427675a71dbd628855e65abc",
+        "externalRequests": 0
+      },
+      "cameraBefore": {
+        "x": 636.9499999995587,
+        "y": 670.709480297477,
+        "z": -11335.600000000186
+      },
+      "cameraAfter": {
+        "x": 26.949999999558713,
+        "y": 250.70948029747697,
+        "z": -11695.600000000186
+      },
+      "captureFiles": [
+        "bronx-final/before.png",
+        "bronx-final/after-camera.png"
+      ],
+      "sourceHashes": {
+        "js/main.js": {
+          "sha256": "e3eaca8084da0f432c47bc1a869dd6a463658236929a757b1cc81751fa9c34a7",
+          "bytes": 45489
+        },
+        "js/survey-pilot.js": {
+          "sha256": "0b0fa1e29cbd1c119940b8f969542ce24d69b8d81d553e65208f0918e0c72fe6",
+          "bytes": 14598
+        },
+        "js/survey-ground.mjs": {
+          "sha256": "e4e6d4683973df180ce93b3368201185547ce290478dff53428b1a41021b5e81",
+          "bytes": 4601
+        },
+        "js/survey-stream.js": {
+          "sha256": "dfd9dbf10ccbfc6c103392212f0d0cb144df4974e9295435cd83afe1aa80ee46",
+          "bytes": 3400
+        },
+        "js/nyc-survey.mjs": {
+          "sha256": "a9840c9b07962339ddb22f02ec118a586e6b27e14a7751572e72590917d7985a",
+          "bytes": 13746
+        },
+        "js/boroughs.js": {
+          "sha256": "cc78b989b32e24085b6d6b711ccca90a7bdcc71dd94f91447171e456e19f845a",
+          "bytes": 163771
+        },
+        "js/nyc-terrain.mjs": {
+          "sha256": "55e73b1c0aa4c0f4416687860bc31d8fd5bf1f4097090e94b6e8ba74c4dad087",
+          "bytes": 1972
+        },
+        "js/ugn-wgsl-floats.mjs": {
+          "sha256": "39670b37a109123017fabc36f7eaa1726c2378694aa1b3a98d23f69fe515fa36",
+          "bytes": 1042
+        },
+        "vendor/three/build/three.webgpu.js": {
+          "sha256": "c3a858c036622510af733b0aa432e4034108f9d4aaa8e756b4c65d9bb7338b8f",
+          "bytes": 1369577
+        }
+      }
+    },
+    {
+      "name": "flushing-final",
+      "coordinatesWGS84": [
+        -73.83,
+        40.76
+      ],
+      "tiles": 9,
+      "canonicalStreetRecords": 194,
+      "buildingRecords": 0,
+      "geometry": {
+        "meshes": 36,
+        "vertices": 193257,
+        "triangles": 79584
+      },
+      "gpuBackend": "webgpu",
+      "deviceLost": [],
+      "gpuErrors": [],
+      "pageErrors": [],
+      "externalRequests": [],
+      "twoCameraRenderResult": {
+        "rendered": true,
+        "cameraChanged": true,
+        "screenshotsDiffer": true,
+        "beforeSHA256": "c91860c41917a4977341f63b6fc5b0910881eba1eebc0a64e1d3fb4923485b19",
+        "afterSHA256": "b62dedad5b7b8208661c976a0caec09a05a0243fbacbf76e74be5d975332355c",
+        "externalRequests": 0
+      },
+      "cameraBefore": {
+        "x": 11171.685041629837,
+        "y": 661.2719629193208,
+        "z": -6193.774597319605
+      },
+      "cameraAfter": {
+        "x": 10561.685041629837,
+        "y": 241.27196291932074,
+        "z": -6553.774597319605
+      },
+      "captureFiles": [
+        "flushing-final/before.png",
+        "flushing-final/after-camera.png"
+      ],
+      "sourceHashes": {
+        "js/main.js": {
+          "sha256": "e3eaca8084da0f432c47bc1a869dd6a463658236929a757b1cc81751fa9c34a7",
+          "bytes": 45489
+        },
+        "js/survey-pilot.js": {
+          "sha256": "0b0fa1e29cbd1c119940b8f969542ce24d69b8d81d553e65208f0918e0c72fe6",
+          "bytes": 14598
+        },
+        "js/survey-ground.mjs": {
+          "sha256": "e4e6d4683973df180ce93b3368201185547ce290478dff53428b1a41021b5e81",
+          "bytes": 4601
+        },
+        "js/survey-stream.js": {
+          "sha256": "dfd9dbf10ccbfc6c103392212f0d0cb144df4974e9295435cd83afe1aa80ee46",
+          "bytes": 3400
+        },
+        "js/nyc-survey.mjs": {
+          "sha256": "a9840c9b07962339ddb22f02ec118a586e6b27e14a7751572e72590917d7985a",
+          "bytes": 13746
+        },
+        "js/boroughs.js": {
+          "sha256": "cc78b989b32e24085b6d6b711ccca90a7bdcc71dd94f91447171e456e19f845a",
+          "bytes": 163771
+        },
+        "js/nyc-terrain.mjs": {
+          "sha256": "55e73b1c0aa4c0f4416687860bc31d8fd5bf1f4097090e94b6e8ba74c4dad087",
+          "bytes": 1972
+        },
+        "js/ugn-wgsl-floats.mjs": {
+          "sha256": "39670b37a109123017fabc36f7eaa1726c2378694aa1b3a98d23f69fe515fa36",
+          "bytes": 1042
+        },
+        "vendor/three/build/three.webgpu.js": {
+          "sha256": "c3a858c036622510af733b0aa432e4034108f9d4aaa8e756b4c65d9bb7338b8f",
+          "bytes": 1369577
+        }
+      }
+    }
+  ],
+  "visualReview": {
+    "reviewedWithImageViewer": true,
+    "bronx": "Same-camera comparison with bronx-before-conformity shows hillside road gaps due to terrain draw-over removed at the demonstrated locations.",
+    "flushing": "Same-camera comparison with flushing-after-conformity shows the previously observed diagonal missing wedges in foreground and center roads removed at the demonstrated cell boundaries.",
+    "limits": "These observations concern the two rendered nine-cell samples. Intersection styling, other locations and detailed buildings are outside this component acceptance."
+  },
+  "comparisonCaptures": {
+    "bronxBefore": "bronx-before-conformity/after-camera.png",
+    "bronxFinal": "bronx-final/after-camera.png",
+    "flushingBeforeHalo": "flushing-after-conformity/after-camera.png",
+    "flushingFinal": "flushing-final/after-camera.png"
+  },
+  "fullGameSmoke": {
+    "attempts": 1,
+    "boundedSeconds": 38,
+    "ranBeforeFinalRoadOnlyFixes": true,
+    "sameProtectedMainAndEngineAsFinal": true,
+    "finalState": {
+      "ready": "false",
+      "terrain": "true",
+      "position": null,
+      "stage": "Graphics device lost. Open reduced graphics"
+    },
+    "result": "No successful game frame or movement verification. Headless Chromium failed to allocate its WebGPU swapchain backing, followed by device loss.",
+    "nativeErrors": [
+      "Could not find SharedImageBackingFactory with params including WebgpuSwapChainTexture",
+      "CreateSharedImage: could not create backing"
+    ],
+    "externalRequests": [
+      "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Overpass:wght@600;700&display=swap"
+    ],
+    "nativeLog": "smoke-console.log",
+    "events": "full-game-smoke/events.json",
+    "sourceHashes": "full-game-smoke/source-hashes.json"
+  },
+  "finalSourceHashes": {
+    "js/main.js": {
+      "sha256": "e3eaca8084da0f432c47bc1a869dd6a463658236929a757b1cc81751fa9c34a7",
+      "bytes": 45489
+    },
+    "js/survey-pilot.js": {
+      "sha256": "0b0fa1e29cbd1c119940b8f969542ce24d69b8d81d553e65208f0918e0c72fe6",
+      "bytes": 14598
+    },
+    "js/survey-ground.mjs": {
+      "sha256": "e4e6d4683973df180ce93b3368201185547ce290478dff53428b1a41021b5e81",
+      "bytes": 4601
+    },
+    "js/survey-stream.js": {
+      "sha256": "dfd9dbf10ccbfc6c103392212f0d0cb144df4974e9295435cd83afe1aa80ee46",
+      "bytes": 3400
+    },
+    "js/nyc-survey.mjs": {
+      "sha256": "a9840c9b07962339ddb22f02ec118a586e6b27e14a7751572e72590917d7985a",
+      "bytes": 13746
+    },
+    "js/boroughs.js": {
+      "sha256": "cc78b989b32e24085b6d6b711ccca90a7bdcc71dd94f91447171e456e19f845a",
+      "bytes": 163771
+    },
+    "js/nyc-terrain.mjs": {
+      "sha256": "55e73b1c0aa4c0f4416687860bc31d8fd5bf1f4097090e94b6e8ba74c4dad087",
+      "bytes": 1972
+    },
+    "js/ugn-wgsl-floats.mjs": {
+      "sha256": "39670b37a109123017fabc36f7eaa1726c2378694aa1b3a98d23f69fe515fa36",
+      "bytes": 1042
+    },
+    "vendor/three/build/three.webgpu.js": {
+      "sha256": "c3a858c036622510af733b0aa432e4034108f9d4aaa8e756b4c65d9bb7338b8f",
+      "bytes": 1369577
+    },
+    "js/survey-offline.mjs": {
+      "sha256": "74da31aa1fe7b6a3255c8e2887a811bcaddccc80b6bd3ee09c67288884009ba8",
+      "bytes": 8386
+    },
+    "js/survey-tiles/manifest.json": {
+      "sha256": "f665ee5e424290d303e8274df02c7ef98381dfc48c310a15aa1f027f08f75756",
+      "bytes": 3177013
+    }
+  },
+  "localValidation": {
+    "sourceAndBehaviorTests": 308,
+    "completeAssetAssemblyTests": 4,
+    "failures": 0,
+    "skipped": 0,
+    "geographicSourceCheck": "passed",
+    "diffWhitespaceCheck": "passed"
+  }
+}

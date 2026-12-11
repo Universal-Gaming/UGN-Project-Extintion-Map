@@ -27,7 +27,13 @@ export function validateTilePayload(payload, tile) {
       data.sourceCounts.buildings < data.buildings.length || data.sourceCounts.streets < 0) {
     throw failure('Invalid offline source counts');
   }
-  if (!data.buildings.length && !data.streets.length) throw failure('Empty offline tile', 'UNRENDERABLE_TILE');
+  const roadsOnly = data.coverage === 'roads-only';
+  const surfaceStreets = data.surfaceStreets ?? [];
+  if (!Array.isArray(surfaceStreets) || (data.surfaceStreets !== undefined && !roadsOnly)) {
+    throw failure('Invalid offline surface street coverage');
+  }
+  if (roadsOnly && (data.buildings.length || data.sourceCounts.buildings !== 0)) throw failure('Road-only tile cannot claim building coverage');
+  if (!data.buildings.length && !data.streets.length && !surfaceStreets.length) throw failure('Empty offline tile', 'UNRENDERABLE_TILE');
   for (const building of data.buildings) {
     if (!Number.isFinite(building.height) || building.height <= 0 ||
         !Array.isArray(building.polygons) || !building.polygons.length) {
@@ -40,10 +46,19 @@ export function validateTilePayload(payload, tile) {
       }
     }
   }
-  for (const road of data.streets) {
+  const roadSourceIds = new Set();
+  for (const road of [...data.streets, ...surfaceStreets]) {
     if (!Array.isArray(road.points) || road.points.length < 2 || !road.points.every(finitePoint) ||
         !Array.isArray(road.levels) || road.levels.length !== 2) throw failure('Invalid offline road geometry');
+    if (roadsOnly) {
+      if (!Number.isSafeInteger(road.sourceId) || road.sourceId <= 0 || road.roadType !== 1 ||
+          road.levels.some(level => level !== 13) || !Number.isFinite(road.width) || road.width < 2 || road.width > 80) {
+        throw failure('Invalid road-only source identity, grade, or width');
+      }
+      roadSourceIds.add(road.sourceId);
+    }
   }
+  if (roadsOnly && roadSourceIds.size > data.sourceCounts.streets) throw failure('Invalid road-only source count');
   for (const key of ['missingHeightFootprints', 'missingHeightRecords']) {
     if (data[key] === undefined) continue;
     if (!Array.isArray(data[key])) throw failure('Invalid offline missing-height records');

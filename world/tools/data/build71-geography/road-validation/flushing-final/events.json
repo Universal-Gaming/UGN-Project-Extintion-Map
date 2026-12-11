@@ -1,0 +1,1357 @@
+[
+  {
+    "ms": 102,
+    "type": "environment",
+    "value": {
+      "browser": "158.0.8127.0",
+      "mode": "component",
+      "root": "/workspace/scratch/1f2768ea7c29/build71-road-preview/world",
+      "renderer": "Pinned Three WebGPU / headless Chromium SwiftShader",
+      "scope": "Production road component with GPU render-target readback; not full gameplay"
+    }
+  },
+  {
+    "ms": 122,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": null
+    }
+  },
+  {
+    "ms": 1187,
+    "type": "component-before",
+    "value": {
+      "tiles": [
+        {
+          "id": "grid-109-89",
+          "bounds": [
+            -73.834,
+            40.757,
+            -73.83,
+            40.76
+          ],
+          "coverage": "roads-only",
+          "streets": 25,
+          "sourceIds": [
+            4545,
+            4834,
+            13750,
+            14721,
+            17571,
+            19709,
+            28717,
+            31626,
+            36389,
+            43368,
+            49616,
+            50371,
+            54640,
+            54991,
+            61970,
+            70140,
+            73813,
+            76302,
+            80210,
+            81349,
+            86140,
+            92312,
+            92465,
+            102444,
+            105944
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-109-90",
+          "bounds": [
+            -73.834,
+            40.76,
+            -73.83,
+            40.763
+          ],
+          "coverage": "roads-only",
+          "streets": 37,
+          "sourceIds": [
+            3241,
+            4332,
+            4923,
+            8699,
+            14076,
+            18307,
+            18506,
+            25604,
+            29818,
+            34482,
+            39231,
+            44662,
+            49616,
+            59876,
+            60514,
+            61479,
+            62906,
+            63240,
+            66567,
+            69125,
+            80210,
+            81553,
+            85186,
+            91044,
+            92361,
+            92643,
+            94826,
+            97920,
+            102542,
+            103480,
+            103706,
+            103858,
+            105944,
+            112574,
+            113953,
+            115676,
+            118507
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-109-91",
+          "bounds": [
+            -73.834,
+            40.763,
+            -73.83,
+            40.766
+          ],
+          "coverage": "roads-only",
+          "streets": 24,
+          "sourceIds": [
+            3159,
+            4189,
+            13241,
+            13781,
+            24520,
+            27152,
+            30352,
+            36044,
+            39029,
+            39231,
+            48303,
+            53170,
+            56269,
+            60813,
+            61474,
+            66567,
+            71376,
+            86307,
+            87842,
+            92643,
+            92806,
+            103706,
+            106950,
+            116047
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-110-89",
+          "bounds": [
+            -73.83,
+            40.757,
+            -73.826,
+            40.76
+          ],
+          "coverage": "roads-only",
+          "streets": 19,
+          "sourceIds": [
+            11360,
+            17571,
+            21225,
+            30611,
+            31626,
+            35147,
+            35637,
+            44164,
+            55891,
+            56192,
+            60784,
+            64683,
+            73748,
+            73813,
+            77994,
+            81118,
+            86140,
+            92312,
+            100880
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-110-90",
+          "bounds": [
+            -73.83,
+            40.76,
+            -73.826,
+            40.763
+          ],
+          "coverage": "roads-only",
+          "streets": 19,
+          "sourceIds": [
+            12772,
+            18285,
+            27443,
+            35463,
+            38708,
+            44199,
+            44662,
+            52177,
+            55691,
+            62681,
+            81118,
+            81733,
+            88519,
+            91044,
+            92312,
+            103345,
+            103480,
+            109992,
+            112638
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-110-91",
+          "bounds": [
+            -73.83,
+            40.763,
+            -73.826,
+            40.766
+          ],
+          "coverage": "roads-only",
+          "streets": 20,
+          "sourceIds": [
+            1020,
+            3159,
+            23068,
+            24520,
+            25688,
+            39328,
+            45814,
+            48303,
+            57062,
+            63484,
+            66623,
+            71376,
+            85591,
+            88519,
+            91677,
+            98894,
+            101467,
+            108076,
+            110418,
+            110703
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-111-89",
+          "bounds": [
+            -73.826,
+            40.757,
+            -73.822,
+            40.76
+          ],
+          "coverage": "roads-only",
+          "streets": 21,
+          "sourceIds": [
+            5637,
+            6527,
+            6697,
+            10436,
+            17258,
+            21225,
+            23317,
+            30611,
+            31617,
+            33267,
+            35637,
+            37258,
+            60784,
+            64967,
+            69711,
+            70179,
+            82240,
+            94374,
+            96368,
+            103850,
+            116505
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-111-90",
+          "bounds": [
+            -73.826,
+            40.76,
+            -73.822,
+            40.763
+          ],
+          "coverage": "roads-only",
+          "streets": 16,
+          "sourceIds": [
+            11587,
+            26678,
+            44199,
+            47055,
+            50737,
+            52177,
+            62681,
+            70179,
+            75809,
+            76623,
+            87898,
+            88084,
+            94374,
+            100790,
+            106255,
+            108345
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-111-91",
+          "bounds": [
+            -73.826,
+            40.763,
+            -73.822,
+            40.766
+          ],
+          "coverage": "roads-only",
+          "streets": 13,
+          "sourceIds": [
+            1020,
+            21155,
+            23508,
+            33340,
+            34239,
+            39328,
+            47055,
+            50737,
+            61368,
+            90185,
+            100003,
+            104112,
+            110418
+          ],
+          "buildings": 0
+        }
+      ],
+      "requested": [
+        -73.83,
+        40.76
+      ],
+      "center": {
+        "x": 10791.685041629837,
+        "z": -6813.774597319605
+      },
+      "ground": 11.271962919320744,
+      "frame": 1,
+      "camera": {
+        "x": 11171.685041629837,
+        "y": 661.2719629193208,
+        "z": -6193.774597319605
+      },
+      "geometryStats": {
+        "meshes": 36,
+        "vertices": 193257,
+        "triangles": 79584
+      },
+      "pixelSamples": 51,
+      "gpu": {
+        "backend": "webgpu",
+        "lost": [],
+        "errors": []
+      },
+      "meshNames": [
+        {
+          "bounds": [
+            -73.834,
+            40.757,
+            -73.83,
+            40.76
+          ],
+          "center": [
+            -73.83200000000001,
+            40.7585
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-109-89",
+            "sha256": "d5148ca0e16c96c2cd0db1df14ccbf46a2407e9041f5966cbc6c7fd771bc9661",
+            "bytes": 1622,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 26,
+          "canonicalStreetRecords": 25,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 3205
+        },
+        {
+          "bounds": [
+            -73.834,
+            40.76,
+            -73.83,
+            40.763
+          ],
+          "center": [
+            -73.83200000000001,
+            40.7615
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-109-90",
+            "sha256": "c60e009210b992eadcbee7ba5a5a59f68d0d832880b3fa8627494cd0335c6648",
+            "bytes": 1818,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 37,
+          "canonicalStreetRecords": 37,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 4305
+        },
+        {
+          "bounds": [
+            -73.834,
+            40.763,
+            -73.83,
+            40.766
+          ],
+          "center": [
+            -73.83200000000001,
+            40.7645
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-109-91",
+            "sha256": "7de5a3cdbbf3ebf76882a728c3b1e503aecc13379b287a629197fa29ffdd23b9",
+            "bytes": 1529,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 27,
+          "canonicalStreetRecords": 24,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 3956
+        },
+        {
+          "bounds": [
+            -73.83,
+            40.757,
+            -73.826,
+            40.76
+          ],
+          "center": [
+            -73.828,
+            40.7585
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-110-89",
+            "sha256": "b7fd806a3076d7c79d6bb8216a0bae9e05ef0a7d7affa908ce63a0e1c11bbbb2",
+            "bytes": 1367,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 20,
+          "canonicalStreetRecords": 19,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 3798
+        },
+        {
+          "bounds": [
+            -73.83,
+            40.76,
+            -73.826,
+            40.763
+          ],
+          "center": [
+            -73.828,
+            40.7615
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-110-90",
+            "sha256": "3a006b9754c179d19c76299a82d2c558e9cad12de9ceb8d07ad50a47e0da2f0a",
+            "bytes": 1150,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 19,
+          "canonicalStreetRecords": 19,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 3658
+        },
+        {
+          "bounds": [
+            -73.83,
+            40.763,
+            -73.826,
+            40.766
+          ],
+          "center": [
+            -73.828,
+            40.7645
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-110-91",
+            "sha256": "af4b23c79d8f37ca93058b4b92c22a4d747993562c71bcae9792f0a63e953fa7",
+            "bytes": 1342,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 21,
+          "canonicalStreetRecords": 20,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 4121
+        },
+        {
+          "bounds": [
+            -73.826,
+            40.757,
+            -73.822,
+            40.76
+          ],
+          "center": [
+            -73.824,
+            40.7585
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-111-89",
+            "sha256": "d1889732b27814967730e23e0a35002a6fc2506d61a7d3cdb29c4f24df2d9a24",
+            "bytes": 1289,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 21,
+          "canonicalStreetRecords": 21,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 3654
+        },
+        {
+          "bounds": [
+            -73.826,
+            40.76,
+            -73.822,
+            40.763
+          ],
+          "center": [
+            -73.824,
+            40.7615
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-111-90",
+            "sha256": "80216c3dcba4d0181fae665f3842b82d0a3866eb86cc0745d576c1668c23250f",
+            "bytes": 1157,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 16,
+          "canonicalStreetRecords": 16,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 3208
+        },
+        {
+          "bounds": [
+            -73.826,
+            40.763,
+            -73.822,
+            40.766
+          ],
+          "center": [
+            -73.824,
+            40.7645
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-111-91",
+            "sha256": "87d8d623ad5958d27c3dcb57ea4fb3258e5b32da1352ae2d4da9319782a61ec8",
+            "bytes": 1055,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 15,
+          "canonicalStreetRecords": 13,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 3473
+        }
+      ]
+    }
+  },
+  {
+    "ms": 1636,
+    "type": "component-after",
+    "value": {
+      "tiles": [
+        {
+          "id": "grid-109-89",
+          "bounds": [
+            -73.834,
+            40.757,
+            -73.83,
+            40.76
+          ],
+          "coverage": "roads-only",
+          "streets": 25,
+          "sourceIds": [
+            4545,
+            4834,
+            13750,
+            14721,
+            17571,
+            19709,
+            28717,
+            31626,
+            36389,
+            43368,
+            49616,
+            50371,
+            54640,
+            54991,
+            61970,
+            70140,
+            73813,
+            76302,
+            80210,
+            81349,
+            86140,
+            92312,
+            92465,
+            102444,
+            105944
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-109-90",
+          "bounds": [
+            -73.834,
+            40.76,
+            -73.83,
+            40.763
+          ],
+          "coverage": "roads-only",
+          "streets": 37,
+          "sourceIds": [
+            3241,
+            4332,
+            4923,
+            8699,
+            14076,
+            18307,
+            18506,
+            25604,
+            29818,
+            34482,
+            39231,
+            44662,
+            49616,
+            59876,
+            60514,
+            61479,
+            62906,
+            63240,
+            66567,
+            69125,
+            80210,
+            81553,
+            85186,
+            91044,
+            92361,
+            92643,
+            94826,
+            97920,
+            102542,
+            103480,
+            103706,
+            103858,
+            105944,
+            112574,
+            113953,
+            115676,
+            118507
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-109-91",
+          "bounds": [
+            -73.834,
+            40.763,
+            -73.83,
+            40.766
+          ],
+          "coverage": "roads-only",
+          "streets": 24,
+          "sourceIds": [
+            3159,
+            4189,
+            13241,
+            13781,
+            24520,
+            27152,
+            30352,
+            36044,
+            39029,
+            39231,
+            48303,
+            53170,
+            56269,
+            60813,
+            61474,
+            66567,
+            71376,
+            86307,
+            87842,
+            92643,
+            92806,
+            103706,
+            106950,
+            116047
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-110-89",
+          "bounds": [
+            -73.83,
+            40.757,
+            -73.826,
+            40.76
+          ],
+          "coverage": "roads-only",
+          "streets": 19,
+          "sourceIds": [
+            11360,
+            17571,
+            21225,
+            30611,
+            31626,
+            35147,
+            35637,
+            44164,
+            55891,
+            56192,
+            60784,
+            64683,
+            73748,
+            73813,
+            77994,
+            81118,
+            86140,
+            92312,
+            100880
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-110-90",
+          "bounds": [
+            -73.83,
+            40.76,
+            -73.826,
+            40.763
+          ],
+          "coverage": "roads-only",
+          "streets": 19,
+          "sourceIds": [
+            12772,
+            18285,
+            27443,
+            35463,
+            38708,
+            44199,
+            44662,
+            52177,
+            55691,
+            62681,
+            81118,
+            81733,
+            88519,
+            91044,
+            92312,
+            103345,
+            103480,
+            109992,
+            112638
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-110-91",
+          "bounds": [
+            -73.83,
+            40.763,
+            -73.826,
+            40.766
+          ],
+          "coverage": "roads-only",
+          "streets": 20,
+          "sourceIds": [
+            1020,
+            3159,
+            23068,
+            24520,
+            25688,
+            39328,
+            45814,
+            48303,
+            57062,
+            63484,
+            66623,
+            71376,
+            85591,
+            88519,
+            91677,
+            98894,
+            101467,
+            108076,
+            110418,
+            110703
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-111-89",
+          "bounds": [
+            -73.826,
+            40.757,
+            -73.822,
+            40.76
+          ],
+          "coverage": "roads-only",
+          "streets": 21,
+          "sourceIds": [
+            5637,
+            6527,
+            6697,
+            10436,
+            17258,
+            21225,
+            23317,
+            30611,
+            31617,
+            33267,
+            35637,
+            37258,
+            60784,
+            64967,
+            69711,
+            70179,
+            82240,
+            94374,
+            96368,
+            103850,
+            116505
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-111-90",
+          "bounds": [
+            -73.826,
+            40.76,
+            -73.822,
+            40.763
+          ],
+          "coverage": "roads-only",
+          "streets": 16,
+          "sourceIds": [
+            11587,
+            26678,
+            44199,
+            47055,
+            50737,
+            52177,
+            62681,
+            70179,
+            75809,
+            76623,
+            87898,
+            88084,
+            94374,
+            100790,
+            106255,
+            108345
+          ],
+          "buildings": 0
+        },
+        {
+          "id": "grid-111-91",
+          "bounds": [
+            -73.826,
+            40.763,
+            -73.822,
+            40.766
+          ],
+          "coverage": "roads-only",
+          "streets": 13,
+          "sourceIds": [
+            1020,
+            21155,
+            23508,
+            33340,
+            34239,
+            39328,
+            47055,
+            50737,
+            61368,
+            90185,
+            100003,
+            104112,
+            110418
+          ],
+          "buildings": 0
+        }
+      ],
+      "requested": [
+        -73.83,
+        40.76
+      ],
+      "center": {
+        "x": 10791.685041629837,
+        "z": -6813.774597319605
+      },
+      "ground": 11.271962919320744,
+      "frame": 2,
+      "camera": {
+        "x": 10561.685041629837,
+        "y": 241.27196291932074,
+        "z": -6553.774597319605
+      },
+      "geometryStats": {
+        "meshes": 36,
+        "vertices": 193257,
+        "triangles": 79584
+      },
+      "pixelSamples": 83,
+      "gpu": {
+        "backend": "webgpu",
+        "lost": [],
+        "errors": []
+      },
+      "meshNames": [
+        {
+          "bounds": [
+            -73.834,
+            40.757,
+            -73.83,
+            40.76
+          ],
+          "center": [
+            -73.83200000000001,
+            40.7585
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-109-89",
+            "sha256": "d5148ca0e16c96c2cd0db1df14ccbf46a2407e9041f5966cbc6c7fd771bc9661",
+            "bytes": 1622,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 26,
+          "canonicalStreetRecords": 25,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 3205
+        },
+        {
+          "bounds": [
+            -73.834,
+            40.76,
+            -73.83,
+            40.763
+          ],
+          "center": [
+            -73.83200000000001,
+            40.7615
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-109-90",
+            "sha256": "c60e009210b992eadcbee7ba5a5a59f68d0d832880b3fa8627494cd0335c6648",
+            "bytes": 1818,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 37,
+          "canonicalStreetRecords": 37,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 4305
+        },
+        {
+          "bounds": [
+            -73.834,
+            40.763,
+            -73.83,
+            40.766
+          ],
+          "center": [
+            -73.83200000000001,
+            40.7645
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-109-91",
+            "sha256": "7de5a3cdbbf3ebf76882a728c3b1e503aecc13379b287a629197fa29ffdd23b9",
+            "bytes": 1529,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 27,
+          "canonicalStreetRecords": 24,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 3956
+        },
+        {
+          "bounds": [
+            -73.83,
+            40.757,
+            -73.826,
+            40.76
+          ],
+          "center": [
+            -73.828,
+            40.7585
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-110-89",
+            "sha256": "b7fd806a3076d7c79d6bb8216a0bae9e05ef0a7d7affa908ce63a0e1c11bbbb2",
+            "bytes": 1367,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 20,
+          "canonicalStreetRecords": 19,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 3798
+        },
+        {
+          "bounds": [
+            -73.83,
+            40.76,
+            -73.826,
+            40.763
+          ],
+          "center": [
+            -73.828,
+            40.7615
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-110-90",
+            "sha256": "3a006b9754c179d19c76299a82d2c558e9cad12de9ceb8d07ad50a47e0da2f0a",
+            "bytes": 1150,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 19,
+          "canonicalStreetRecords": 19,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 3658
+        },
+        {
+          "bounds": [
+            -73.83,
+            40.763,
+            -73.826,
+            40.766
+          ],
+          "center": [
+            -73.828,
+            40.7645
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-110-91",
+            "sha256": "af4b23c79d8f37ca93058b4b92c22a4d747993562c71bcae9792f0a63e953fa7",
+            "bytes": 1342,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 21,
+          "canonicalStreetRecords": 20,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 4121
+        },
+        {
+          "bounds": [
+            -73.826,
+            40.757,
+            -73.822,
+            40.76
+          ],
+          "center": [
+            -73.824,
+            40.7585
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-111-89",
+            "sha256": "d1889732b27814967730e23e0a35002a6fc2506d61a7d3cdb29c4f24df2d9a24",
+            "bytes": 1289,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 21,
+          "canonicalStreetRecords": 21,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 3654
+        },
+        {
+          "bounds": [
+            -73.826,
+            40.76,
+            -73.822,
+            40.763
+          ],
+          "center": [
+            -73.824,
+            40.7615
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-111-90",
+            "sha256": "80216c3dcba4d0181fae665f3842b82d0a3866eb86cc0745d576c1668c23250f",
+            "bytes": 1157,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 16,
+          "canonicalStreetRecords": 16,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 3208
+        },
+        {
+          "bounds": [
+            -73.826,
+            40.763,
+            -73.822,
+            40.766
+          ],
+          "center": [
+            -73.824,
+            40.7645
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-111-91",
+            "sha256": "87d8d623ad5958d27c3dcb57ea4fb3258e5b32da1352ae2d4da9319782a61ec8",
+            "bytes": 1055,
+            "scope": "Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 0,
+          "streets": 15,
+          "canonicalStreetRecords": 13,
+          "coverage": "roads-only",
+          "buildingCoverageComplete": false,
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 0,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "roadTriangles": 3473
+        }
+      ]
+    }
+  },
+  {
+    "ms": 1690,
+    "type": "component-result",
+    "value": {
+      "rendered": true,
+      "cameraChanged": true,
+      "screenshotsDiffer": true,
+      "beforeSHA256": "c91860c41917a4977341f63b6fc5b0910881eba1eebc0a64e1d3fb4923485b19",
+      "afterSHA256": "b62dedad5b7b8208661c976a0caec09a05a0243fbacbf76e74be5d975332355c",
+      "externalRequests": 0
+    }
+  }
+]
