@@ -65,7 +65,7 @@ jobs:
           NODE
       - name: Install headless Chromium browser
         run: |
-          npm install --no-save --no-package-lock playwright@1.58.2
+          npm install --no-save --no-package-lock playwright@1.58.2 pngjs@7.0.0
           npx playwright install --with-deps chromium
       - name: Browser load test of isolated V2 explorer
         run: |
@@ -96,6 +96,14 @@ jobs:
           await (await import('node:fs/promises')).writeFile('v2-browser-after-input.png',Buffer.from(after));
           if(after.byteLength<10000)throw Error('Post-input screenshot unexpectedly small');
           console.log('V2_VISUAL_CAPTURE',JSON.stringify({beforeBytes:screenshot.byteLength,afterBytes:after.byteLength,canvasCount:result.canvasCount}));
+          const {PNG}=await import('pngjs');
+          const first=PNG.sync.read(Buffer.from(screenshot));
+          const second=PNG.sync.read(Buffer.from(after));
+          const sample=(png)=>{let nonBlack=0;for(let i=0;i<png.data.length;i+=4){if(png.data[i]>12||png.data[i+1]>12||png.data[i+2]>12)nonBlack++;}return {nonBlack,total:png.width*png.height};};
+          const beforePixels=sample(first),afterPixels=sample(second);
+          console.log('V2_PIXEL_CHECK',JSON.stringify({beforePixels,afterPixels}));
+          if(beforePixels.nonBlack<beforePixels.total*0.01)throw Error('Black rendering canvas: NYC geometry not visible');
+          if(Buffer.from(screenshot).equals(Buffer.from(after)))throw Error('Camera input produced identical canvas frames');
           await browser.close();
           if(result.status!==200||!result.title)throw Error('Explorer entrypoint failed');
           if(errors.length)throw Error('Browser runtime errors: '+errors.join('; ').slice(0,1000));
