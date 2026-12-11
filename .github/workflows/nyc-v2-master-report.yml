@@ -1,14 +1,16 @@
 name: NYC V2 master GIS report
 on:
-  workflow_run:
-    workflows: ['NYC V2 four-borough GIS reference batches']
-    types: [completed]
+  push:
+    branches: [development/nyc-geography-v2]
+    paths:
+      - '.github/workflows/nyc-v2-master-report.yml'
+      - 'world/tools/nyc-v2-master-report.mjs'
+  workflow_dispatch:
 permissions:
   actions: read
   contents: read
 jobs:
   reconcile:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'development/nyc-geography-v2'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +21,7 @@ jobs:
           node-version: '22'
       - uses: actions/download-artifact@v4
         with:
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: 48761880295
           github-token: ${{ secrets.GITHUB_TOKEN }}
           pattern: nyc-v2-*
           path: nyc-v2-artifacts
