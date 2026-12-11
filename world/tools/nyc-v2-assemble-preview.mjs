@@ -18,7 +18,7 @@ for(const borough of names){
   const json=gunzipSync(bytes);
   if(json.length!==meta.decodedBytes)throw Error('Decoded size mismatch '+id);
   const payload=JSON.parse(json.toString());
-  validateTilePayload(payload,{id,bounds:meta.bounds});
+  validateTilePayload(payload,{id,bounds:meta.bounds,center:payload.raw.center});
   combined.tiles[id]=meta;await copyFile(join(dir,meta.file),join(out,meta.file));
  }
  for(const id of m.emptyTiles||[])combined.emptyTiles.push(id);
