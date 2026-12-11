@@ -11,9 +11,16 @@ async function dependencies(){
   const roots=[process.env.BUILD71_THREE_ROOT,resolve(__dirname,'../../.preview-dependencies/three'),resolve(__dirname,'../../../three-pinned')].filter(Boolean);
   const root=roots.find(root=>existsSync(join(root,'build/three.webgpu.js')));
   assert.ok(root,'the pinned preview Three checkout is required');
+  const engineURL=pathToFileURL(join(root,'build/three.webgpu.js')).href;
+  const utilitySource=readFileSync(join(root,'examples/jsm/utils/BufferGeometryUtils.js'),'utf8');
+  // CI checks out the pinned engine files without a package installation. Bind
+  // the utility's sole bare import exactly as the browser import map does;
+  // execute its actual implementation unchanged in every other respect.
+  assert.equal((utilitySource.match(/from 'three';/g)||[]).length,1,'one pinned utility engine import');
+  const utilityModule=utilitySource.replace("from 'three';",'from '+JSON.stringify(engineURL)+';');
   const [THREE,utils,geo,ground,types]=await Promise.all([
-   import(pathToFileURL(join(root,'build/three.webgpu.js'))),
-   import(pathToFileURL(join(root,'examples/jsm/utils/BufferGeometryUtils.js'))),
+   import(engineURL),
+   import('data:text/javascript;base64,'+Buffer.from(utilityModule).toString('base64')),
    import('../js/nyc-survey.mjs'),import('../js/survey-ground.mjs'),import('../js/nyc-street-types.mjs')
   ]);return {THREE,utils,geo,ground,types};
  })();return pending;

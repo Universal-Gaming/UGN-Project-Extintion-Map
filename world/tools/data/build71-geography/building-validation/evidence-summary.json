@@ -262,6 +262,11 @@
       "sha256": "7b6855b511e8b62d79e94097dbd23641acea7af786d136906ae8439dabb40581"
     },
     {
+      "path": "clean-engine-tests.log",
+      "bytes": 853,
+      "sha256": "b9f2f1d6b4109259e23ec79ca5a82fc1ca4b971aaa681a2246ca69b869bd7cd6"
+    },
+    {
       "path": "elmhurst-live-buildings/events.json",
       "bytes": 1702,
       "sha256": "94e051d6b68a27680e639bfb865d9984e2f2d8c3add14366d46c2d172e1108f4"
@@ -331,5 +336,14 @@
       "bytes": 32982,
       "sha256": "3eca81f5cb80ceed326db0276a41a801ba7f1a685d8e2a2642aa3ed663d285db"
     }
-  ]
+  ],
+  "cleanEngineTestHarness": {
+    "initialCIRun": 48796936812,
+    "failure": "The sparse CI engine checkout has no package.json; a bare Three import in the new renderer test utility could not resolve.",
+    "correction": "Only the utility module specifier in the test harness is bound to the exact pinned engine URL; the actual mergeGeometries implementation and production source remain unchanged.",
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "clean-engine-tests.log"
+  }
 }

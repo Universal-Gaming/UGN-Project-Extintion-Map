@@ -189,5 +189,8 @@ passes **340 source tests and four assembly tests**. The assembly test reads all
 6,751 packaged cells through the production integrity-checking reader and checks
 deterministic reassembly, ownership, source counts, original geometry, and runtime
 anchors. Additional inspection results are retained in `building-validation/`.
+The renderer tests load the exact pinned geometry utility with an explicit engine
+module URL, matching the browser import map. They also pass against the sparse CI
+engine checkout without relying on a package manifest or installed `three` package.
 These checks and the offscreen WebGPU component views do not establish phone FPS
 or full-gameplay performance. Full-city architectural detail remains unfinished.

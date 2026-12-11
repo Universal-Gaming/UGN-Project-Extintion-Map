@@ -1,0 +1,14 @@
+✔ background measured buildings attach transactionally without changing paved terrain or creating signal requests (225.485032ms)
+✔ failed building geometry, wrong owner, and placeholder heights preserve the already attached roads and metadata (59.680006ms)
+✔ surveyed cells with no street records can render measured buildings and retain unknown-height courtyard boundaries (36.592103ms)
+✔ a confirmed empty building result is final for the cell and retirement restores scenery and disposes new resources once (73.006878ms)
+✔ enriched volume and window buffers are released once, with detailing bounded across a dense cell (134.355253ms)
+✔ a building-only tile with no supported land leaves generic scenery intact (4.72652ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 673.020406
