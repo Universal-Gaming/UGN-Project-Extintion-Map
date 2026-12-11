@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/nyc-v2-preview.yml'
       - 'world/tools/nyc-v2-assemble-preview.mjs'
+      - 'world/js/**'
+      - 'world/tests/**'
   workflow_dispatch:
 permissions:
   actions: read
@@ -74,39 +76,42 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           node --input-type=module <<'NODE'
           import {chromium} from 'playwright';
+          import {PNG} from 'pngjs';
           const browser=await chromium.launch({headless:true,args:['--enable-unsafe-webgpu','--use-angle=swiftshader','--disable-dev-shm-usage']});
           const page=await browser.newPage({viewport:{width:1280,height:720}});
           const errors=[];
           page.on('pageerror',e=>errors.push(e.message));
-          const response=await page.goto('http://127.0.0.1:8765/world/index.html',{waitUntil:'domcontentloaded',timeout:60000});
-          await page.waitForTimeout(4000);
-          const result={status:response?.status(),title:await page.title(),canvasCount:await page.locator('canvas').count(),errors};
-          console.log('V2_BROWSER_LOAD',JSON.stringify(result));
-          if(result.canvasCount<1)throw Error('No rendering canvas present');
-          const screenshot=await page.evaluate(async()=>{const canvas=document.querySelector('canvas');if(!canvas)throw Error('Canvas missing');return Array.from(new Uint8Array(await new Promise((resolve,reject)=>canvas.toBlob(b=>b?b.arrayBuffer().then(resolve,reject):reject(Error('Canvas export failed')),'image/png'))));});
-          await (await import('node:fs/promises')).writeFile('v2-browser-screenshot.png',Buffer.from(screenshot));
-          if(screenshot.byteLength<10000)throw Error('Screenshot unexpectedly small');
-          await page.mouse.move(640,360);
-          await page.mouse.down();
-          await page.mouse.move(720,390,{steps:8});
-          await page.mouse.up();
-          await page.keyboard.press('ArrowUp');
-          await page.waitForTimeout(1500);
-          const after=await page.evaluate(async()=>{const canvas=document.querySelector('canvas');if(!canvas)throw Error('Canvas missing');return Array.from(new Uint8Array(await new Promise((resolve,reject)=>canvas.toBlob(b=>b?b.arrayBuffer().then(resolve,reject):reject(Error('Canvas export failed')),'image/png'))));});
-          await (await import('node:fs/promises')).writeFile('v2-browser-after-input.png',Buffer.from(after));
-          if(after.byteLength<10000)throw Error('Post-input screenshot unexpectedly small');
-          console.log('V2_VISUAL_CAPTURE',JSON.stringify({beforeBytes:screenshot.byteLength,afterBytes:after.byteLength,canvasCount:result.canvasCount}));
-          const {PNG}=await import('pngjs');
-          const first=PNG.sync.read(Buffer.from(screenshot));
-          const second=PNG.sync.read(Buffer.from(after));
-          const sample=(png)=>{let nonBlack=0;for(let i=0;i<png.data.length;i+=4){if(png.data[i]>12||png.data[i+1]>12||png.data[i+2]>12)nonBlack++;}return {nonBlack,total:png.width*png.height};};
-          const beforePixels=sample(first),afterPixels=sample(second);
-          console.log('V2_PIXEL_CHECK',JSON.stringify({beforePixels,afterPixels}));
-          if(beforePixels.nonBlack<beforePixels.total*0.01)throw Error('Black rendering canvas: NYC geometry not visible');
-          if(Buffer.from(screenshot).equals(Buffer.from(after)))throw Error('Camera input produced identical canvas frames');
-          await browser.close();
-          if(result.status!==200||!result.title)throw Error('Explorer entrypoint failed');
-          if(errors.length)throw Error('Browser runtime errors: '+errors.join('; ').slice(0,1000));
+          page.on('console',m=>{if(['error','warning'].includes(m.type()))console.log('BROWSER',m.type(),m.text().slice(0,1000));});
+          const viewport=page.locator('#canvas-container canvas');
+          try {
+            const response=await page.goto('http://127.0.0.1:8765/world/index.html?survey=queens&diagnostics=1',{waitUntil:'domcontentloaded',timeout:60000});
+            if(response?.status()!==200)throw Error('Explorer entrypoint failed');
+            await page.waitForFunction(()=>document.documentElement.dataset.ugnWorldReady==='true'||document.documentElement.dataset.ugnStartupFailure,{},{timeout:240000});
+            const failure=await page.evaluate(()=>document.documentElement.dataset.ugnStartupFailure);
+            if(failure)throw Error('Renderer startup failed: '+failure);
+            await viewport.waitFor({state:'visible',timeout:60000});
+            await page.waitForFunction(()=>{try{return JSON.parse(document.documentElement.dataset.ugnPerformance||'{}').stream?.offlineTiles>0;}catch{return false;}},{},{timeout:240000});
+            const metrics=await page.evaluate(()=>JSON.parse(document.documentElement.dataset.ugnPerformance));
+            console.log('V2_OFFLINE_RENDER',JSON.stringify(metrics));
+            const first=await viewport.screenshot({path:'v2-browser-screenshot.png',timeout:120000});
+            const before=await page.evaluate(()=>document.documentElement.dataset.ugnPosition);
+            await page.keyboard.down('ArrowUp');
+            await page.waitForTimeout(2000);
+            await page.keyboard.up('ArrowUp');
+            const second=await viewport.screenshot({path:'v2-browser-after-input.png',timeout:120000});
+            const after=await page.evaluate(()=>document.documentElement.dataset.ugnPosition);
+            const sample=buffer=>{const p=PNG.sync.read(buffer);let nonBlack=0;const colors=new Set();for(let i=0;i<p.data.length;i+=4){const [r,g,b]=p.data.subarray(i,i+3);if(r>12||g>12||b>12)nonBlack++;colors.add((r>>4)*256+(g>>4)*16+(b>>4));}return {nonBlack,total:p.width*p.height,colors:colors.size};};
+            const a=sample(first),b=sample(second);
+            console.log('V2_PIXEL_CHECK',JSON.stringify({before:a,after:b,positionBefore:before,positionAfter:after}));
+            if([a,b].some(p=>p.nonBlack<p.total*.01||p.colors<16))throw Error('Black or nearly uniform viewport');
+            if(first.equals(second))throw Error('Input produced identical viewport frames');
+            if(errors.length)throw Error('Browser runtime errors: '+errors.join('; ').slice(0,1000));
+          } finally {
+            console.log('V2_FINAL_STATE',JSON.stringify(await page.evaluate(()=>({...document.documentElement.dataset})).catch(()=>({}))));
+            if(await viewport.count())await viewport.screenshot({path:'v2-browser-diagnostic.png',timeout:30000}).catch(()=>{});
+            else await page.screenshot({path:'v2-browser-diagnostic.png',timeout:30000}).catch(()=>{});
+            await browser.close();
+          }
           NODE
       - name: Upload browser screenshot
         if: always()
@@ -116,6 +121,7 @@ jobs:
           path: |
             v2-browser-screenshot.png
             v2-browser-after-input.png
+            v2-browser-diagnostic.png
           if-no-files-found: error
       - name: Upload preview bundle without production deployment
         uses: actions/upload-artifact@v4
