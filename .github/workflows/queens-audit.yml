@@ -1,0 +1,25 @@
+name: Queens geographic coverage audit
+on:
+  push:
+    branches: [development/queens-geography-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  queens-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate Queens GIS tile grid and geographic round trips
+        run: node world/tools/ugn-queens-coverage-audit.mjs
+      - name: Publish audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: queens-geography-audit
+          path: queens-audit.json
+          if-no-files-found: warn
