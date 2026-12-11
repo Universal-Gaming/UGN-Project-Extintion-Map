@@ -39,7 +39,7 @@ for(const [i,tile] of candidates.entries()){
  const sha256=createHash('sha256').update(compressed).digest('hex');
  const file=tile.id+'-'+sha256.slice(0,16)+'.json.gz';
  await writeFile(join(out,file),compressed);
- tiles[tile.id]={file,sha256,bytes:compressed.length,decodedBytes:json.length,bounds:tile.bounds,sourceCounts:raw.sourceCounts,renderableBuildings:owned.buildings.length,streetLines:owned.streets.length,missingHeights:raw.missingHeights};
+ tiles[tile.id]={file,sha256,bytes:compressed.length,decodedBytes:json.length,bounds:tile.bounds,sourceCounts:raw.sourceCounts,renderableBuildings:owned.buildings.length,streetLines:owned.streets.length,missingHeights:raw.missingHeights,missingHeightRecords:raw.missingHeightRecords||[]};
 }
 const report={version:TILE_FORMAT,scope:'Queens pilot 3x3 grid ONLY; not complete Queens, not a gameplay build',center:center.id,requestedTiles:candidates.length,generatedTiles:Object.keys(tiles).length,emptyTiles:empty,unrenderableTiles:unrenderable,failures,tiles};
 await writeFile(join(out,'manifest.json'),JSON.stringify(report,null,2));
