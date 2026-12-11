@@ -1,0 +1,39 @@
+name: NYC V2 four-borough GIS reference batches
+on:
+  push:
+    branches: [development/nyc-geography-v2]
+    paths:
+      - 'world/tools/nyc-v2-borough-batch.mjs'
+      - '.github/workflows/nyc-v2-boroughs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        borough: [queens, brooklyn, bronx, staten]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate generator
+        run: node --check world/tools/nyc-v2-borough-batch.mjs
+      - name: Generate Manhattan-aligned borough reference batch
+        timeout-minutes: 32
+        run: node world/tools/nyc-v2-borough-batch.mjs ${{ matrix.borough }} nyc-v2-${{ matrix.borough }}
+      - name: Validate GIS payloads
+        run: node world/tools/ugn-queens-validate-gis.mjs nyc-v2-${{ matrix.borough }}
+      - name: Upload report and tiles
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nyc-v2-${{ matrix.borough }}
+          path: nyc-v2-${{ matrix.borough }}/
+          if-no-files-found: warn
+          retention-days: 14
