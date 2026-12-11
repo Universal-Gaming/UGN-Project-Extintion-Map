@@ -50,10 +50,10 @@ function ring(coords){
  return pts.length>=3?pts:null;
 }
 export function normalizeBuildings(features){
- const buildings=[];let missingHeights=0,invalid=0;
+ const buildings=[],missingHeightRecords=[];let missingHeights=0,invalid=0;
  for(const f of features){
  const p=f.properties||{},h=feet(p.HEIGHTROOF),ground=feet(p.GROUNDELEV);
- if(h===null||h<=0){missingHeights++;continue;}
+ if(h===null||h<=0){missingHeights++;missingHeightRecords.push({id:p.DOITT_ID??p.FID??f.id,sourceId:p.FID??f.id,bin:p.BIN??null,reason:h===null?'missing-roof-height':'nonpositive-roof-height'});continue;}
  const polys=f.geometry?.type==='Polygon'?[f.geometry.coordinates]:f.geometry?.type==='MultiPolygon'?f.geometry.coordinates:[];
  const polygons=[];
  for(const rings of polys){
@@ -63,7 +63,7 @@ export function normalizeBuildings(features){
  }
  if(polygons.length)buildings.push({id:p.DOITT_ID??p.FID,sourceId:p.FID??f.id,name:p.NAME??null,bin:p.BIN??null,height:h,groundElevation:ground,polygons});
  }
- return {buildings,missingHeights,invalid};
+ return {buildings,missingHeights,missingHeightRecords,invalid};
 }
 export function normalizeStreets(features){
  return features.flatMap(f=>{
