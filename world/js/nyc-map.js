@@ -15,8 +15,6 @@ import {
   STATEN_ISLAND_POLYGON,
   STATEN_ISLAND_POLYGONS,
   UPPER_MANHATTAN_POLYGON,
-  WESTCHESTER_POLYGON,
-  NASSAU_POLYGON,
   ROOSEVELT_ISLAND_POLYGON,
   GOVERNORS_ISLAND_POLYGON,
   RANDALLS_ISLAND_POLYGON,
@@ -34,7 +32,7 @@ import {
 // about 29 degrees east of true north.
 
 const FONT = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-const MIN_ZOOM = 0.015; // full map, pixels per metre: the whole harbour, Staten Island to the Bronx
+const MIN_ZOOM = 0.015; // maximum zoom-out floor; small viewports lower it to fit the actual city
 const MAX_ZOOM = 3.0; // single lots
 const RADAR_SCALE = 0.32; // radar pixels per metre on the ground (zooms out with altitude)
 const GRID_BEARING = (GEO.frame && GEO.frame.bearingDeg) || 29.02; // Manhattan's grid north, degrees east of true north
@@ -130,6 +128,31 @@ function boundsOf(pts) {
   return b;
 }
 
+let CITY_MAP_BOUNDS = null;
+function cityMapBounds() {
+  if (CITY_MAP_BOUNDS) return CITY_MAP_BOUNDS;
+  const b = { minX: Infinity, maxX: -Infinity, minZ: Infinity, maxZ: -Infinity };
+  // Fit the surveyed NYC land, not the rotated travel rectangle used to constrain helicopters.
+  // Include every outer-borough island as well as the original Manhattan coast and harbour islands.
+  for (const ring of [MANHATTAN_COASTLINE, UPPER_MANHATTAN_POLYGON,
+    ...(BROOKLYN_POLYGONS || []), ...(QUEENS_POLYGONS || []), ...(BRONX_POLYGONS || []),
+    ...(STATEN_ISLAND_POLYGONS || [STATEN_ISLAND_POLYGON]), RANDALLS_ISLAND_POLYGON,
+    ROOSEVELT_ISLAND_POLYGON, GOVERNORS_ISLAND_POLYGON, LIBERTY_ISLAND_POLYGON,
+    ELLIS_ISLAND_POLYGON, MILL_ROCK_POLYGON]) {
+    if (!ring || ring.length < 3) continue;
+    const r = boundsOf(ring);
+    b.minX = Math.min(b.minX, r.minX); b.maxX = Math.max(b.maxX, r.maxX);
+    b.minZ = Math.min(b.minZ, r.minZ); b.maxZ = Math.max(b.maxZ, r.maxZ);
+  }
+  CITY_MAP_BOUNDS = Number.isFinite(b.minX) ? b : ISLAND_BOUNDS;
+  return CITY_MAP_BOUNDS;
+}
+
+function fitZoom(b, w, h, padX = 1.15, padZ = 1.06) {
+  return Math.min(MAX_ZOOM, Math.max(1, w) / (Math.max(1, b.maxX - b.minX) * padX),
+    Math.max(1, h) / (Math.max(1, b.maxZ - b.minZ) * padZ));
+}
+
 // Match Path2D.rect winding so overlapping outlines unite; reverse courtyard holes.
 function addRing(path, pts, hole = false) {
   if (!pts || pts.length < 3) return;
@@ -204,6 +227,29 @@ class TiledLayer {
 let citywideRoads = null;
 let citywideVersion = 0;
 let citywidePending = null;
+function citywideStreetLayers(data) {
+  // CSCL RW_TYPE 14 is a ferry route. It crosses water but is not a street or a physical bridge.
+  // Filter the shared records so drawing, labels, street counts and search all use the same physical network.
+  const records = data.records.filter(([, , type]) => Number(type) !== 14);
+  const minor = new TiledLayer(2000), major = new TiledLayer(2000), labels = [];
+  for (const [name, width, type, flat] of records) {
+    const pts = [];
+    for (let i = 0; i < flat.length; i += 2) pts.push({ x: flat[i], z: flat[i + 1] });
+    if (pts.length < 2) continue;
+    (width >= 18 ? major : minor).line(pts);
+    if (name) for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], len = Math.hypot(b.x - a.x, b.z - a.z);
+      if (len < 15) continue;
+      let ang = Math.atan2(b.z - a.z, b.x - a.x);
+      if (ang > Math.PI / 2) ang -= Math.PI;
+      if (ang < -Math.PI / 2) ang += Math.PI;
+      labels.push({ text: name, lower: name.toLowerCase(), major: width >= 18,
+        a: { x: (a.x + b.x) / 2, z: (a.z + b.z) / 2, ang, len } });
+    }
+  }
+  return { minor, major, labels, records, count: records.length, sourceCount: data.sourceCount };
+}
+
 function loadCitywideRoads() {
   if (citywidePending) return citywidePending;
   citywidePending = (async () => {
@@ -212,15 +258,7 @@ function loadCitywideRoads() {
     const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
     const data = await new Response(stream).json();
     if (data.version !== 1 || data.records.length < 50000) throw Error('Incomplete citywide street data');
-    const minor = new TiledLayer(2000), major = new TiledLayer(2000), labels=[];
-    for (const [name,width,type,flat] of data.records) {
-      const pts=[];
-      for(let i=0;i<flat.length;i+=2)pts.push({x:flat[i],z:flat[i+1]});
-      if(pts.length<2)continue;
-      (width>=18?major:minor).line(pts);
-      if(name){for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],len=Math.hypot(b.x-a.x,b.z-a.z);if(len<15)continue;let ang=Math.atan2(b.z-a.z,b.x-a.x);if(ang>Math.PI/2)ang-=Math.PI;if(ang< -Math.PI/2)ang+=Math.PI;labels.push({text:name,lower:name.toLowerCase(),major:width>=18,a:{x:(a.x+b.x)/2,z:(a.z+b.z)/2,ang,len}});}}
-    }
-    citywideRoads={minor,major,labels,records:data.records,count:data.sourceCount};
+    citywideRoads = citywideStreetLayers(data);
     citywideVersion++;
     return citywideRoads;
   })().catch(error=>{citywidePending=null;throw error;});
@@ -233,13 +271,11 @@ function mapLayers() {
   const L = {};
   const rings = (list) => list.filter((p) => p && p.length > 2);
 
-  // Land around the harbour: New Jersey, Brooklyn, Queens, the Bronx, Staten Island and Upper Manhattan (outlined), the
-  // horizon fillers beyond the city line (not outlined); the East River & harbour islands
+  // Measured land around the harbour and its islands. The 3D horizon's rectangular Nassau/Westchester fillers are
+  // scenery, not coastlines: drawing them here would turn coastal water into land.
   L.land = new Path2D();
   for (const ring of rings([NJ_SHORELINE_POLYGON, ...(BROOKLYN_POLYGONS || []), ...(QUEENS_POLYGONS || []), ...(BRONX_POLYGONS || []),
     ...(STATEN_ISLAND_POLYGONS || [STATEN_ISLAND_POLYGON]), UPPER_MANHATTAN_POLYGON])) addRing(L.land, ring);
-  L.fillers = new Path2D();
-  for (const ring of rings([WESTCHESTER_POLYGON, NASSAU_POLYGON])) addRing(L.fillers, ring);
   L.islands = new Path2D();
   for (const ring of rings([RANDALLS_ISLAND_POLYGON, ROOSEVELT_ISLAND_POLYGON, GOVERNORS_ISLAND_POLYGON, LIBERTY_ISLAND_POLYGON,
     ELLIS_ISLAND_POLYGON, MILL_ROCK_POLYGON])) addRing(L.islands, ring);
@@ -538,7 +574,7 @@ class NYCMapSystem {
     }
     if (zoomOutBtn) {
       zoomOutBtn.addEventListener('click', () => {
-        this.viewZoom = Math.max(this.controllerManager.citywideBounds ? 0.005 : MIN_ZOOM, this.viewZoom / 1.45);
+        this.viewZoom = Math.max(this.minimumZoom(), this.viewZoom / 1.45);
         this.renderFullMap();
       });
     }
@@ -554,11 +590,11 @@ class NYCMapSystem {
     if (fullIslandBtn) {
       fullIslandBtn.addEventListener('click', () => {
         // Fit the full city when the expanded world is enabled.
-        const b = this.controllerManager.citywideBounds || ISLAND_BOUNDS;
+        const b = this.atlasBounds();
         const { w, h } = this.fullSize();
         this.viewCenterX = (b.minX + b.maxX) * 0.5;
         this.viewCenterZ = (b.minZ + b.maxZ) * 0.5;
-        this.viewZoom = Math.max(this.controllerManager.citywideBounds ? 0.005 : MIN_ZOOM, Math.min(w / ((b.maxX - b.minX) * 1.15), h / ((b.maxZ - b.minZ) * 1.06)));
+        this.viewZoom = fitZoom(b, w, h);
         this.renderFullMap();
       });
     }
@@ -657,7 +693,7 @@ class NYCMapSystem {
         const my = e.clientY - rect.top;
         const before = this.screenToWorld(mx, my, rect.width, rect.height);
         const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
-        this.viewZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, this.viewZoom * factor));
+        this.viewZoom = Math.max(this.minimumZoom(), Math.min(MAX_ZOOM, this.viewZoom * factor));
         this.viewCenterX = before.x - (mx - rect.width * 0.5) / this.viewZoom;
         this.viewCenterZ = before.z - (my - rect.height * 0.5) / this.viewZoom;
         this.renderFullMap();
@@ -699,7 +735,7 @@ class NYCMapSystem {
         this.viewCenterX = (b.minX + b.maxX) * 0.5;
         this.viewCenterZ = (b.minZ + b.maxZ) * 0.5;
         const fit = Math.min(w / ((b.maxX - b.minX) * 1.3 + 1), h / ((b.maxZ - b.minZ) * 1.3 + 1));
-        this.viewZoom = Math.max(0.05, Math.min(1.2, fit));
+        this.viewZoom = Math.max(this.minimumZoom(), Math.min(1.2, fit));
       }
     }
     this.renderFullMap();
@@ -750,6 +786,16 @@ class NYCMapSystem {
     return { w: this.fullCanvas.width / dpr, h: this.fullCanvas.height / dpr };
   }
 
+  atlasBounds() {
+    return this.controllerManager.citywideBounds ? cityMapBounds() : ISLAND_BOUNDS;
+  }
+
+  minimumZoom() {
+    const { w, h } = this.fullSize();
+    // Leave room to zoom beyond View All, while allowing even a short phone viewport to contain all five boroughs.
+    return Math.min(MIN_ZOOM, fitZoom(this.atlasBounds(), w, h, 2, 2));
+  }
+
   screenToWorld(sx, sy, width, height) {
     return {
       x: this.viewCenterX + (sx - width * 0.5) / this.viewZoom,
@@ -788,7 +834,6 @@ class NYCMapSystem {
 
     // 1. Land around the harbour & the islands
     ctx.fillStyle = MAP.land;
-    ctx.fill(L.fillers);
     ctx.fill(L.land);
     ctx.fillStyle = MAP.islands;
     ctx.fill(L.islands);

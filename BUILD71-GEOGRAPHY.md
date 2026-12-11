@@ -38,6 +38,39 @@ belong to packaged cells and appear as ground outlines; four belong to adjacent
 cells outside the packaged clusters. No fabricated height or building volume is
 assigned to these records.
 
+### Street and atlas correction after the phone-confirmed preview
+
+NYC's [official Centerline schema](https://data.cityofnewyork.us/api/views/exjm-f27b/files/cba8af99-6cd5-49fd-9019-b4a6c2d9dff7?download=true&filename=Centerline.pdf)
+defines endpoint grade code **13 as at grade**. The survey renderer previously
+expected zero, so none of the 6,090 packaged street records passed its elevation
+filter. The corrected filter accepts documented surface-road types with two
+explicit at-grade endpoints and valid widths. It restores **4,886 clipped road
+records representing 3,799 distinct source IDs** to
+the eligible 3D survey-road set. Clipped records can share a source ID across
+tiles; 4,886 is not a count of unique streets. Elevated, underground, unknown
+grade, and non-road features are not flattened into ground roads. Signal
+placement uses the same eligibility rule.
+
+The full-map atlas now fits the measured extents of all five boroughs and the
+retained small islands instead of the larger helicopter travel rectangle.
+View All, wheel zoom, zoom buttons, and street search share a viewport-aware
+zoom floor so short phone displays can contain the entire city. The atlas no
+longer fills coastal water with the 3D horizon's rectangular Nassau and
+Westchester scenery. The horizon in the 3D world is unchanged.
+
+CSCL road type 14 denotes a ferry route. The atlas excludes the source's 421
+ferry-route records from road strokes, labels, and street search, leaving
+118,714 displayed records from the unchanged 119,135-record navigation source.
+Actual streets named Ferry St remain eligible; bridges and tunnels remain in
+the atlas. This atlas filter is separate from the stricter 3D surface-road
+filter.
+
+These corrections apply to the existing atlas and streamed survey tiles.
+**A citywide 3D measured-road layer has not been integrated.** The procedural
+street grids outside the active survey areas remain, and the detailed building
+coverage is still limited to the four packaged areas. The phone-confirmed main
+entry, renderer, controls, and Manhattan geometry are unchanged by this stage.
+
 ## Reproduce the preview
 
 Run from the repository root with Node 22+, Python 3, authenticated GitHub CLI
@@ -78,10 +111,11 @@ The preview URL is pinned to the generated commit and is recorded in
 
 ## Acceptance and remaining work
 
-Data and source checks do not prove visual quality or gameplay. Open the preview
-in a WebGPU-capable browser, inspect the four neighborhood starts, travel across
-tile boundaries and compare the full map with the recorded city outlines.
-Keep evidence of the actual rendered viewport, position changes and GPU errors.
+The user confirmed that the corrected preview starts successfully on the phone.
+The active work is geographic accuracy: inspect the four neighborhood starts,
+travel across tile boundaries and compare the full map with the recorded city
+outlines. The startup report does not establish frame rate, camera-movement
+results, or complete citywide geographic accuracy.
 
 Full-city architectural accuracy, bridges and elevated roads, the edges of the
 survey terrain patches and detailed coverage outside the packaged areas remain
@@ -94,19 +128,25 @@ and the generated `world/js/outer-borough-geodata.mjs` provenance header.
 
 ## Verification recorded on December 11, 2026
 
-### Latest user-device comparison
+### User-confirmed corrected startup
 
-The user reports that the original Build 71 works on the same phone where the
-published isolated preview loses its graphics device while preparing the first
-frame. Reduced graphics did not resolve the preview failure. This is a reported
-regression in the preview on that device, and the preserved Build 71 remains the
-working comparison. A corrected startup package still requires acceptance on
-that phone.
+On December 11, 2026, the user explicitly confirmed that the **new corrected
+preview `f44398d14157463d639b6d64c8e1912d3e3bd526` works on the phone**: "I tested it, it works."
+Its source commit is `838eb2afae1ea85a6b31c5dd89a34bc7aee0cf17`.
+This records user-confirmed startup success for the new preview. It does not
+claim measured frame rate, verified camera movement, or correct citywide map
+geometry.
 
-The software-GPU results below have a separate scope. A SwiftShader stall in both
-local test pages does not establish the cause of the phone's preview failure.
+The device-loss report applied to the earlier packaged preview
+`aaee7a5a02952ad0d1024a93872f04f16be7fcd0`, including its reduced-graphics mode.
+The original Build 71 worked on that same phone throughout. The new successful
+phone test supersedes the earlier pending-startup status; geographic correction
+remains the current task.
 
-### Current startup correction and checks
+The local software-GPU results below have a separate scope and do not overturn
+the user's successful test of the corrected preview.
+
+### Phone-confirmed startup revision and checks
 
 The corrected main entry installs the existing concrete-WGSL-float helper and
 keeps the existing clustered-lighting implementation enabled in both graphics
@@ -128,7 +168,7 @@ The 1,042-byte WGSL helper has SHA256
 `39670b37a109123017fabc36f7eaa1726c2378694aa1b3a98d23f69fe515fa36`.
 The other five original runtime anchors remain exact.
 
-Current local validation passed **277 source/behavior tests and 4 complete-asset
+Validation of the phone-confirmed startup revision passed **277 source/behavior tests and 4 complete-asset
 assembly tests**, for **281 passes, zero failures, and zero skipped tests**.
 Outline-generation and diff checks also passed. The assembly suite verifies all
 183 tiles through the actual offline reader, startup provenance and tamper
@@ -138,15 +178,40 @@ preservation.
 The recorded lighting measurements reduced representative storefront shader
 source from **524,895 to 42,077 bytes**, and physical-material shader source from
 **948,430 to 71,662 bytes**. These measurements show smaller generated shader
-source; they do not establish a rendered frame, resolve the phone's device-loss
-cause by themselves, or prove that the corrected preview works on the phone.
+source. They are compilation-size measurements; the user's subsequent phone test
+separately confirms that the corrected preview starts successfully.
 
 The latest bounded normal-profile comparison encountered the same native
 `SharedImageBackingFactory` swapchain-allocation error before the first city
 frame in both exact Build 71 and the candidate, at approximately 10 and 11
 seconds. No explicit application destroy or WGSL error was recorded in that
-comparison. This local graphics environment cannot establish phone acceptance;
-the user's working original Build 71 on that phone remains the relevant baseline.
+comparison. That local graphics environment could not evaluate the user's phone;
+the subsequent phone test confirmed successful startup of the corrected preview.
+
+### Atlas validation for the subsequent geography correction
+
+The complete geography-correction validation passes **287 source/behavior tests
+and 4 complete-asset assembly tests: 291 passes, zero failures, and zero skipped
+tests**. Outline generation and diff checks also pass. These checks include the
+road-eligibility regression and preserve the phone-confirmed startup hashes.
+
+The existing and new atlas tests pass **20 of 20**, with no failures or skipped
+tests. They check every retained coastline vertex after View All at 320 × 180,
+360 × 640, and 844 × 210 CSS pixels; consistent outward zoom; the measured
+extents of Hylan Boulevard in street search; retained islands; water previously
+covered by horizon scenery; and ferry-route exclusion without removing Ferry St.
+
+A real browser rendered the production Canvas2D atlas with the full packaged
+citywide street source before and after the correction at 320 × 180 and
+360 × 640. The capture recorded no page errors. The captured corrected source
+SHA256, `2ee960fafe93c7e69a46e36432cbc6ccfc60e62521ac62091f28398f02e61383`,
+matches the reviewed `world/js/nyc-map.js` exactly. The corrected images show the
+complete city within those viewports. The portrait overview is included at
+`world/css/geography-overview.png` and linked from the preview landing page.
+This is actual atlas-rendering evidence;
+it does not verify the 3D city, vehicle movement, or the subsequent road change
+on the user's phone. The user's earlier successful phone test applies to the
+published startup revision identified above.
 
 ### Previously published package and local comparison
 
@@ -171,7 +236,8 @@ correctly on other hardware.
 The corrected preview completed borough, building, DEM, survey, traffic,
 controller, culling and UI initialization before the graphics stall. No
 application exception or GPU-device-loss event was recorded in either local
-attempt. A valid rendered-map screenshot and camera-movement confirmation remain
-unverified. Continue geography acceptance using the actual preserved foundation;
+attempt. Those earlier local 3D attempts did not produce a valid city frame or
+camera-movement confirmation. The later Canvas2D atlas evidence has the separate
+scope described above. Continue geography acceptance using the actual preserved foundation;
 do not count canvas existence, exported image files or a green packaging job as
 successful visual/gameplay verification.

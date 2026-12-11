@@ -3,6 +3,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {loadPilot,loadTile,toWorld,toLonLat,inside,ownedTileData,canonicalOfflineTile} from './nyc-survey.mjs';
 import {surveyGroundPatch} from './survey-ground.mjs';
 import {loadSignalLocations,signalsInTile} from './nyc-signals.mjs';
+import {isSurfaceRoad} from './nyc-street-types.mjs';
 // Opt-in survey preview; normal world unchanged on data/geometry failure.
 export async function buildSurveyPilot(scene,boroughs,name){
  const raw=typeof name==='string'?await loadPilot(name):await loadTile(name);
@@ -95,7 +96,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  const steps=Math.max(1,Math.ceil(len/8));for(let k=0;k<steps;k++){const at=t=>({x:a.x+dx*t,z:a.z+dz*t});const u=at(k/steps),v=at((k+1)/steps);target.push(...p(u,lo),...p(v,lo),...p(v,hi),...p(u,lo),...p(v,hi),...p(u,hi));}
  }
  for(const road of data.streets){
- if(!Number.isFinite(road.width)||road.width<2||road.width>80||road.levels.some(v=>v!==null&&Number(v)!==0))continue;
+ if(!isSurfaceRoad(road))continue;
  const half=road.width/2;
  for(let i=1;i<road.points.length;i++){const a=road.points[i-1],b=road.points[i];
  strip(roadPositions,a,b,-half,half,0.16);
@@ -132,7 +133,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  // Dataset points identify intersections, not individual pole locations. Place an inferred roadside pole
  // on the nearest sampled street side rather than misrepresenting the intersection centroid as a pole.
  let best=null;
- for(const road of data.streets){if(!(road.width>=4&&road.width<=80))continue;for(let i=1;i<road.points.length;i++){
+ for(const road of data.streets){if(!isSurfaceRoad(road)||road.width<4)continue;for(let i=1;i<road.points.length;i++){
  const a=road.points[i-1],b=road.points[i],dx=b.x-a.x,dz=b.z-a.z,ll=dx*dx+dz*dz;if(ll<1)continue;
  const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/ll)),x=a.x+t*dx,z=a.z+t*dz,d=Math.hypot(p.x-x,p.z-z);
  if(!best||d<best.d)best={d,x:x-dz/Math.sqrt(ll)*(road.width/2+1.1),z:z+dx/Math.sqrt(ll)*(road.width/2+1.1)};

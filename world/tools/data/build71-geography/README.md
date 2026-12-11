@@ -36,11 +36,23 @@ The preview report records the pinned revision, complete dependency hashes/impor
 
 The five other anchors retain their original strict checks: Manhattan geographic data, baseline building payload, building renderer, controls, and vehicle physics. This is an explicit startup compatibility exception, not a general allowance to modify protected files.
 
-The user reports that the original Build 71 works on the same phone where the previously published isolated preview loses its graphics device during first-frame preparation, including in reduced graphics. This device comparison is the reason to preserve the working baseline and make the preview's startup correction explicit. Source/provenance checks do not establish that the corrected package works on that phone.
+The original Build 71 worked on the same phone where the earlier isolated preview `aaee7a5a02952ad0d1024a93872f04f16be7fcd0` lost its graphics device during first-frame preparation, including in reduced graphics. The user subsequently confirmed on December 11, 2026 that the new corrected preview `f44398d14157463d639b6d64c8e1912d3e3bd526`, from source `838eb2afae1ea85a6b31c5dd89a34bc7aee0cf17`, works on that phone. This is user-confirmed startup success; it does not establish measured frame rate, camera-movement results, or citywide geographic accuracy.
 
 Output `provenance/build71-main.js` preserves the original main entry, and `provenance/startup-compatibility.json` preserves the exact reviewed delta. The report separates `base71SourceFiles`, the five `protectedBuild71Files`, and `startupCompatibility`; it does not label the corrected main as unchanged. The provenance test rejects source tampering even when someone updates the corrected-main hash without providing a matching delta. Startup behavior still needs its separate runtime tests and actual browser observation.
 
-The current finalized record contains 9 unique-context edits and pins corrected main SHA256 `e3eaca8084da0f432c47bc1a869dd6a463658236929a757b1cc81751fa9c34a7` plus helper SHA256 `39670b37a109123017fabc36f7eaa1726c2378694aa1b3a98d23f69fe515fa36`. The full source suite passed 277 tests, and the asset/provenance assembly suite passed 4 tests, with no failures or skips. The landing package defaults to the normal graphics profile for all five starts and keeps reduced graphics optional. These are source and package checks; phone rendering acceptance remains outstanding.
+The current finalized record contains 9 unique-context edits and pins corrected main SHA256 `e3eaca8084da0f432c47bc1a869dd6a463658236929a757b1cc81751fa9c34a7` plus helper SHA256 `39670b37a109123017fabc36f7eaa1726c2378694aa1b3a98d23f69fe515fa36`. For that phone-confirmed startup revision, the full source suite passed 277 tests, and the asset/provenance assembly suite passed 4 tests, with no failures or skips. The landing package defaults to the normal graphics profile for all five starts and keeps reduced graphics optional. The user's successful phone startup confirmation is recorded separately from these source/package checks. The subsequent geography corrections leave this startup entry and its recorded hashes unchanged.
+
+## Subsequent street and atlas corrections
+
+The [official NYC Centerline schema](https://data.cityofnewyork.us/api/views/exjm-f27b/files/cba8af99-6cd5-49fd-9019-b4a6c2d9dff7?download=true&filename=Centerline.pdf) defines `FRM_LVL_CO` and `TO_LVL_CO` value 13 as at grade. The old survey-rendering predicate incorrectly required zero and rejected every packaged street record. The shared `nyc-street-types.mjs` predicate now requires two explicit grade-13 endpoints, an eligible surface-road type, and a width of 2–80 metres; signal candidates use the same rule. Of 6,090 clipped source records in the 183 tiles, 4,886 records now qualify, representing 3,799 distinct source IDs. Tile clipping can produce several records for one source feature. These are restored rendering candidates, not a claim that every road has been visually inspected.
+
+The Canvas2D atlas fits the actual borough and island extents with a common viewport-aware zoom floor, including phone landscape displays and long-street searches. Rectangular 3D horizon scenery is no longer drawn as map land. Ferry route type 14 is omitted from atlas road strokes, labels, and search: 421 records are excluded and 118,714 remain. The immutable navigation source still contains all 119,135 records. Physical roads named Ferry St, bridges, and tunnels remain in the atlas.
+
+The atlas suite passes 20 tests with no failures or skips, including every coastline vertex at 320 × 180, 360 × 640, and 844 × 210. Actual browser Canvas2D before/after captures at the first two sizes recorded no page errors and used corrected atlas SHA256 `2ee960fafe93c7e69a46e36432cbc6ccfc60e62521ac62091f28398f02e61383`, identical to the reviewed source. This evidence is limited to the atlas. It does not establish 3D gameplay or phone acceptance of the subsequent street correction.
+
+The complete current geography validation passes 287 source/behavior tests and 4 complete-asset assembly tests, totaling 291 passes with zero failures or skips. Outline generation and diff checks also pass. The actual portrait atlas capture is included as `world/css/geography-overview.png` and linked from the preview landing page.
+
+No citywide 3D measured-road layer is integrated in this stage. Procedural grids remain outside active survey areas, and detailed building coverage remains bounded to the four packaged clusters. The phone-confirmed startup and protected runtime anchors are preserved.
 
 ## External asset layout
 
@@ -77,3 +89,13 @@ The source can change; newly retrieved bytes require deliberate review before ch
 `preview-verification.json` contains source and output hashes, revision, source commit, canonical grid and unique polygon ownership results, per-borough coverage, the 119,135-record citywide street source, and the 1536 × 1536 DEM. The test also reads every assembled tile through the browser's actual offline reader and verifies a deterministic repeated assembly.
 
 Coverage is bounded: 196 requested tiles, 183 generated tiles, 13 confirmed empty tiles, 17,506 measured building polygons, 6,090 clipped street lines, and 105 missing-height source records. The report does not claim complete citywide building coverage, verified terrain seams, browser appearance, movement, or gameplay. Those require separate observation.
+
+## Citywide road source preparation
+
+`build-citywide-road-surface.mjs` can fetch the official CSCL service or reuse its
+verified local snapshot. The metadata in `citywide-road-source.json` records a
+complete 119,135-record source and 96,678 street candidates with recorded width
+and at-grade endpoint codes. Two independent local builds produced the same
+compressed SHA256. This preparation is not wired into the 3D runtime or shipped
+as a replacement for the existing citywide navigation dataset. Construction
+status and continuous elevation profiles are not established by these records.

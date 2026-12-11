@@ -486,7 +486,7 @@ export async function assemblePreview({assetsRoot, threeRoot, output, revision})
         'Source roof heights for the recovered footprints are zero. They remain unknown and are not replaced with invented heights.',
         'Archived github-pages artifact for Build 71 source run 48479565999 was unavailable. Street and DEM bytes were recovered from the preserved baseline-71-clean URLs and pinned by SHA256.',
         'The 1536 by 1536 DEM is a resampled bare-earth elevation grid, not an exact one-meter reproduction.',
-        'The user reported device loss in the previously published isolated preview on a phone that runs preserved Build 71. Acceptance of this corrected startup revision on that phone remains unverified.',
+        'The user confirmed successful phone startup of preview f44398d14157463d639b6d64c8e1912d3e3bd526 from source 838eb2afae1ea85a6b31c5dd89a34bc7aee0cf17. Acceptance of subsequent geography changes is separate from that startup confirmation.',
         'These checks verify source integrity, coordinates, ownership, and packaging. Browser appearance, movement, terrain seams, and gameplay require separate verification.'
       ]
     };
