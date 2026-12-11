@@ -37,6 +37,18 @@ jobs:
           node world/tools/nyc-v2-assemble-preview.mjs
           test -s dist/world/js/survey-tiles/manifest.json
           touch dist/.nojekyll
+      - name: HTTP smoke-test preview asset routing
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --directory dist >/tmp/nyc-v2-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:8765/world/index.html -o /tmp/nyc-v2-index.html; then break; fi; sleep 1; done
+          test -s /tmp/nyc-v2-index.html
+          curl -fsS http://127.0.0.1:8765/world/js/survey-worker.mjs -o /dev/null
+          curl -fsS http://127.0.0.1:8765/world/js/survey-offline.mjs -o /dev/null
+          curl -fsS http://127.0.0.1:8765/world/js/survey-tiles/manifest.json -o /tmp/nyc-v2-manifest.json
+          node --input-type=module -e 'import fs from "node:fs";const m=JSON.parse(fs.readFileSync("/tmp/nyc-v2-manifest.json"));if(Object.keys(m.tiles).length<100)process.exit(1);console.log("HTTP preview manifest tiles",Object.keys(m.tiles).length)'
       - name: Upload preview bundle without production deployment
         uses: actions/upload-artifact@v4
         with:
