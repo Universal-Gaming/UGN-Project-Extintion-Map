@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "base71Commit": "95436037cf12d5327dd29a950e94295f36bd29e7",
+  "repository": "Universal-Gaming/UGN-Project-Extintion-Map",
+  "sourceRun": 48761880295,
+  "boroughs": [
+    {
+      "borough": "bronx",
+      "requested": 49,
+      "generated": 49,
+      "empty": 0,
+      "unrenderable": 0,
+      "failed": 0,
+      "renderableBuildingRecords": 3217,
+      "polygons": 3217,
+      "streetLines": 1733,
+      "missingHeightQueryRecords": 16,
+      "archive": {
+        "source": "https://github.com/Universal-Gaming/UGN-Project-Extintion-Map/actions/runs/48761880295/artifacts/16511480052",
+        "artifactId": 16511480052,
+        "sha256": "b2ffd3394083f0840b5f30fa2116863a0a93467891632646839d324b3cec0c5e",
+        "bytes": 1167899
+      },
+      "manifestSHA256": "c21432e6c075deb070f4867fef5c636cbce42043de89c70814d0267250c4d0a6"
+    },
+    {
+      "borough": "queens",
+      "requested": 49,
+      "generated": 49,
+      "empty": 0,
+      "unrenderable": 0,
+      "failed": 0,
+      "renderableBuildingRecords": 2595,
+      "polygons": 2595,
+      "streetLines": 1584,
+      "missingHeightQueryRecords": 41,
+      "archive": {
+        "source": "https://github.com/Universal-Gaming/UGN-Project-Extintion-Map/actions/runs/48761880295/artifacts/16511386896",
+        "artifactId": 16511386896,
+        "sha256": "b3fb022176266e09fbffdb899591d8d1165310583b6940fb2f72150d9e3183b0",
+        "bytes": 604300
+      },
+      "manifestSHA256": "4e33c6efb3145abdc298f290e16b8ceadb2a7aae4eefa393ea2f61be6e0269ee"
+    },
+    {
+      "borough": "staten",
+      "requested": 49,
+      "generated": 36,
+      "empty": 13,
+      "unrenderable": 0,
+      "failed": 0,
+      "renderableBuildingRecords": 4517,
+      "polygons": 4517,
+      "streetLines": 833,
+      "missingHeightQueryRecords": 24,
+      "archive": {
+        "source": "https://github.com/Universal-Gaming/UGN-Project-Extintion-Map/actions/runs/48761880295/artifacts/16511312059",
+        "artifactId": 16511312059,
+        "sha256": "dafd048d6c9bc01efc5c8847e6b6e1db498c8e8c87d0504e1aab01157e8b2420",
+        "bytes": 1196114
+      },
+      "manifestSHA256": "87d1e042bf6c14ee5a06ffd1cba836b6297e1d3276a4ebc8f3322dad3025b610"
+    },
+    {
+      "borough": "brooklyn",
+      "requested": 49,
+      "generated": 49,
+      "empty": 0,
+      "unrenderable": 0,
+      "failed": 0,
+      "renderableBuildingRecords": 7177,
+      "polygons": 7177,
+      "streetLines": 1940,
+      "missingHeightQueryRecords": 40,
+      "archive": {
+        "source": "https://github.com/Universal-Gaming/UGN-Project-Extintion-Map/actions/runs/48761880295/artifacts/16509768038",
+        "artifactId": 16509768038,
+        "sha256": "206b0d8ca88dd8f7cad715a0f44d25b584b5f347882ebd91498defea91166932",
+        "bytes": 1325046
+      },
+      "manifestSHA256": "f8ecfd641b86dc32d28b84ebc9519303c23e94b0106699e733a480029ed096d3"
+    }
+  ],
+  "totals": {
+    "requested": 196,
+    "generated": 183,
+    "empty": 13,
+    "unrenderable": 0,
+    "failed": 0,
+    "renderableBuildingRecords": 17506,
+    "polygons": 17506,
+    "streetLines": 6090,
+    "missingHeightQueryRecords": 121,
+    "uniqueBuildingSourceIds": 17506,
+    "uniqueStreetSourceIds": 4782,
+    "uniqueMissingHeightSourceIds": 105,
+    "uniqueOwnedPolygons": 17506
+  },
+  "generatedAssets": [
+    {
+      "path": "js/citywide-streets.json.gz",
+      "bytes": 4070654,
+      "sha256": "42fd5af73953746f4b593a11ef1b3885cf8ab98930f9bb9783a059fc48b27750",
+      "source": "https://universal-gaming.github.io/UGN-Project-Extintion-Map/baseline-71-clean/js/citywide-streets.json.gz"
+    },
+    {
+      "path": "js/terrain/nyc-dem.json",
+      "bytes": 648,
+      "sha256": "920112f798c67ae0fe82423a29a7055b5a8da747ad304ebdc58d232a1887c10f",
+      "source": "https://universal-gaming.github.io/UGN-Project-Extintion-Map/baseline-71-clean/js/terrain/nyc-dem.json"
+    },
+    {
+      "path": "js/terrain/nyc-dem.f32.gz",
+      "bytes": 6212299,
+      "sha256": "a1acdd0e6c3efb917fc23aa5671c199564fbc528518dc1eeee1c6deae308ee4f",
+      "source": "https://universal-gaming.github.io/UGN-Project-Extintion-Map/baseline-71-clean/js/terrain/nyc-dem.f32.gz"
+    }
+  ],
+  "citywideStreets": {
+    "sourceCount": 119135,
+    "records": 119135,
+    "source": "https://services9.arcgis.com/1MbK4fp7GOXPpnXP/ArcGIS/rest/services/SDE_CSCL_Street_Segments/FeatureServer/5",
+    "generated": "2026-12-10T05:10:52.726Z"
+  },
+  "terrain": {
+    "width": 1536,
+    "height": 1536,
+    "validSamples": 2359296,
+    "min": -10.698771476745605,
+    "max": 208.719970703125,
+    "decodedBytes": 9437184
+  },
+  "recoveredFootprints": {
+    "missing-height-footprints.geojson": {
+      "bytes": 46553,
+      "sha256": "1fc1a9751fe537cc4497f27e817136bab2949f9de1e2d3da37e8dbc23fb77fae"
+    },
+    "missing-height-footprints.metadata.json": {
+      "bytes": 3545,
+      "sha256": "d24518a79ba97a01c67c29f80616a70061d7e6bdc81c7fad43bbd64448bbff99"
+    }
+  },
+  "base71Anchors": {
+    "js/main.js": "dbef4558c824d66b80236d0cf8027f3ca29abf9f81353d38b5043733ca748cd3",
+    "js/nyc-geodata.js": "aa47ef2b62cfdbdc9d81332810fdfe2b17352576b9871b506cf76417ece9cc27",
+    "js/building-geodata.bin.gz": "fba671e4bf6d5e56f21a65d75c2f14bbdbe952820bdc3d847247fc2828a6be51",
+    "js/buildings.js": "a2617565fb064cf4d8c9af7c2bb0ba2f05340708bf10d61e437482f27dd61bda",
+    "js/controllers.js": "f994bae7dad2c5aca35d258d75e51405f2406f838ca96a81c139b5ee822e961c",
+    "js/vehicle-physics.js": "1d98e0f728442b63129667f7f6a356873cd570b0c9376ae7f6ddfbf21f1f79b1"
+  },
+  "threeEngine": {
+    "repository": "mrdoob/three.js",
+    "commit": "1d3772857eb8970ce24b3757980c5e9d46c0d6ff",
+    "cdnPrefix": "https://cdn.jsdelivr.net/gh/mrdoob/three.js@1d3772857eb8970ce24b3757980c5e9d46c0d6ff/",
+    "files": {
+      "build/three.webgpu.js": {
+        "sha256": "c3a858c036622510af733b0aa432e4034108f9d4aaa8e756b4c65d9bb7338b8f",
+        "bytes": 1369577
+      },
+      "build/three.core.js": {
+        "sha256": "5658d4d797d41da9eebfd28770dc7def572b2dc68b1ba16d4dcf421c414ce0a2",
+        "bytes": 1493509
+      },
+      "build/three.nodes.js": {
+        "sha256": "44c86b23e758c86bc9b3bc1bcd1e4479a873db6fe772412edc50b5221487c9f2",
+        "bytes": 1089086
+      },
+      "build/three.tsl.js": {
+        "sha256": "d82d12955fcb45f540145fca8181c04f6d541e02e3f574f54bb3fabcbe004179",
+        "bytes": 10093
+      },
+      "LICENSE": {
+        "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+        "bytes": 1081
+      }
+    }
+  }
+}

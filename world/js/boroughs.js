@@ -37,6 +37,7 @@ import {
   UPPER_MANHATTAN_POLYGON,
   BRONX_POLYGON,
   STATEN_ISLAND_POLYGON,
+  STATEN_ISLAND_POLYGONS,
   WESTCHESTER_POLYGON,
   NASSAU_POLYGON,
   RANDALLS_ISLAND_POLYGON,
@@ -51,7 +52,7 @@ import {
   streetZ
 } from './city-config.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { pointInPolygon, polygonBounds, distToSegment } from './polygon.js';
+import { pointInPolygon, polygonArea, polygonBounds, distToSegment } from './polygon.js';
 import { mulberry32 } from './random.js';
 import { createPartCollector } from './batching.js';
 
@@ -226,7 +227,7 @@ function addLand(id, pts, top, extra = {}) {
   if (!pts || pts.length < 3) return;
   LAND.push({ id, pts, top, bounds: polygonBounds(pts), index: indexPolygon(pts), ...extra });
 }
-const mainRing = (rings) => rings.reduce((a, r) => (r.length > a.length ? r : a), rings[0]);
+const mainRing = (rings) => rings.reduce((a, r) => (Math.abs(polygonArea(r)) > Math.abs(polygonArea(a)) ? r : a), rings[0]);
 addLand('nj', NJ_SHORELINE_POLYGON, 0.0, { borough: 'nj' });
 addLand('li', LONG_ISLAND_POLYGONS[0], 0.0, { borough: 'brooklyn' });
 addLand('li', LONG_ISLAND_POLYGONS[1], 0.0, { borough: 'queens' });
@@ -239,7 +240,7 @@ addLand('governors', GOVERNORS_ISLAND_POLYGON, 0.45);
 addLand('liberty', LIBERTY_ISLAND_POLYGON, 0.6);
 addLand('ellis', ELLIS_ISLAND_POLYGON, 0.6);
 addLand('millrock', MILL_ROCK_POLYGON, 0.3);
-for (const [rings, borough] of [[BROOKLYN_POLYGONS, 'brooklyn'], [QUEENS_POLYGONS, 'queens'], [BRONX_POLYGONS, 'bronx']]) {
+for (const [rings, borough] of [[BROOKLYN_POLYGONS, 'brooklyn'], [QUEENS_POLYGONS, 'queens'], [BRONX_POLYGONS, 'bronx'], [STATEN_ISLAND_POLYGONS, 'si']]) {
   if (!rings || !rings.length) continue;
   const main = mainRing(rings);
   for (const r of rings) if (r !== main) addLand('minor', r, 0.0, { borough });

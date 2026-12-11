@@ -1,0 +1,79 @@
+name: Build 71 NYC geography preview
+on:
+  push:
+    branches: [development/build71-nyc-geography]
+  workflow_dispatch:
+concurrency:
+  group: build71-geography-preview
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retrieve the exact Build 71 engine dependency
+        uses: actions/checkout@v4
+        with:
+          repository: mrdoob/three.js
+          ref: 1d3772857eb8970ce24b3757980c5e9d46c0d6ff
+          path: .preview-dependencies/three
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /build/
+            /examples/jsm/
+            /LICENSE
+      - name: Verify preserved source and geographic behavior
+        run: |
+          node world/tools/build-outer-borough-geodata.mjs --check
+          node --test world/tests/*.test.cjs world/tests/tools/geodata.test.mjs
+          git diff --exit-code
+      - name: Retrieve pinned survey and Build 71 generated data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 world/tools/fetch-build71-preview-assets.py --output "$RUNNER_TEMP/build71-assets"
+      - name: Assemble and validate the complete preview
+        run: |
+          BUILD71_ASSETS_ROOT="$RUNNER_TEMP/build71-assets" BUILD71_THREE_ROOT="$GITHUB_WORKSPACE/.preview-dependencies/three" node --test world/tests/ugn-build71-preview-assembly.test.mjs
+          node world/tools/build71-geography-preview.mjs --assets-root "$RUNNER_TEMP/build71-assets" --three-root "$GITHUB_WORKSPACE/.preview-dependencies/three" --output "$RUNNER_TEMP/build71-preview/world" --revision "$GITHUB_SHA"
+          cp geography-preview.html "$RUNNER_TEMP/build71-preview/index.html"
+          touch "$RUNNER_TEMP/build71-preview/.nojekyll"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build71-geography-preview
+          path: ${{ runner.temp }}/build71-preview
+          retention-days: 90
+          if-no-files-found: error
+      - name: Publish a separate immutable preview branch
+        id: preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/development/build71-nyc-geography"
+          export PREVIEW_BRANCH="preview/build71-geography-$(git rev-parse --short=12 HEAD)"
+          rsync -a "$RUNNER_TEMP/build71-preview/world/" world/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f world
+          git commit -m "Package isolated Build 71 geography preview [skip ci]"
+          git push origin "HEAD:refs/heads/$PREVIEW_BRANCH"
+          export PREVIEW_COMMIT="$(git rev-parse HEAD)"
+          export PREVIEW_URL="https://rawcdn.githack.com/$GITHUB_REPOSITORY/$PREVIEW_COMMIT/geography-preview.html"
+          python3 -c 'import json,os,pathlib; pathlib.Path("preview-link.json").write_text(json.dumps({"sourceCommit":os.environ["GITHUB_SHA"],"previewCommit":os.environ["PREVIEW_COMMIT"],"branch":os.environ["PREVIEW_BRANCH"],"url":os.environ["PREVIEW_URL"]},indent=2)+"\n")' \
+            || exit 1
+          printf 'Preview: %s\nSource: %s\n' "$PREVIEW_URL" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build71-geography-preview-link
+          path: preview-link.json
+          retention-days: 90

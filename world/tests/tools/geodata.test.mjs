@@ -14,6 +14,8 @@ test('geodata builds with default paths in a checkout containing spaces and non-
     fs.mkdirSync(path.join(dir, 'tools'));
     fs.mkdirSync(path.join(dir, 'js'));
     fs.copyFileSync(path.join(root, 'js/city-config.js'), path.join(dir, 'js/city-config.js'));
+    fs.copyFileSync(path.join(root, 'js/polygon.js'), path.join(dir, 'js/polygon.js'));
+    fs.copyFileSync(path.join(root, 'js/outer-borough-geodata.mjs'), path.join(dir, 'js/outer-borough-geodata.mjs'));
     for (const name of fs.readdirSync(path.join(root, 'tools'))) {
       if (name.endsWith('.mjs')) fs.copyFileSync(path.join(root, 'tools', name), path.join(dir, 'tools', name));
     }

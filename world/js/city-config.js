@@ -1,4 +1,5 @@
 import { GEO } from './nyc-geodata.js';
+import { OUTER_BOROUGH_GEODATA } from './outer-borough-geodata.mjs';
 import { pointInPolygon } from './polygon.js';
 
 // New York City spatial configuration & street database at true 1:1 scale, derived from the real geography in
@@ -255,16 +256,23 @@ const LIBERTY_ISLAND_POLYGON = islandPts('liberty');
 const ELLIS_ISLAND_POLYGON = islandPts('ellis');
 const MILL_ROCK_POLYGON = islandPts('millRock');
 const LIBERTY_STATUE_POS = { x: GEO.points.statueOfLiberty[0], z: GEO.points.statueOfLiberty[1] };
-const biggestRing = (rings) => rings.reduce((a, r) => (r.length > a.length ? r : a), rings[0]);
+const flatRingArea = (ring) => {
+  let area = 0;
+  for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) area += ring[j] * ring[i + 1] - ring[i] * ring[j + 1];
+  return Math.abs(area) * 0.5;
+};
+const biggestRing = (rings) => rings.reduce((a, r) => (flatRingArea(r) > flatRingArea(a) ? r : a), rings[0]);
+const OUTER_BOROUGHS = OUTER_BOROUGH_GEODATA.boroughs;
 const NJ_SHORELINE_POLYGON = toPts(GEO.boroughs.newJersey[0]);
-const BROOKLYN_POLYGONS = GEO.boroughs.brooklyn.map(toPts);
-const QUEENS_POLYGONS = GEO.boroughs.queens.map(toPts);
-const BRONX_POLYGONS = GEO.boroughs.bronx.map(toPts);
-const STATEN_ISLAND_POLYGON = toPts(biggestRing(GEO.boroughs.statenIsland));
+const BROOKLYN_POLYGONS = OUTER_BOROUGHS.brooklyn.map(toPts);
+const QUEENS_POLYGONS = OUTER_BOROUGHS.queens.map(toPts);
+const BRONX_POLYGONS = OUTER_BOROUGHS.bronx.map(toPts);
+const STATEN_ISLAND_POLYGONS = OUTER_BOROUGHS.statenIsland.map(toPts);
+const STATEN_ISLAND_POLYGON = toPts(biggestRing(OUTER_BOROUGHS.statenIsland));
 // Long Island's western end (Brooklyn & Queens) as one outline: Brooklyn's main ring then Queens' main ring share a
 // border; the land mesh only needs their union's outer shore, so keep both rings and let boroughs.js draw each
-const LONG_ISLAND_POLYGONS = [toPts(biggestRing(GEO.boroughs.brooklyn)), toPts(biggestRing(GEO.boroughs.queens))];
-const BRONX_POLYGON = toPts(biggestRing(GEO.boroughs.bronx));
+const LONG_ISLAND_POLYGONS = [toPts(biggestRing(OUTER_BOROUGHS.brooklyn)), toPts(biggestRing(OUTER_BOROUGHS.queens))];
+const BRONX_POLYGON = toPts(biggestRing(OUTER_BOROUGHS.bronx));
 const UPPER_MANHATTAN_POLYGON = toPts(GEO.upperManhattan);
 // Mainland beyond the city line (out to the fogged horizon)
 const WESTCHESTER_POLYGON = (() => {
@@ -275,7 +283,7 @@ const WESTCHESTER_POLYGON = (() => {
   return [{ x: -3500, z: minZ + 400 }, { x: 9000, z: minZ + 900 }, { x: 9000, z: -60000 }, { x: -3500, z: -60000 }];
 })();
 const NASSAU_POLYGON = (() => {
-  const Q = biggestRing(GEO.boroughs.queens);
+  const Q = biggestRing(OUTER_BOROUGHS.queens);
   let maxX = -Infinity;
   for (let i = 0; i < Q.length; i += 2) maxX = Math.max(maxX, Q[i]);
   return [{ x: maxX - 300, z: -9000 }, { x: 60000, z: -9000 }, { x: 60000, z: 9000 }, { x: maxX - 300, z: 9000 }];
@@ -742,6 +750,7 @@ export {
   UPPER_MANHATTAN_POLYGON,
   BRONX_POLYGON,
   STATEN_ISLAND_POLYGON,
+  STATEN_ISLAND_POLYGONS,
   RANDALLS_ISLAND_POLYGON,
   LIBERTY_ISLAND_POLYGON,
   LIBERTY_STATUE_POS,

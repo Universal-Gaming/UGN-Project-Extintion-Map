@@ -1,23 +1,59 @@
 import * as THREE from 'three/webgpu';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {loadPilot,loadTile,toWorld,toLonLat,inside,ownedTileData} from './nyc-survey.mjs';
-import {terrainPatch} from './nyc-terrain.mjs';
+import {loadPilot,loadTile,toWorld,toLonLat,inside,ownedTileData,canonicalOfflineTile} from './nyc-survey.mjs';
+import {surveyGroundPatch} from './survey-ground.mjs';
 import {loadSignalLocations,signalsInTile} from './nyc-signals.mjs';
 // Opt-in survey preview; normal world unchanged on data/geometry failure.
 export async function buildSurveyPilot(scene,boroughs,name){
  const raw=typeof name==='string'?await loadPilot(name):await loadTile(name);
- const data=typeof name==='string'?raw:ownedTileData(raw,name);
+ const tile=typeof name==='string'?canonicalOfflineTile(raw):name;
+ const data=tile?ownedTileData(raw,tile):raw;
  const group=new THREE.Group();group.name='UGNSurveyPilot';
  const isLand=(x,z)=>{const l=boroughs.landAt(x,z);return !!l&&!l.filler&&['brooklyn','queens','bronx','si','upper'].includes(l.borough);};
  const groundAt=(x,z)=>{const y=isLand(x,z)?boroughs.surveyTerrain?.sample(x,z):null;return Number.isFinite(y)?Math.max(0,y):null;};
  const baseAt=(x,z)=>groundAt(x,z)??0;
- if(boroughs.surveyTerrain){const patch=terrainPatch({bounds:data.bounds},groundAt,isLand,16);if(patch.indices.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(patch.points.flatMap(p=>[p.x,p.y??0,p.z]),3));g.setIndex(patch.indices);g.computeVertexNormals();group.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x52544b,roughness:1,side:THREE.DoubleSide})));}}
+ // A real street must not be drawn on top of an unrelated procedural street grid.
+ // Keep the baseline elevation where the DEM has no sample and leave water open.
+ const patch=surveyGroundPatch({bounds:data.bounds},groundAt,isLand);
+ if(patch.indices.length){
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(patch.points.flatMap(p=>[p.x,(p.y??0)+.04,p.z]),3));
+  g.setIndex(patch.indices);g.computeVertexNormals();
+  const cover=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x52544b,roughness:1,side:THREE.DoubleSide}));
+  cover.name='SurveyGroundCover';group.add(cover);
+ }
+ const missingHeightFootprints=data.missingHeightFootprints||[];
+ group.userData.survey={bounds:data.bounds,center:data.center,source:data.source||'live',
+  dataSource:data.dataSource||null,buildings:data.buildings.length,streets:data.streets.length,
+  measuredBuildings:data.buildings.length,missingHeights:data.missingHeights||0,
+  retainedMissingHeightFootprints:missingHeightFootprints.length,missingHeightOutlineRings:0,
+  groundTriangles:patch.indices.length/3};
  const geos=[],colliders=[],roadPositions=[],sidewalkPositions=[],labels=new Set();
  const facadePositions=[],facadeColors=[];
  const lampPoles=[],lampHeads=[],bins=[],markings=[],signalPoles=[],signalHeads=[],debris=[];
  const aftermath=new THREE.Group();aftermath.name='ExtinctionDebris';aftermath.visible=false;group.add(aftermath);
  const wallColor=new THREE.Color();
  try{
+ // The footprint is surveyed even when the source does not report a usable roof height.
+ // Keep each exterior and courtyard boundary at terrain level; do not invent a building volume.
+ for(const footprint of missingHeightFootprints)for(const polygon of footprint.polygons){
+ for(const [ringIndex,ring] of [polygon.outer,...polygon.holes].entries()){
+ const points=[];
+ for(let i=0;i<ring.length;i++){
+ const a=ring[i],b=ring[(i+1)%ring.length],dx=b.x-a.x,dz=b.z-a.z;
+ const length=Math.hypot(dx,dz);if(length<1e-7)continue;
+ const steps=Math.max(1,Math.ceil(length/8));
+ for(let j=0;j<steps;j++){const t=j/steps,x=a.x+dx*t,z=a.z+dz*t;points.push(new THREE.Vector3(x,baseAt(x,z)+.075,z));}
+ }
+ if(points.length<3)continue;
+ const line=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(points),
+  new THREE.LineBasicMaterial({color:0xb4a584,depthTest:true,depthWrite:false}));
+ line.name='SurveyFootprintWithoutHeight';
+ line.userData.survey={sourceId:footprint.sourceId??footprint.id,height:null,
+  reason:footprint.reason||'missing-height',boundary:ringIndex===0?'exterior':'hole'};
+ group.add(line);group.userData.survey.missingHeightOutlineRings++;
+ }
+ }
  for(const b of data.buildings)for(const polygon of b.polygons){
  const {outer,holes}=polygon;
  const base=baseAt(outer[0].x,outer[0].z);
@@ -120,7 +156,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  // Surveyed elevation is applied only in streamed tiles.
  const center=toWorld(...data.center);
  let disposed=false;
- return {colliders,center,data,groundAt,setExtinction(enabled){aftermath.visible=enabled;},hidden:changes.length,dispose(){
+ return {colliders,center,data,groundAt,source:data.source||'live',setExtinction(enabled){aftermath.visible=enabled;},hidden:changes.length,dispose(){
  if(disposed)return;disposed=true;
  for(const [mesh,i,original] of changes){mesh.setMatrixAt(i,original);mesh.instanceMatrix.needsUpdate=true;}
  scene.remove(group);group.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose();}});

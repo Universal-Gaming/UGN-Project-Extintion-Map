@@ -1,9 +1,14 @@
-import {tileAt,toLonLat,toWorld,inside} from './nyc-survey.mjs';
+import {tileAt,toLonLat,toWorld,inside,canonicalOfflineTile} from './nyc-survey.mjs';
 import {buildSurveyPilot} from './survey-pilot.js';
 // Citywide opt-in/default streaming: at most nine nearby outer-borough tiles, one request in flight.
 export function createSurveyStream(scene,boroughs,controller,{name,initial,report=()=>{}}){
  const active=new Map(),retry=new Map();let busy=false,next=0,desired=new Map(),extinction=false;
- if(initial)active.set(name,initial);
+ if(initial){
+ // An offline named pilot is one verified grid tile, not the wider live pilot
+ // window. Reuse it under its canonical ID so neighboring tiles can load now.
+ const tile=initial.source==='offline'?canonicalOfflineTile(initial.data):null;
+ active.set(tile?tile.id:name,initial);
+ }
  function remove(id,value){
  const gone=new Set(value.colliders),list=controller.colliders;
  for(let i=list.length-1;i>=0;i--)if(gone.has(list[i]))list.splice(i,1);

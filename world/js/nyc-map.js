@@ -13,6 +13,7 @@ import {
   QUEENS_POLYGONS,
   BRONX_POLYGONS,
   STATEN_ISLAND_POLYGON,
+  STATEN_ISLAND_POLYGONS,
   UPPER_MANHATTAN_POLYGON,
   WESTCHESTER_POLYGON,
   NASSAU_POLYGON,
@@ -236,7 +237,7 @@ function mapLayers() {
   // horizon fillers beyond the city line (not outlined); the East River & harbour islands
   L.land = new Path2D();
   for (const ring of rings([NJ_SHORELINE_POLYGON, ...(BROOKLYN_POLYGONS || []), ...(QUEENS_POLYGONS || []), ...(BRONX_POLYGONS || []),
-    STATEN_ISLAND_POLYGON, UPPER_MANHATTAN_POLYGON])) addRing(L.land, ring);
+    ...(STATEN_ISLAND_POLYGONS || [STATEN_ISLAND_POLYGON]), UPPER_MANHATTAN_POLYGON])) addRing(L.land, ring);
   L.fillers = new Path2D();
   for (const ring of rings([WESTCHESTER_POLYGON, NASSAU_POLYGON])) addRing(L.fillers, ring);
   L.islands = new Path2D();

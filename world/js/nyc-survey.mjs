@@ -1,3 +1,4 @@
+import {createOfflineTileReader} from './survey-offline.mjs';
 // NYC public GIS adapter. Coordinates are WGS84 longitude/latitude, heights are source feet.
 export const SOURCES = Object.freeze({
  buildings: { url:'https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0', fields:'FID,DOITT_ID,NAME,BIN,HEIGHTROOF,GROUNDELEV', id:'FID' },
@@ -44,26 +45,39 @@ export async function fetchFeatures(source,bounds,fetcher=fetch){
  return features;
 }
 function ring(coords){
- if(!Array.isArray(coords)||coords.length<4||coords.some(p=>!Array.isArray(p)||!p.slice(0,2).every(Number.isFinite)))return null;
+ if(!Array.isArray(coords)||coords.length<4||coords.some(p=>!Array.isArray(p)||p.length<2||!p.slice(0,2).every(Number.isFinite)))return null;
  const pts=coords.map(([lon,lat])=>toWorld(lon,lat));
  const first=pts[0],last=pts.at(-1);if(first.x===last.x&&first.z===last.z)pts.pop();
  return pts.length>=3?pts:null;
 }
 export function normalizeBuildings(features){
- const buildings=[];let missingHeights=0,invalid=0;
+ const buildings=[],missingHeightRecords=[],missingHeightFootprints=[];let missingHeights=0,invalid=0;
  for(const f of features){
  const p=f.properties||{},h=feet(p.HEIGHTROOF),ground=feet(p.GROUNDELEV);
- if(h===null||h<=0){missingHeights++;continue;}
+ const missing=h===null||h<=0;
+ const identity={id:p.DOITT_ID??p.FID??f.id,sourceId:p.FID??f.id,name:p.NAME??null,bin:p.BIN??null,groundElevation:ground};
  const polys=f.geometry?.type==='Polygon'?[f.geometry.coordinates]:f.geometry?.type==='MultiPolygon'?f.geometry.coordinates:[];
  const polygons=[];
  for(const rings of polys){
+ if(!Array.isArray(rings)||!rings.length){invalid++;continue;}
  const outer=ring(rings[0]),holes=rings.slice(1).map(ring);
  if(!outer||holes.some(v=>!v)){invalid++;continue;}
  polygons.push({outer,holes});
  }
- if(polygons.length)buildings.push({id:p.DOITT_ID??p.FID,sourceId:p.FID??f.id,name:p.NAME??null,bin:p.BIN??null,height:h,groundElevation:ground,polygons});
+ if(missing){
+ missingHeights++;
+ const reason=h===null?'missing-roof-height':'nonpositive-roof-height';
+ missingHeightRecords.push({...identity,reason,footprintRetained:polygons.length>0});
+ // Keep the surveyed shape and source geometry for correction/import. It is
+ // deliberately separate from the measured-height list the renderer extrudes.
+ if(polygons.length)missingHeightFootprints.push({...identity,height:null,reason,polygons,
+   geometry:f.geometry,sourceCrs:'EPSG:4326',sourceUrl:SOURCES.buildings.url,
+   sourceHeight:p.HEIGHTROOF??null,sourceGroundElevation:p.GROUNDELEV??null});
+ continue;
  }
- return {buildings,missingHeights,invalid};
+ if(polygons.length)buildings.push({...identity,height:h,polygons});
+ }
+ return {buildings,missingHeights,missingHeightRecords,missingHeightFootprints,invalid};
 }
 export function normalizeStreets(features){
  return features.flatMap(f=>{
@@ -73,7 +87,7 @@ export function normalizeStreets(features){
 }
 // Cache only complete normalized tiles, never failed or partial requests.
 // Browser cache storage is optional; tests and private browsing still work.
-const CACHE_NAME='ugn-nyc-survey-v3';
+const CACHE_NAME='ugn-nyc-survey-build71-geography-v1';
 const MAX_AGE=7*24*60*60*1000;
 async function openCache(){try{return typeof caches==='undefined'?null:await caches.open(CACHE_NAME);}catch{return null;}}
 async function cachedPilot(name,fetcher,load){
@@ -85,16 +99,37 @@ async function cachedPilot(name,fetcher,load){
  try{await store?.put(key,new Response(JSON.stringify({saved:Date.now(),data}),{headers:{'Content-Type':'application/json'}}));}catch{}
  return data;
 }
-const cache=new Map();
+// Keep injected data sources isolated in tests and consumers. Immutable offline
+// inputs are tried before the live-source cache, so an older query cannot mask
+// newly packaged, hash-verified geography.
+const cachesByFetcher=new WeakMap(),offlineByFetcher=new WeakMap();
+function memoryCache(fetcher){
+ if(!cachesByFetcher.has(fetcher))cachesByFetcher.set(fetcher,new Map());
+ return cachesByFetcher.get(fetcher);
+}
+function offlineReader(fetcher){
+ if(!offlineByFetcher.has(fetcher))offlineByFetcher.set(fetcher,createOfflineTileReader({fetcher}));
+ return offlineByFetcher.get(fetcher);
+}
+function liveProvenance(tileId=null){return {kind:'live',tileId,buildings:SOURCES.buildings.url,streets:SOURCES.streets.url,missingHeightFootprintsRetained:true};}
 export async function loadPilot(name,fetcher=fetch){
  if(!Object.hasOwn(PILOTS,name))throw Error('Unknown pilot');
+ const cache=memoryCache(fetcher);
  if(cache.has(name))return cache.get(name);
  const {bounds,center}=PILOTS[name];
- const pending=cachedPilot(name,fetcher,()=>Promise.all([fetchFeatures(SOURCES.buildings,bounds,fetcher),fetchFeatures(SOURCES.streets,bounds,fetcher)]).then(([b,s])=>{
- const result={...normalizeBuildings(b),streets:normalizeStreets(s),bounds,center,sourceCounts:{buildings:b.length,streets:s.length}};
+ const pending=(async()=>{
+ // Existing Manhattan is the immutable anchor. Its named pilot continues to
+ // use its original bounds and live query rather than replacing its geometry.
+ if(name!=='manhattan'){
+ const tile=tileAt(...center),offline=await offlineReader(fetcher)(tile);
+ if(offline)return {...offline,pilot:name,requestedCenter:[...center]};
+ }
+ return cachedPilot(name,fetcher,()=>Promise.all([fetchFeatures(SOURCES.buildings,bounds,fetcher),fetchFeatures(SOURCES.streets,bounds,fetcher)]).then(([b,s])=>{
+ const result={...normalizeBuildings(b),streets:normalizeStreets(s),bounds,center,pilot:name,source:'live',dataSource:liveProvenance(),sourceCounts:{buildings:b.length,streets:s.length}};
  if(!result.buildings.length||!result.streets.length)throw Error('Empty GIS pilot');
  return result;
- })).catch(e=>{cache.delete(name);throw e;});
+ }));
+ })().catch(e=>{cache.delete(name);throw e;});
  cache.set(name,pending);return pending;
 }
 
@@ -106,14 +141,33 @@ export function tileAt(lon,lat){
  const x=(-742700000+ix*40000)/1e7,z=(404900000+iz*30000)/1e7;
  return {id:'grid-'+ix+'-'+iz,bounds:[x,z,(-742700000+(ix+1)*40000)/1e7,(404900000+(iz+1)*30000)/1e7],center:[x+0.002,z+0.0015]};
 }
+// Only normalized, integrity-checked offline input may replace a named live
+// pilot with a grid tile. Match both its identity and its geographic extent.
+export function canonicalOfflineTile(data){
+ const source=data?.dataSource;
+ if(data?.source!=='offline'||source?.kind!=='offline'||!Array.isArray(data.center)||data.center.length!==2)return null;
+ const tile=tileAt(...data.center);
+ if(!tile||source.tileId!==tile.id||!Array.isArray(data.bounds)||data.bounds.length!==4||
+  !data.bounds.every((v,i)=>Number.isFinite(v)&&Math.abs(v-tile.bounds[i])<1e-9)||
+  !data.center.every((v,i)=>Number.isFinite(v)&&Math.abs(v-tile.center[i])<1e-9))return null;
+ return tile;
+}
 export async function loadTile(tile,fetcher=fetch){
- if(!tile||!/^grid-\d+-\d+$/.test(tile.id))throw Error('Invalid survey grid tile');
+ const canonical=Array.isArray(tile?.center)?tileAt(...tile.center):null;
+ if(!canonical||canonical.id!==tile.id||!Array.isArray(tile.bounds)||tile.bounds.length!==4||
+    tile.bounds.some((v,i)=>!Number.isFinite(v)||Math.abs(v-canonical.bounds[i])>1e-9)||
+    tile.center.length!==2||tile.center.some((v,i)=>!Number.isFinite(v)||Math.abs(v-canonical.center[i])>1e-9))throw Error('Invalid survey grid tile');
+ const cache=memoryCache(fetcher);
  if(cache.has(tile.id))return cache.get(tile.id);
- const pending=cachedPilot(tile.id,fetcher,()=>Promise.all([fetchFeatures(SOURCES.buildings,tile.bounds,fetcher),fetchFeatures(SOURCES.streets,tile.bounds,fetcher)]).then(([b,s])=>{
- const result={...normalizeBuildings(b),streets:normalizeStreets(s),bounds:tile.bounds,center:tile.center,sourceCounts:{buildings:b.length,streets:s.length}};
- if(!result.buildings.length&&!result.streets.length)throw Error('Empty survey grid tile');
+ const pending=(async()=>{
+ const offline=await offlineReader(fetcher)(canonical);
+ if(offline)return offline;
+ return cachedPilot(tile.id,fetcher,()=>Promise.all([fetchFeatures(SOURCES.buildings,tile.bounds,fetcher),fetchFeatures(SOURCES.streets,tile.bounds,fetcher)]).then(([b,s])=>{
+ const result={...normalizeBuildings(b),streets:normalizeStreets(s),bounds:tile.bounds,center:tile.center,source:'live',dataSource:liveProvenance(tile.id),sourceCounts:{buildings:b.length,streets:s.length}};
+ if(!result.buildings.length&&!result.streets.length){const e=Error('Empty survey grid tile');e.code=b.length||s.length?'UNRENDERABLE_TILE':'EMPTY_TILE';e.sourceCounts=result.sourceCounts;e.missingHeightFootprints=result.missingHeightFootprints;throw e;}
  return result;
- })).catch(e=>{cache.delete(tile.id);throw e;});
+ }));
+ })().catch(e=>{cache.delete(tile.id);throw e;});
  cache.set(tile.id,pending);
  while(cache.size>24)cache.delete(cache.keys().next().value);
  return pending;
@@ -160,5 +214,14 @@ export function ownedTileData(data,tile){
  if(points.length)pieces.push({...r,points});
  return pieces;
  });
- return {...data,buildings,streets};
+ const ownUnmeasured=list=>(list||[]).flatMap(b=>{
+ // Older archives retain only identifiers. Preserve that audit metadata;
+ // records with geometry must obey the same ownership as measured buildings.
+ if(!Array.isArray(b.polygons))return [b];
+ const polygons=b.polygons.filter(p=>polygonOwner(p)===tile.id);
+ return polygons.length?[{...b,polygons}]:[];
+ });
+ const missingHeightFootprints=ownUnmeasured(data.missingHeightFootprints);
+ const missingHeightRecords=ownUnmeasured(data.missingHeightRecords);
+ return {...data,buildings,streets,missingHeightFootprints,missingHeightRecords};
 }

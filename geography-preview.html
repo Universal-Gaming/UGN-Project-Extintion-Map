@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0b111b">
+  <title>Project: Extinction — NYC Geography Preview</title>
+  <style>
+    :root{color-scheme:dark;font:17px/1.6 system-ui,sans-serif;background:#0b111b;color:#e4eaf3}
+    body{max-width:850px;margin:8vh auto;padding:24px}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;letter-spacing:-.04em}h2{font-size:1.3rem;margin-top:2rem}
+    .eyebrow{color:#97d5e8;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem}p{max-width:70ch;color:#b8c5d5}.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0}
+    a{color:#b7e6f3}a.card{display:block;padding:18px;border:1px solid #3b506c;border-radius:9px;background:#152234;text-decoration:none;font-weight:650}a.card:hover,a.card:focus{border-color:#a5e7f6;background:#1e334b}small{color:#9aafc5}.note{border-left:3px solid #788ac1;padding-left:18px}
+  </style>
+</head>
+<body>
+  <p class="eyebrow">UGN Studios · Development preview</p>
+  <h1>Project: Extinction<br>New York City geography</h1>
+  <p>Explore the corrected borough coastlines using Build 71’s existing world and controls. The four neighborhood starts load packaged NYC building and street surveys.</p>
+  <div class="links">
+    <a class="card" href="./world/index.html?graphics=low">Start in Manhattan</a>
+    <a class="card" href="./world/index.html?survey=brooklyn&amp;graphics=low">Brooklyn survey</a>
+    <a class="card" href="./world/index.html?survey=queens&amp;graphics=low">Queens survey</a>
+    <a class="card" href="./world/index.html?survey=bronx&amp;graphics=low">Bronx survey</a>
+    <a class="card" href="./world/index.html?survey=staten&amp;graphics=low">Staten Island survey</a>
+  </div>
+  <h2>What is covered</h2>
+  <p>The outer-borough land outlines retain the complete recorded city source, including small islands. Detailed packaged building surveys cover four local areas. Beyond those areas, the world requests live survey data and retains its existing scenery if data is unavailable.</p>
+  <p class="note">This is an experimental geography preview. Full-city architectural accuracy, elevated roads, bridges and terrain transitions still need further work. Buildings with no usable source height appear as ground outlines. Use a WebGPU-capable browser; graphics start on low.</p>
+  <p><a href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/baseline-71/">Open the preserved Build 71</a> · <a href="./world/preview-verification.json">View the data verification report</a></p>
+</body>
+</html>
