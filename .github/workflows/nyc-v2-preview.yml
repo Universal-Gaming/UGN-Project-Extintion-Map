@@ -82,7 +82,7 @@ jobs:
           await page.waitForTimeout(12000);
           const result={status:response?.status(),title:await page.title(),canvasCount:await page.locator('canvas').count(),errors};
           console.log('V2_BROWSER_LOAD',JSON.stringify(result));
-          await page.screenshot({path:'v2-browser-screenshot.png',fullPage:true});
+          try{await page.screenshot({path:'v2-browser-screenshot.png',fullPage:false,animations:'disabled',timeout:10000});}catch(e){console.warn('Optional screenshot unavailable:',e.message);}
           await browser.close();
           if(result.status!==200||!result.title)throw Error('Explorer entrypoint failed');
           if(errors.length)throw Error('Browser runtime errors: '+errors.join('; ').slice(0,1000));
