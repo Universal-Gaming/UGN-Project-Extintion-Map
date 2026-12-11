@@ -1,0 +1,4526 @@
+{
+  "schema": 1,
+  "builder": "build-building-expansion",
+  "source": {
+    "schema": 1,
+    "builder": "build-building-expansion",
+    "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+    "sourceCRS": "EPSG:4326",
+    "sourceObjectIdField": "FID",
+    "fields": [
+      "FID",
+      "DOITT_ID",
+      "NAME",
+      "BIN",
+      "HEIGHTROOF",
+      "GROUNDELEV",
+      "FEAT_CODE",
+      "CNSTRCT_YR",
+      "LSTMODDATE",
+      "LSTSTATYPE",
+      "GEOMSOURCE"
+    ],
+    "sourceCount": 45456,
+    "sourceIdentityVerifiedAfterFetch": true,
+    "sourceEditingInfo": {
+      "lastEditDate": 1733608913896,
+      "schemaLastEditDate": 1733608913896,
+      "dataLastEditDate": 1733608913896
+    },
+    "fetchedAt": "2026-12-11T13:42:35.911Z",
+    "regions": [
+      {
+        "id": "flushing",
+        "center": [
+          -73.83,
+          40.76
+        ],
+        "radius": 4,
+        "bounds": [
+          -73.846,
+          40.748,
+          -73.81,
+          40.775
+        ],
+        "tiles": [
+          "grid-106-86",
+          "grid-106-87",
+          "grid-106-88",
+          "grid-106-89",
+          "grid-106-90",
+          "grid-106-91",
+          "grid-106-92",
+          "grid-106-93",
+          "grid-106-94",
+          "grid-107-86",
+          "grid-107-87",
+          "grid-107-88",
+          "grid-107-89",
+          "grid-107-90",
+          "grid-107-91",
+          "grid-107-92",
+          "grid-107-93",
+          "grid-107-94",
+          "grid-108-86",
+          "grid-108-87",
+          "grid-108-88",
+          "grid-108-89",
+          "grid-108-90",
+          "grid-108-91",
+          "grid-108-92",
+          "grid-108-93",
+          "grid-108-94",
+          "grid-109-86",
+          "grid-109-87",
+          "grid-109-88",
+          "grid-109-89",
+          "grid-109-90",
+          "grid-109-91",
+          "grid-109-92",
+          "grid-109-93",
+          "grid-109-94",
+          "grid-110-86",
+          "grid-110-87",
+          "grid-110-88",
+          "grid-110-89",
+          "grid-110-90",
+          "grid-110-91",
+          "grid-110-92",
+          "grid-110-93",
+          "grid-110-94",
+          "grid-111-86",
+          "grid-111-87",
+          "grid-111-88",
+          "grid-111-89",
+          "grid-111-90",
+          "grid-111-91",
+          "grid-111-92",
+          "grid-111-93",
+          "grid-111-94",
+          "grid-112-86",
+          "grid-112-87",
+          "grid-112-88",
+          "grid-112-89",
+          "grid-112-90",
+          "grid-112-91",
+          "grid-112-92",
+          "grid-112-93",
+          "grid-112-94",
+          "grid-113-86",
+          "grid-113-87",
+          "grid-113-88",
+          "grid-113-89",
+          "grid-113-90",
+          "grid-113-91",
+          "grid-113-92",
+          "grid-113-93",
+          "grid-113-94",
+          "grid-114-86",
+          "grid-114-87",
+          "grid-114-88",
+          "grid-114-89",
+          "grid-114-90",
+          "grid-114-91",
+          "grid-114-92",
+          "grid-114-93",
+          "grid-114-94"
+        ],
+        "sourceCount": 10225,
+        "sourceIdsSHA256": "46254fdf76c57f41cb03b70fd02970e54f249c4de8dadd17eb4a0ffa9f4aecfe"
+      },
+      {
+        "id": "east-175-bronx",
+        "center": [
+          -73.90954766944532,
+          40.84651011583574
+        ],
+        "radius": 4,
+        "bounds": [
+          -73.926,
+          40.832,
+          -73.89,
+          40.859
+        ],
+        "tiles": [
+          "grid-86-114",
+          "grid-86-115",
+          "grid-86-116",
+          "grid-86-117",
+          "grid-86-118",
+          "grid-86-119",
+          "grid-86-120",
+          "grid-86-121",
+          "grid-86-122",
+          "grid-87-114",
+          "grid-87-115",
+          "grid-87-116",
+          "grid-87-117",
+          "grid-87-118",
+          "grid-87-119",
+          "grid-87-120",
+          "grid-87-121",
+          "grid-87-122",
+          "grid-88-114",
+          "grid-88-115",
+          "grid-88-116",
+          "grid-88-117",
+          "grid-88-118",
+          "grid-88-119",
+          "grid-88-120",
+          "grid-88-121",
+          "grid-88-122",
+          "grid-89-114",
+          "grid-89-115",
+          "grid-89-116",
+          "grid-89-117",
+          "grid-89-118",
+          "grid-89-119",
+          "grid-89-120",
+          "grid-89-121",
+          "grid-89-122",
+          "grid-90-114",
+          "grid-90-115",
+          "grid-90-116",
+          "grid-90-117",
+          "grid-90-118",
+          "grid-90-119",
+          "grid-90-120",
+          "grid-90-121",
+          "grid-90-122",
+          "grid-91-114",
+          "grid-91-115",
+          "grid-91-116",
+          "grid-91-117",
+          "grid-91-118",
+          "grid-91-119",
+          "grid-91-120",
+          "grid-91-121",
+          "grid-91-122",
+          "grid-92-114",
+          "grid-92-115",
+          "grid-92-116",
+          "grid-92-117",
+          "grid-92-118",
+          "grid-92-119",
+          "grid-92-120",
+          "grid-92-121",
+          "grid-92-122",
+          "grid-93-114",
+          "grid-93-115",
+          "grid-93-116",
+          "grid-93-117",
+          "grid-93-118",
+          "grid-93-119",
+          "grid-93-120",
+          "grid-93-121",
+          "grid-93-122",
+          "grid-94-114",
+          "grid-94-115",
+          "grid-94-116",
+          "grid-94-117",
+          "grid-94-118",
+          "grid-94-119",
+          "grid-94-120",
+          "grid-94-121",
+          "grid-94-122"
+        ],
+        "sourceCount": 7428,
+        "sourceIdsSHA256": "243fb60bc69e9b736b4eb6bbae3fdb5529982b3395ede38eaf825ab03e6ea045"
+      },
+      {
+        "id": "downtown-brooklyn",
+        "center": [
+          -73.985,
+          40.6915
+        ],
+        "radius": 4,
+        "bounds": [
+          -74.002,
+          40.679,
+          -73.966,
+          40.706
+        ],
+        "tiles": [
+          "grid-67-63",
+          "grid-67-64",
+          "grid-67-65",
+          "grid-67-66",
+          "grid-67-67",
+          "grid-67-68",
+          "grid-67-69",
+          "grid-67-70",
+          "grid-67-71",
+          "grid-68-63",
+          "grid-68-64",
+          "grid-68-65",
+          "grid-68-66",
+          "grid-68-67",
+          "grid-68-68",
+          "grid-68-69",
+          "grid-68-70",
+          "grid-68-71",
+          "grid-69-63",
+          "grid-69-64",
+          "grid-69-65",
+          "grid-69-66",
+          "grid-69-67",
+          "grid-69-68",
+          "grid-69-69",
+          "grid-69-70",
+          "grid-69-71",
+          "grid-70-63",
+          "grid-70-64",
+          "grid-70-65",
+          "grid-70-66",
+          "grid-70-67",
+          "grid-70-68",
+          "grid-70-69",
+          "grid-70-70",
+          "grid-70-71",
+          "grid-71-63",
+          "grid-71-64",
+          "grid-71-65",
+          "grid-71-66",
+          "grid-71-67",
+          "grid-71-68",
+          "grid-71-69",
+          "grid-71-70",
+          "grid-71-71",
+          "grid-72-63",
+          "grid-72-64",
+          "grid-72-65",
+          "grid-72-66",
+          "grid-72-67",
+          "grid-72-68",
+          "grid-72-69",
+          "grid-72-70",
+          "grid-72-71",
+          "grid-73-63",
+          "grid-73-64",
+          "grid-73-65",
+          "grid-73-66",
+          "grid-73-67",
+          "grid-73-68",
+          "grid-73-69",
+          "grid-73-70",
+          "grid-73-71",
+          "grid-74-63",
+          "grid-74-64",
+          "grid-74-65",
+          "grid-74-66",
+          "grid-74-67",
+          "grid-74-68",
+          "grid-74-69",
+          "grid-74-70",
+          "grid-74-71",
+          "grid-75-63",
+          "grid-75-64",
+          "grid-75-65",
+          "grid-75-66",
+          "grid-75-67",
+          "grid-75-68",
+          "grid-75-69",
+          "grid-75-70",
+          "grid-75-71"
+        ],
+        "sourceCount": 11638,
+        "sourceIdsSHA256": "6914b3db7d2477ebff74ec3cbc6a8083a6655910f5610a5e839d5fef30e540d4"
+      },
+      {
+        "id": "long-island-city",
+        "center": [
+          -73.9435,
+          40.747
+        ],
+        "radius": 4,
+        "bounds": [
+          -73.962,
+          40.733,
+          -73.926,
+          40.76
+        ],
+        "tiles": [
+          "grid-77-81",
+          "grid-77-82",
+          "grid-77-83",
+          "grid-77-84",
+          "grid-77-85",
+          "grid-77-86",
+          "grid-77-87",
+          "grid-77-88",
+          "grid-77-89",
+          "grid-78-81",
+          "grid-78-82",
+          "grid-78-83",
+          "grid-78-84",
+          "grid-78-85",
+          "grid-78-86",
+          "grid-78-87",
+          "grid-78-88",
+          "grid-78-89",
+          "grid-79-81",
+          "grid-79-82",
+          "grid-79-83",
+          "grid-79-84",
+          "grid-79-85",
+          "grid-79-86",
+          "grid-79-87",
+          "grid-79-88",
+          "grid-79-89",
+          "grid-80-81",
+          "grid-80-82",
+          "grid-80-83",
+          "grid-80-84",
+          "grid-80-85",
+          "grid-80-86",
+          "grid-80-87",
+          "grid-80-88",
+          "grid-80-89",
+          "grid-81-81",
+          "grid-81-82",
+          "grid-81-83",
+          "grid-81-84",
+          "grid-81-85",
+          "grid-81-86",
+          "grid-81-87",
+          "grid-81-88",
+          "grid-81-89",
+          "grid-82-81",
+          "grid-82-82",
+          "grid-82-83",
+          "grid-82-84",
+          "grid-82-85",
+          "grid-82-86",
+          "grid-82-87",
+          "grid-82-88",
+          "grid-82-89",
+          "grid-83-81",
+          "grid-83-82",
+          "grid-83-83",
+          "grid-83-84",
+          "grid-83-85",
+          "grid-83-86",
+          "grid-83-87",
+          "grid-83-88",
+          "grid-83-89",
+          "grid-84-81",
+          "grid-84-82",
+          "grid-84-83",
+          "grid-84-84",
+          "grid-84-85",
+          "grid-84-86",
+          "grid-84-87",
+          "grid-84-88",
+          "grid-84-89",
+          "grid-85-81",
+          "grid-85-82",
+          "grid-85-83",
+          "grid-85-84",
+          "grid-85-85",
+          "grid-85-86",
+          "grid-85-87",
+          "grid-85-88",
+          "grid-85-89"
+        ],
+        "sourceCount": 5256,
+        "sourceIdsSHA256": "e5c28c2953e26047dfd079285179a3ff7105464efb5fb4b22ffd28a9d31b4e74"
+      },
+      {
+        "id": "south-bronx",
+        "center": [
+          -73.925,
+          40.826
+        ],
+        "radius": 4,
+        "bounds": [
+          -73.942,
+          40.814,
+          -73.906,
+          40.841
+        ],
+        "tiles": [
+          "grid-82-108",
+          "grid-82-109",
+          "grid-82-110",
+          "grid-82-111",
+          "grid-82-112",
+          "grid-82-113",
+          "grid-82-114",
+          "grid-82-115",
+          "grid-82-116",
+          "grid-83-108",
+          "grid-83-109",
+          "grid-83-110",
+          "grid-83-111",
+          "grid-83-112",
+          "grid-83-113",
+          "grid-83-114",
+          "grid-83-115",
+          "grid-83-116",
+          "grid-84-108",
+          "grid-84-109",
+          "grid-84-110",
+          "grid-84-111",
+          "grid-84-112",
+          "grid-84-113",
+          "grid-84-114",
+          "grid-84-115",
+          "grid-84-116",
+          "grid-85-108",
+          "grid-85-109",
+          "grid-85-110",
+          "grid-85-111",
+          "grid-85-112",
+          "grid-85-113",
+          "grid-85-114",
+          "grid-85-115",
+          "grid-85-116",
+          "grid-86-108",
+          "grid-86-109",
+          "grid-86-110",
+          "grid-86-111",
+          "grid-86-112",
+          "grid-86-113",
+          "grid-86-114",
+          "grid-86-115",
+          "grid-86-116",
+          "grid-87-108",
+          "grid-87-109",
+          "grid-87-110",
+          "grid-87-111",
+          "grid-87-112",
+          "grid-87-113",
+          "grid-87-114",
+          "grid-87-115",
+          "grid-87-116",
+          "grid-88-108",
+          "grid-88-109",
+          "grid-88-110",
+          "grid-88-111",
+          "grid-88-112",
+          "grid-88-113",
+          "grid-88-114",
+          "grid-88-115",
+          "grid-88-116",
+          "grid-89-108",
+          "grid-89-109",
+          "grid-89-110",
+          "grid-89-111",
+          "grid-89-112",
+          "grid-89-113",
+          "grid-89-114",
+          "grid-89-115",
+          "grid-89-116",
+          "grid-90-108",
+          "grid-90-109",
+          "grid-90-110",
+          "grid-90-111",
+          "grid-90-112",
+          "grid-90-113",
+          "grid-90-114",
+          "grid-90-115",
+          "grid-90-116"
+        ],
+        "sourceCount": 6111,
+        "sourceIdsSHA256": "5e1ab63f2c55fbee340774d388e6dfd2677c534e45e91ecb4cc07cf4aa9241b4"
+      },
+      {
+        "id": "staten-north-shore",
+        "center": [
+          -74.076,
+          40.636
+        ],
+        "radius": 4,
+        "bounds": [
+          -74.094,
+          40.622,
+          -74.058,
+          40.649
+        ],
+        "tiles": [
+          "grid-44-44",
+          "grid-44-45",
+          "grid-44-46",
+          "grid-44-47",
+          "grid-44-48",
+          "grid-44-49",
+          "grid-44-50",
+          "grid-44-51",
+          "grid-44-52",
+          "grid-45-44",
+          "grid-45-45",
+          "grid-45-46",
+          "grid-45-47",
+          "grid-45-48",
+          "grid-45-49",
+          "grid-45-50",
+          "grid-45-51",
+          "grid-45-52",
+          "grid-46-44",
+          "grid-46-45",
+          "grid-46-46",
+          "grid-46-47",
+          "grid-46-48",
+          "grid-46-49",
+          "grid-46-50",
+          "grid-46-51",
+          "grid-46-52",
+          "grid-47-44",
+          "grid-47-45",
+          "grid-47-46",
+          "grid-47-47",
+          "grid-47-48",
+          "grid-47-49",
+          "grid-47-50",
+          "grid-47-51",
+          "grid-47-52",
+          "grid-48-44",
+          "grid-48-45",
+          "grid-48-46",
+          "grid-48-47",
+          "grid-48-48",
+          "grid-48-49",
+          "grid-48-50",
+          "grid-48-51",
+          "grid-48-52",
+          "grid-49-44",
+          "grid-49-45",
+          "grid-49-46",
+          "grid-49-47",
+          "grid-49-48",
+          "grid-49-49",
+          "grid-49-50",
+          "grid-49-51",
+          "grid-49-52",
+          "grid-50-44",
+          "grid-50-45",
+          "grid-50-46",
+          "grid-50-47",
+          "grid-50-48",
+          "grid-50-49",
+          "grid-50-50",
+          "grid-50-51",
+          "grid-50-52",
+          "grid-51-44",
+          "grid-51-45",
+          "grid-51-46",
+          "grid-51-47",
+          "grid-51-48",
+          "grid-51-49",
+          "grid-51-50",
+          "grid-51-51",
+          "grid-51-52",
+          "grid-52-44",
+          "grid-52-45",
+          "grid-52-46",
+          "grid-52-47",
+          "grid-52-48",
+          "grid-52-49",
+          "grid-52-50",
+          "grid-52-51",
+          "grid-52-52"
+        ],
+        "sourceCount": 6208,
+        "sourceIdsSHA256": "13614c27e47fa0e6947502152e1a77e3ef7e86f845ad5967c2d2557093cc1dc0"
+      }
+    ],
+    "requestedUniqueTiles": 471,
+    "file": "building-source.geojson.gz",
+    "bytes": 8348825,
+    "sha256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+    "decodedBytes": 33528872,
+    "decodedSHA256": "c227c5cba6912e1bd566c8f9cafbf41e121e8ce96cceed8572547c5c9dd5269e",
+    "sourceIds": {
+      "file": "source-ids.json",
+      "count": 45456,
+      "sha256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec"
+    },
+    "semantics": {
+      "documentation": "https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_BuildingFootprints.md",
+      "height": "HEIGHTROOF is roof height above ground, in feet, not elevation above sea level.",
+      "ground": "GROUNDELEV is lowest building ground elevation in feet, generally referenced to NAVD88; it is retained separately from height.",
+      "missingHeight": "Zero or null HEIGHTROOF is unavailable. Preserve source footprints without inventing a volume.",
+      "identity": "FID identifies the record in this archived service; DOITT_ID is the consistent building key. BIN is not necessarily unique.",
+      "placeholder": "Feature code 1003 is a permit placeholder, not an accurate building footprint, and is excluded from building volumes."
+    },
+    "historicalSourceNote": "This archived service last-edit timestamp is retained; retrieval in 2026 does not imply its footprints were surveyed in 2026.",
+    "metadataSHA256": "fec9fb9caf6b2bdc76afadced8a7d2b11a3b187623fab2e5649d4fb4129c59de"
+  },
+  "counts": {
+    "sourceFeatures": 45456,
+    "selectedTiles": 471,
+    "preservedSelectedTiles": 196,
+    "generatedTiles": 275,
+    "nonemptyTiles": 252,
+    "emptySourceTiles": 23,
+    "measuredRecords": 27041,
+    "measuredPolygons": 27041,
+    "missingHeightRecords": 151,
+    "missingHeightPolygons": 151,
+    "placeholderRecords": 13,
+    "placeholderPolygons": 13,
+    "invalidPolygons": 0,
+    "polygonsOwnedByPreservedTiles": 17607,
+    "polygonsOwnedOutsideSelectedTiles": 640,
+    "sourceFeaturesPreservedByIdentity": 4,
+    "polygonsPreservedByIdentity": 4,
+    "uniqueMeasuredSourceIds": 27041
+  },
+  "outsideOwnerPolygons": [
+    {
+      "sourceId": 1667,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-90"
+    },
+    {
+      "sourceId": 3090,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-89"
+    },
+    {
+      "sourceId": 3371,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-43-47"
+    },
+    {
+      "sourceId": 3848,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-119"
+    },
+    {
+      "sourceId": 8102,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-110-95"
+    },
+    {
+      "sourceId": 9031,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-90-107"
+    },
+    {
+      "sourceId": 12331,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-85-107"
+    },
+    {
+      "sourceId": 15632,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-89"
+    },
+    {
+      "sourceId": 18308,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-78-80"
+    },
+    {
+      "sourceId": 19174,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 23101,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-122"
+    },
+    {
+      "sourceId": 26345,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-120"
+    },
+    {
+      "sourceId": 28799,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-75-62"
+    },
+    {
+      "sourceId": 29585,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-90"
+    },
+    {
+      "sourceId": 29959,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-91"
+    },
+    {
+      "sourceId": 38483,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-113"
+    },
+    {
+      "sourceId": 39549,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-67-72"
+    },
+    {
+      "sourceId": 40139,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-123"
+    },
+    {
+      "sourceId": 41256,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-90-107"
+    },
+    {
+      "sourceId": 42841,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-87"
+    },
+    {
+      "sourceId": 42930,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-78-80"
+    },
+    {
+      "sourceId": 46337,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-89"
+    },
+    {
+      "sourceId": 48801,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-63"
+    },
+    {
+      "sourceId": 49205,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-72-62"
+    },
+    {
+      "sourceId": 51247,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-71"
+    },
+    {
+      "sourceId": 51517,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-75-62"
+    },
+    {
+      "sourceId": 51520,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-75-62"
+    },
+    {
+      "sourceId": 52896,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-83-107"
+    },
+    {
+      "sourceId": 55978,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-90-107"
+    },
+    {
+      "sourceId": 58361,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-83-107"
+    },
+    {
+      "sourceId": 58679,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-77-80"
+    },
+    {
+      "sourceId": 58942,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-69-62"
+    },
+    {
+      "sourceId": 66179,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-70-62"
+    },
+    {
+      "sourceId": 66596,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-74-72"
+    },
+    {
+      "sourceId": 69069,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 69115,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-113"
+    },
+    {
+      "sourceId": 71945,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 72799,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-68-62"
+    },
+    {
+      "sourceId": 76484,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-120"
+    },
+    {
+      "sourceId": 76547,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-120"
+    },
+    {
+      "sourceId": 76648,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-90-123"
+    },
+    {
+      "sourceId": 77931,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-87"
+    },
+    {
+      "sourceId": 81288,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-64"
+    },
+    {
+      "sourceId": 81779,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-114"
+    },
+    {
+      "sourceId": 82482,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-87"
+    },
+    {
+      "sourceId": 82603,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-84-90"
+    },
+    {
+      "sourceId": 83289,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-113"
+    },
+    {
+      "sourceId": 84637,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-90"
+    },
+    {
+      "sourceId": 86641,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-113-85"
+    },
+    {
+      "sourceId": 87729,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-113-85"
+    },
+    {
+      "sourceId": 90110,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 100311,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-105-87"
+    },
+    {
+      "sourceId": 100552,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-71"
+    },
+    {
+      "sourceId": 100952,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-71"
+    },
+    {
+      "sourceId": 102009,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-80-90"
+    },
+    {
+      "sourceId": 102750,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-87"
+    },
+    {
+      "sourceId": 103322,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-86"
+    },
+    {
+      "sourceId": 104444,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-90"
+    },
+    {
+      "sourceId": 105552,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-68-62"
+    },
+    {
+      "sourceId": 106457,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-82"
+    },
+    {
+      "sourceId": 107070,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-109"
+    },
+    {
+      "sourceId": 107776,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-90"
+    },
+    {
+      "sourceId": 108516,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-112"
+    },
+    {
+      "sourceId": 109352,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-93-113"
+    },
+    {
+      "sourceId": 110301,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-108"
+    },
+    {
+      "sourceId": 110683,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-94-113"
+    },
+    {
+      "sourceId": 112252,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-116"
+    },
+    {
+      "sourceId": 113094,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-89-107"
+    },
+    {
+      "sourceId": 114192,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-110"
+    },
+    {
+      "sourceId": 114205,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-122"
+    },
+    {
+      "sourceId": 114739,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-107-95"
+    },
+    {
+      "sourceId": 116933,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-85-90"
+    },
+    {
+      "sourceId": 117939,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-115"
+    },
+    {
+      "sourceId": 121379,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 123320,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 125705,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 126275,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 128721,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-113"
+    },
+    {
+      "sourceId": 128812,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-113-85"
+    },
+    {
+      "sourceId": 129788,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-87"
+    },
+    {
+      "sourceId": 134023,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 136916,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-110"
+    },
+    {
+      "sourceId": 137745,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-90"
+    },
+    {
+      "sourceId": 139849,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-91"
+    },
+    {
+      "sourceId": 141026,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-89"
+    },
+    {
+      "sourceId": 142980,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-119"
+    },
+    {
+      "sourceId": 145148,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-113"
+    },
+    {
+      "sourceId": 146188,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-89"
+    },
+    {
+      "sourceId": 147310,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-111-95"
+    },
+    {
+      "sourceId": 149274,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-88"
+    },
+    {
+      "sourceId": 149319,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-118"
+    },
+    {
+      "sourceId": 150363,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-84"
+    },
+    {
+      "sourceId": 151076,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 151267,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-112"
+    },
+    {
+      "sourceId": 152201,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 154062,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-74-62"
+    },
+    {
+      "sourceId": 157226,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-89"
+    },
+    {
+      "sourceId": 157243,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 157571,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 162077,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-68-62"
+    },
+    {
+      "sourceId": 162476,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 164496,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-85"
+    },
+    {
+      "sourceId": 164929,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-91"
+    },
+    {
+      "sourceId": 169432,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 169504,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-113"
+    },
+    {
+      "sourceId": 170982,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-109-85"
+    },
+    {
+      "sourceId": 173072,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 173358,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 175174,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-46-43"
+    },
+    {
+      "sourceId": 176053,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-85"
+    },
+    {
+      "sourceId": 176630,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-71-62"
+    },
+    {
+      "sourceId": 181576,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-93-113"
+    },
+    {
+      "sourceId": 188292,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 188321,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-90-107"
+    },
+    {
+      "sourceId": 189815,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-75-62"
+    },
+    {
+      "sourceId": 190505,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 191492,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-85"
+    },
+    {
+      "sourceId": 192655,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 193719,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-118"
+    },
+    {
+      "sourceId": 195161,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-110-85"
+    },
+    {
+      "sourceId": 196242,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 197444,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 203013,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 203541,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 206649,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-118"
+    },
+    {
+      "sourceId": 209523,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-122"
+    },
+    {
+      "sourceId": 211642,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-49-43"
+    },
+    {
+      "sourceId": 212294,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-83-80"
+    },
+    {
+      "sourceId": 215094,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 215121,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-116"
+    },
+    {
+      "sourceId": 215359,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-82"
+    },
+    {
+      "sourceId": 215673,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-108"
+    },
+    {
+      "sourceId": 217253,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-90"
+    },
+    {
+      "sourceId": 217675,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-119"
+    },
+    {
+      "sourceId": 219675,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-85"
+    },
+    {
+      "sourceId": 223862,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-113"
+    },
+    {
+      "sourceId": 224139,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-123"
+    },
+    {
+      "sourceId": 225012,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-82"
+    },
+    {
+      "sourceId": 225106,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 226903,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-93"
+    },
+    {
+      "sourceId": 227036,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-113-85"
+    },
+    {
+      "sourceId": 227407,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-108"
+    },
+    {
+      "sourceId": 227419,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-85-107"
+    },
+    {
+      "sourceId": 228291,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 233272,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-44-43"
+    },
+    {
+      "sourceId": 234971,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-117"
+    },
+    {
+      "sourceId": 238809,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-66-67"
+    },
+    {
+      "sourceId": 240238,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 243737,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-89-107"
+    },
+    {
+      "sourceId": 244764,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-95"
+    },
+    {
+      "sourceId": 245224,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-82"
+    },
+    {
+      "sourceId": 247639,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-88"
+    },
+    {
+      "sourceId": 248509,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-113"
+    },
+    {
+      "sourceId": 249278,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-88"
+    },
+    {
+      "sourceId": 252720,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-94"
+    },
+    {
+      "sourceId": 255121,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-113"
+    },
+    {
+      "sourceId": 255364,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-88"
+    },
+    {
+      "sourceId": 256930,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-93"
+    },
+    {
+      "sourceId": 257594,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-112-95"
+    },
+    {
+      "sourceId": 258037,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-112-95"
+    },
+    {
+      "sourceId": 258451,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-108"
+    },
+    {
+      "sourceId": 261215,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-113-85"
+    },
+    {
+      "sourceId": 263098,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-87"
+    },
+    {
+      "sourceId": 264009,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-89"
+    },
+    {
+      "sourceId": 265145,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 265717,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-112-85"
+    },
+    {
+      "sourceId": 275902,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 276899,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 277255,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-93-123"
+    },
+    {
+      "sourceId": 277924,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-113"
+    },
+    {
+      "sourceId": 278474,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-68-62"
+    },
+    {
+      "sourceId": 278928,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-47-43"
+    },
+    {
+      "sourceId": 288465,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-113"
+    },
+    {
+      "sourceId": 290434,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 290720,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-112-95"
+    },
+    {
+      "sourceId": 291880,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 292146,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 299518,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-64"
+    },
+    {
+      "sourceId": 299893,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 300983,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 302191,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 302352,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-113"
+    },
+    {
+      "sourceId": 302386,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-82"
+    },
+    {
+      "sourceId": 304749,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 308879,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-91"
+    },
+    {
+      "sourceId": 313975,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 316029,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-123"
+    },
+    {
+      "sourceId": 317145,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-110"
+    },
+    {
+      "sourceId": 317289,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-85"
+    },
+    {
+      "sourceId": 317600,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 320338,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-123"
+    },
+    {
+      "sourceId": 324370,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-121"
+    },
+    {
+      "sourceId": 328245,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-78-80"
+    },
+    {
+      "sourceId": 331213,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-91"
+    },
+    {
+      "sourceId": 333957,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-116"
+    },
+    {
+      "sourceId": 334186,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-85"
+    },
+    {
+      "sourceId": 335855,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-90"
+    },
+    {
+      "sourceId": 336272,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-82-90"
+    },
+    {
+      "sourceId": 338327,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-110-85"
+    },
+    {
+      "sourceId": 341101,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 341249,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-94"
+    },
+    {
+      "sourceId": 344291,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-72-62"
+    },
+    {
+      "sourceId": 344792,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-119"
+    },
+    {
+      "sourceId": 345797,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-90"
+    },
+    {
+      "sourceId": 346306,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-111-95"
+    },
+    {
+      "sourceId": 346463,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-112"
+    },
+    {
+      "sourceId": 350182,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-123"
+    },
+    {
+      "sourceId": 350869,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-87-107"
+    },
+    {
+      "sourceId": 352161,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-109"
+    },
+    {
+      "sourceId": 353483,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-85-107"
+    },
+    {
+      "sourceId": 355786,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-78-80"
+    },
+    {
+      "sourceId": 358645,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-82"
+    },
+    {
+      "sourceId": 365426,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 368469,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-108"
+    },
+    {
+      "sourceId": 370971,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 371595,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-116"
+    },
+    {
+      "sourceId": 373035,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-46-43"
+    },
+    {
+      "sourceId": 373961,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-71"
+    },
+    {
+      "sourceId": 376616,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-87"
+    },
+    {
+      "sourceId": 377725,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-93"
+    },
+    {
+      "sourceId": 381472,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-89"
+    },
+    {
+      "sourceId": 381594,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-85-117"
+    },
+    {
+      "sourceId": 382751,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 383910,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 387419,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-91"
+    },
+    {
+      "sourceId": 388065,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 388328,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-70-62"
+    },
+    {
+      "sourceId": 389065,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-116"
+    },
+    {
+      "sourceId": 391393,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-110-85"
+    },
+    {
+      "sourceId": 393819,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 395885,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-111"
+    },
+    {
+      "sourceId": 398047,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-119"
+    },
+    {
+      "sourceId": 398209,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-84"
+    },
+    {
+      "sourceId": 401217,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-85-90"
+    },
+    {
+      "sourceId": 401919,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-73-62"
+    },
+    {
+      "sourceId": 402532,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 402948,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-78-80"
+    },
+    {
+      "sourceId": 403464,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-112"
+    },
+    {
+      "sourceId": 405142,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-49-43"
+    },
+    {
+      "sourceId": 405289,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-90-107"
+    },
+    {
+      "sourceId": 405805,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 408639,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-77-90"
+    },
+    {
+      "sourceId": 410389,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-123"
+    },
+    {
+      "sourceId": 414444,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-93"
+    },
+    {
+      "sourceId": 418195,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-84-90"
+    },
+    {
+      "sourceId": 420214,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-94-123"
+    },
+    {
+      "sourceId": 421627,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-121"
+    },
+    {
+      "sourceId": 427674,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-83-117"
+    },
+    {
+      "sourceId": 432704,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-66-64"
+    },
+    {
+      "sourceId": 433048,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-63"
+    },
+    {
+      "sourceId": 433150,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-107-95"
+    },
+    {
+      "sourceId": 433235,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 434244,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-95"
+    },
+    {
+      "sourceId": 434460,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-89"
+    },
+    {
+      "sourceId": 443896,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-87-107"
+    },
+    {
+      "sourceId": 447829,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-87"
+    },
+    {
+      "sourceId": 448554,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 449821,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-43-49"
+    },
+    {
+      "sourceId": 453324,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-121"
+    },
+    {
+      "sourceId": 456187,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-112"
+    },
+    {
+      "sourceId": 457610,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-109-85"
+    },
+    {
+      "sourceId": 457934,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-109"
+    },
+    {
+      "sourceId": 458374,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 461463,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 461661,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-71-62"
+    },
+    {
+      "sourceId": 462299,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-89-107"
+    },
+    {
+      "sourceId": 462871,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-114"
+    },
+    {
+      "sourceId": 462902,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 466984,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-63"
+    },
+    {
+      "sourceId": 467903,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-95"
+    },
+    {
+      "sourceId": 470951,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-87"
+    },
+    {
+      "sourceId": 471555,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-84-90"
+    },
+    {
+      "sourceId": 472725,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-94"
+    },
+    {
+      "sourceId": 478378,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-112-95"
+    },
+    {
+      "sourceId": 479428,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-71"
+    },
+    {
+      "sourceId": 481857,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-93-113"
+    },
+    {
+      "sourceId": 481861,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-95"
+    },
+    {
+      "sourceId": 483081,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 484307,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-43-50"
+    },
+    {
+      "sourceId": 484885,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-113"
+    },
+    {
+      "sourceId": 490405,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-93"
+    },
+    {
+      "sourceId": 492678,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 493152,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-118"
+    },
+    {
+      "sourceId": 495102,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 495392,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-72-62"
+    },
+    {
+      "sourceId": 498049,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-113"
+    },
+    {
+      "sourceId": 499580,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-91"
+    },
+    {
+      "sourceId": 503655,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 508968,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 509178,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-111-95"
+    },
+    {
+      "sourceId": 510789,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 513048,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-83-117"
+    },
+    {
+      "sourceId": 516078,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 517858,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-49-43"
+    },
+    {
+      "sourceId": 518532,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-95"
+    },
+    {
+      "sourceId": 518956,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-87"
+    },
+    {
+      "sourceId": 521832,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 521950,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-93"
+    },
+    {
+      "sourceId": 522388,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-85-90"
+    },
+    {
+      "sourceId": 523843,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-109"
+    },
+    {
+      "sourceId": 528772,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 529518,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-113"
+    },
+    {
+      "sourceId": 530206,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 531313,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-123"
+    },
+    {
+      "sourceId": 537712,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 537810,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-84"
+    },
+    {
+      "sourceId": 537897,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-90"
+    },
+    {
+      "sourceId": 537996,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 539558,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-95"
+    },
+    {
+      "sourceId": 544735,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-87"
+    },
+    {
+      "sourceId": 548343,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-82"
+    },
+    {
+      "sourceId": 551059,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 551247,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-82"
+    },
+    {
+      "sourceId": 553771,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-111"
+    },
+    {
+      "sourceId": 554711,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 555217,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-118"
+    },
+    {
+      "sourceId": 557081,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-111"
+    },
+    {
+      "sourceId": 558531,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-78-80"
+    },
+    {
+      "sourceId": 559110,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 560660,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-95"
+    },
+    {
+      "sourceId": 560731,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-43-47"
+    },
+    {
+      "sourceId": 563407,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-116"
+    },
+    {
+      "sourceId": 564353,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 564688,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-89-107"
+    },
+    {
+      "sourceId": 571977,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-71"
+    },
+    {
+      "sourceId": 577982,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-108"
+    },
+    {
+      "sourceId": 579236,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-89"
+    },
+    {
+      "sourceId": 579332,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-87"
+    },
+    {
+      "sourceId": 579538,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-94"
+    },
+    {
+      "sourceId": 582233,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-95"
+    },
+    {
+      "sourceId": 585529,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-49-43"
+    },
+    {
+      "sourceId": 586602,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-89"
+    },
+    {
+      "sourceId": 587757,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 591039,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 592421,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 597916,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-88"
+    },
+    {
+      "sourceId": 599520,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-110"
+    },
+    {
+      "sourceId": 599651,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 601177,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-93-123"
+    },
+    {
+      "sourceId": 601300,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-85-117"
+    },
+    {
+      "sourceId": 602862,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-73-62"
+    },
+    {
+      "sourceId": 603116,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-88-107"
+    },
+    {
+      "sourceId": 603348,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-112-95"
+    },
+    {
+      "sourceId": 604370,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 604375,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-90"
+    },
+    {
+      "sourceId": 604610,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-88"
+    },
+    {
+      "sourceId": 607302,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-63"
+    },
+    {
+      "sourceId": 609675,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-89"
+    },
+    {
+      "sourceId": 609961,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-43-47"
+    },
+    {
+      "sourceId": 610786,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-85"
+    },
+    {
+      "sourceId": 610818,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-85-90"
+    },
+    {
+      "sourceId": 612105,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 615983,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-77-80"
+    },
+    {
+      "sourceId": 616730,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-112"
+    },
+    {
+      "sourceId": 627287,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-86"
+    },
+    {
+      "sourceId": 629359,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-94-113"
+    },
+    {
+      "sourceId": 630338,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-85-117"
+    },
+    {
+      "sourceId": 637566,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-118"
+    },
+    {
+      "sourceId": 639161,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-113"
+    },
+    {
+      "sourceId": 642767,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 644971,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-115"
+    },
+    {
+      "sourceId": 646225,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-112"
+    },
+    {
+      "sourceId": 647262,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-116"
+    },
+    {
+      "sourceId": 648231,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-112-95"
+    },
+    {
+      "sourceId": 648345,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-77-90"
+    },
+    {
+      "sourceId": 648422,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-87"
+    },
+    {
+      "sourceId": 650571,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 651853,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-91"
+    },
+    {
+      "sourceId": 663898,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 665010,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 671796,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-110"
+    },
+    {
+      "sourceId": 671797,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-88-107"
+    },
+    {
+      "sourceId": 672879,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 675521,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-115"
+    },
+    {
+      "sourceId": 676937,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-86"
+    },
+    {
+      "sourceId": 679741,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-121"
+    },
+    {
+      "sourceId": 683336,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-112-95"
+    },
+    {
+      "sourceId": 687966,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-82-90"
+    },
+    {
+      "sourceId": 692435,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-89"
+    },
+    {
+      "sourceId": 692667,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 693741,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 694642,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 698562,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-119"
+    },
+    {
+      "sourceId": 700124,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-119"
+    },
+    {
+      "sourceId": 701195,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-87"
+    },
+    {
+      "sourceId": 702522,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-115"
+    },
+    {
+      "sourceId": 705553,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-83-117"
+    },
+    {
+      "sourceId": 708627,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 708780,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 711507,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-93"
+    },
+    {
+      "sourceId": 712194,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-90-123"
+    },
+    {
+      "sourceId": 712467,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-73-62"
+    },
+    {
+      "sourceId": 712587,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-122"
+    },
+    {
+      "sourceId": 715731,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-43-50"
+    },
+    {
+      "sourceId": 716295,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-87"
+    },
+    {
+      "sourceId": 716328,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-111-95"
+    },
+    {
+      "sourceId": 716354,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-82"
+    },
+    {
+      "sourceId": 717069,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-88"
+    },
+    {
+      "sourceId": 718847,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-118"
+    },
+    {
+      "sourceId": 718848,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-69-62"
+    },
+    {
+      "sourceId": 719724,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-93"
+    },
+    {
+      "sourceId": 721268,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-112-95"
+    },
+    {
+      "sourceId": 726685,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-123"
+    },
+    {
+      "sourceId": 727296,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 728522,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-119"
+    },
+    {
+      "sourceId": 729432,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-107-95"
+    },
+    {
+      "sourceId": 729561,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 730122,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-85-90"
+    },
+    {
+      "sourceId": 730600,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-74-62"
+    },
+    {
+      "sourceId": 731296,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-109"
+    },
+    {
+      "sourceId": 735312,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-91"
+    },
+    {
+      "sourceId": 735806,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-115"
+    },
+    {
+      "sourceId": 735840,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-113-85"
+    },
+    {
+      "sourceId": 736879,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 738377,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-108"
+    },
+    {
+      "sourceId": 739232,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-47-43"
+    },
+    {
+      "sourceId": 740478,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-112-85"
+    },
+    {
+      "sourceId": 741540,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 741721,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-84"
+    },
+    {
+      "sourceId": 743559,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 744028,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-113"
+    },
+    {
+      "sourceId": 744695,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-121"
+    },
+    {
+      "sourceId": 748008,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 749456,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-105-93"
+    },
+    {
+      "sourceId": 753987,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-118"
+    },
+    {
+      "sourceId": 755574,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-119"
+    },
+    {
+      "sourceId": 755936,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-94"
+    },
+    {
+      "sourceId": 761684,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-113-85"
+    },
+    {
+      "sourceId": 761943,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-63"
+    },
+    {
+      "sourceId": 762717,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-43-50"
+    },
+    {
+      "sourceId": 763183,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 763388,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-93"
+    },
+    {
+      "sourceId": 764910,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 766759,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 767086,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-90"
+    },
+    {
+      "sourceId": 768217,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-119"
+    },
+    {
+      "sourceId": 774514,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-85"
+    },
+    {
+      "sourceId": 775077,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-90-123"
+    },
+    {
+      "sourceId": 775468,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 777747,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-78-80"
+    },
+    {
+      "sourceId": 780773,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 781048,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 785881,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-69-62"
+    },
+    {
+      "sourceId": 789739,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-95"
+    },
+    {
+      "sourceId": 790179,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-87-107"
+    },
+    {
+      "sourceId": 795063,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-82-90"
+    },
+    {
+      "sourceId": 795103,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-78-80"
+    },
+    {
+      "sourceId": 795517,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-109"
+    },
+    {
+      "sourceId": 796104,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-94-123"
+    },
+    {
+      "sourceId": 799051,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-85"
+    },
+    {
+      "sourceId": 800166,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-123"
+    },
+    {
+      "sourceId": 801179,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-112-95"
+    },
+    {
+      "sourceId": 801252,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-109"
+    },
+    {
+      "sourceId": 806369,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-113"
+    },
+    {
+      "sourceId": 807744,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-122"
+    },
+    {
+      "sourceId": 808137,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-88-107"
+    },
+    {
+      "sourceId": 817110,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-112-85"
+    },
+    {
+      "sourceId": 817328,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-88"
+    },
+    {
+      "sourceId": 818466,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-110-95"
+    },
+    {
+      "sourceId": 821614,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-70"
+    },
+    {
+      "sourceId": 823442,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 826286,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-67-62"
+    },
+    {
+      "sourceId": 826801,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-112-85"
+    },
+    {
+      "sourceId": 832622,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 832783,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-87"
+    },
+    {
+      "sourceId": 833407,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-90"
+    },
+    {
+      "sourceId": 837192,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 838448,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 840699,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-94-113"
+    },
+    {
+      "sourceId": 840837,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-69"
+    },
+    {
+      "sourceId": 843406,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 844031,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-113-85"
+    },
+    {
+      "sourceId": 844171,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-82"
+    },
+    {
+      "sourceId": 844546,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-107"
+    },
+    {
+      "sourceId": 844587,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-87-107"
+    },
+    {
+      "sourceId": 847002,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-84-90"
+    },
+    {
+      "sourceId": 848996,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-89"
+    },
+    {
+      "sourceId": 850459,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-78-80"
+    },
+    {
+      "sourceId": 854733,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-69-62"
+    },
+    {
+      "sourceId": 855022,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-110-85"
+    },
+    {
+      "sourceId": 862402,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-91"
+    },
+    {
+      "sourceId": 865495,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-90"
+    },
+    {
+      "sourceId": 865976,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-95"
+    },
+    {
+      "sourceId": 868974,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 875008,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 875857,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-113-85"
+    },
+    {
+      "sourceId": 876028,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 876095,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-82"
+    },
+    {
+      "sourceId": 877248,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-95"
+    },
+    {
+      "sourceId": 883155,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-93-113"
+    },
+    {
+      "sourceId": 888668,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-88"
+    },
+    {
+      "sourceId": 890793,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-85"
+    },
+    {
+      "sourceId": 903665,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-113"
+    },
+    {
+      "sourceId": 906014,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-119"
+    },
+    {
+      "sourceId": 906552,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-77-90"
+    },
+    {
+      "sourceId": 906821,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-121"
+    },
+    {
+      "sourceId": 907323,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 907354,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 907411,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-106-95"
+    },
+    {
+      "sourceId": 907598,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-95"
+    },
+    {
+      "sourceId": 907879,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-112-95"
+    },
+    {
+      "sourceId": 908315,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-89"
+    },
+    {
+      "sourceId": 909082,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-95"
+    },
+    {
+      "sourceId": 909337,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 909795,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 911387,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 911688,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 911705,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 912004,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-67-62"
+    },
+    {
+      "sourceId": 912514,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 913006,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 913392,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-70-62"
+    },
+    {
+      "sourceId": 915982,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-85"
+    },
+    {
+      "sourceId": 916003,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-85"
+    },
+    {
+      "sourceId": 916338,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-82-90"
+    },
+    {
+      "sourceId": 918669,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-83"
+    },
+    {
+      "sourceId": 929011,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-43-47"
+    },
+    {
+      "sourceId": 931282,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-123"
+    },
+    {
+      "sourceId": 931871,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-118"
+    },
+    {
+      "sourceId": 931920,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-120"
+    },
+    {
+      "sourceId": 932745,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-113"
+    },
+    {
+      "sourceId": 934551,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-64"
+    },
+    {
+      "sourceId": 935144,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-69-62"
+    },
+    {
+      "sourceId": 935439,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-66"
+    },
+    {
+      "sourceId": 937294,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-73-62"
+    },
+    {
+      "sourceId": 937551,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-74-62"
+    },
+    {
+      "sourceId": 937622,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 938257,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-64"
+    },
+    {
+      "sourceId": 939158,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 940662,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-73-62"
+    },
+    {
+      "sourceId": 941165,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 941817,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-105-87"
+    },
+    {
+      "sourceId": 942671,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-66"
+    },
+    {
+      "sourceId": 942804,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-66-65"
+    },
+    {
+      "sourceId": 942826,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-87-107"
+    },
+    {
+      "sourceId": 943683,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-105-86"
+    },
+    {
+      "sourceId": 944813,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-88-107"
+    },
+    {
+      "sourceId": 945310,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-105-86"
+    },
+    {
+      "sourceId": 949539,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-66"
+    },
+    {
+      "sourceId": 950183,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-85-117"
+    },
+    {
+      "sourceId": 951874,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-120"
+    },
+    {
+      "sourceId": 953284,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 953974,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 954434,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-73-62"
+    },
+    {
+      "sourceId": 955928,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-64"
+    },
+    {
+      "sourceId": 957647,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-113"
+    },
+    {
+      "sourceId": 958193,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-66"
+    },
+    {
+      "sourceId": 958206,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 959620,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-112"
+    },
+    {
+      "sourceId": 961506,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-64"
+    },
+    {
+      "sourceId": 961533,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 961963,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-69-62"
+    },
+    {
+      "sourceId": 962352,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-75-62"
+    },
+    {
+      "sourceId": 962596,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 962897,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-75-62"
+    },
+    {
+      "sourceId": 963531,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 963623,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-75-62"
+    },
+    {
+      "sourceId": 964021,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-113-85"
+    },
+    {
+      "sourceId": 964293,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-119"
+    },
+    {
+      "sourceId": 964747,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-110-85"
+    },
+    {
+      "sourceId": 966455,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-90-107"
+    },
+    {
+      "sourceId": 966477,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-113"
+    },
+    {
+      "sourceId": 968876,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-111-85"
+    },
+    {
+      "sourceId": 969163,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-90"
+    },
+    {
+      "sourceId": 969747,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-82-117"
+    },
+    {
+      "sourceId": 970712,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 970962,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-90-107"
+    },
+    {
+      "sourceId": 971208,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-87-107"
+    },
+    {
+      "sourceId": 975850,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-113"
+    },
+    {
+      "sourceId": 977958,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-109"
+    },
+    {
+      "sourceId": 979432,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-112"
+    },
+    {
+      "sourceId": 982216,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-114"
+    },
+    {
+      "sourceId": 982980,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 983215,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-73-62"
+    },
+    {
+      "sourceId": 984313,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-114"
+    },
+    {
+      "sourceId": 984807,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-90"
+    },
+    {
+      "sourceId": 985861,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-89"
+    },
+    {
+      "sourceId": 986725,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-117"
+    },
+    {
+      "sourceId": 987044,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-110-85"
+    },
+    {
+      "sourceId": 988455,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-87-107"
+    },
+    {
+      "sourceId": 988502,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-82-117"
+    },
+    {
+      "sourceId": 989640,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-77-90"
+    },
+    {
+      "sourceId": 990800,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-81-108"
+    },
+    {
+      "sourceId": 991060,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-94-113"
+    },
+    {
+      "sourceId": 991766,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-108"
+    },
+    {
+      "sourceId": 992253,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-89-123"
+    },
+    {
+      "sourceId": 994652,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-113-85"
+    },
+    {
+      "sourceId": 996252,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-63"
+    },
+    {
+      "sourceId": 996734,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-90-123"
+    },
+    {
+      "sourceId": 999005,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-90"
+    },
+    {
+      "sourceId": 999163,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 999279,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-78-80"
+    },
+    {
+      "sourceId": 999404,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-78-80"
+    },
+    {
+      "sourceId": 1000445,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-123"
+    },
+    {
+      "sourceId": 1004312,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-115"
+    },
+    {
+      "sourceId": 1004467,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 1004475,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 1004561,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-87-107"
+    },
+    {
+      "sourceId": 1006529,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-114"
+    },
+    {
+      "sourceId": 1007432,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 1008236,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-75-62"
+    },
+    {
+      "sourceId": 1008351,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-65"
+    },
+    {
+      "sourceId": 1011033,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-110-85"
+    },
+    {
+      "sourceId": 1011360,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-108"
+    },
+    {
+      "sourceId": 1014143,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-69-62"
+    },
+    {
+      "sourceId": 1014480,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-80-80"
+    },
+    {
+      "sourceId": 1014850,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-64"
+    },
+    {
+      "sourceId": 1015285,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-88"
+    },
+    {
+      "sourceId": 1015777,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-66"
+    },
+    {
+      "sourceId": 1020168,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-78-80"
+    },
+    {
+      "sourceId": 1022288,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-68"
+    },
+    {
+      "sourceId": 1026324,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-123"
+    },
+    {
+      "sourceId": 1028330,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-79-80"
+    },
+    {
+      "sourceId": 1029891,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-44-43"
+    },
+    {
+      "sourceId": 1036450,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-89"
+    },
+    {
+      "sourceId": 1037398,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-93"
+    },
+    {
+      "sourceId": 1039196,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-78-80"
+    },
+    {
+      "sourceId": 1040255,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-93-123"
+    },
+    {
+      "sourceId": 1043887,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-93-123"
+    },
+    {
+      "sourceId": 1045128,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 1051616,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-122"
+    },
+    {
+      "sourceId": 1052958,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-82"
+    },
+    {
+      "sourceId": 1053087,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-85"
+    },
+    {
+      "sourceId": 1053367,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-91-123"
+    },
+    {
+      "sourceId": 1055713,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 1060136,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-90-123"
+    },
+    {
+      "sourceId": 1061804,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 1062977,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-92"
+    },
+    {
+      "sourceId": 1063309,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-76-67"
+    },
+    {
+      "sourceId": 1063721,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-87"
+    },
+    {
+      "sourceId": 1064623,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-92-123"
+    },
+    {
+      "sourceId": 1064921,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-87"
+    },
+    {
+      "sourceId": 1067160,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-67-62"
+    },
+    {
+      "sourceId": 1071545,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-110-95"
+    },
+    {
+      "sourceId": 1072887,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-114-85"
+    },
+    {
+      "sourceId": 1076029,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-115-87"
+    },
+    {
+      "sourceId": 1076091,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-86-82"
+    },
+    {
+      "sourceId": 1077836,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-75-62"
+    },
+    {
+      "sourceId": 1079134,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-90-107"
+    },
+    {
+      "sourceId": 1081806,
+      "kind": "buildings",
+      "polygon": 0,
+      "owner": "grid-95-116"
+    }
+  ],
+  "limitations": [
+    "These are bounded packaged regions from the archived source, not complete citywide building coverage.",
+    "Footprints and recorded roof heights support prismatic building volumes; facade and roof detail is not surveyed by this dataset.",
+    "Unavailable heights remain footprints without invented volume; code1003 placeholders are kept separately and are not accurate architecture.",
+    "Existing detailed cells are preserved before expansion data is merged; source grade and DEM alignment remain separate concerns."
+  ],
+  "packagedTiles": 257,
+  "measuredBuildingRecords": 27041,
+  "measuredBuildingPolygons": 27041,
+  "uniqueMeasuredSourceIds": 27041,
+  "uniqueMeasuredBuildingIds": 27041,
+  "retainedMissingHeightFootprints": 151,
+  "excludedPlaceholderFootprints": 13,
+  "originalDetailedTilesPreserved": 183,
+  "runtimeScope": "Packaged measured footprints load with nearby road cells. Outside packaged building coverage, bounded background building-only requests enrich existing road geometry without discarding it on failure."
+}

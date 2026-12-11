@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "builder": "build-citywide-road-tiles",
+  "source": {
+    "url": "https://services9.arcgis.com/1MbK4fp7GOXPpnXP/ArcGIS/rest/services/SDE_CSCL_Street_Segments/FeatureServer/5",
+    "file": "road-surface.json.gz",
+    "bytes": 3214921,
+    "sha256": "dd4f25526d452ab30b71c6770582a2a8d657584ac6704e0b20562ec5fdd3f546",
+    "decodedBytes": 8837100,
+    "decodedSHA256": "25a66fa7b2f1caf34e1b2677d55f881e0a081acf202158bb07f9da5f92c02bce",
+    "metadataSHA256": "5ee149702f9dd6c9e5e3510bd73b3ffa219dbfac1af9d1e31d374cd996401d77",
+    "archivedRawSHA256": "68a726c8d2845aaba2456aba8b00393e1e265e066a6780adea54d5466df64f18",
+    "sourceObjectIdsSHA256": "528dc6149543dc239170beb9d809015e1d34440efca231241a8d4a5582cb6b67",
+    "sourceCount": 119135
+  },
+  "grid": {
+    "west": -74.27,
+    "south": 40.49,
+    "east": -73.69,
+    "north": 40.919,
+    "longitudeStep": 0.004,
+    "latitudeStep": 0.003,
+    "columns": 145,
+    "rows": 143,
+    "ownership": "Canonical tileAt grid; east/north owner for shared-edge segments"
+  },
+  "policy": {
+    "roadTypes": [
+      1
+    ],
+    "fromLevel": 13,
+    "toLevel": 13,
+    "widthMinimumMetres": 2,
+    "widthMaximumMetres": 80,
+    "widthSourceUnits": "feet",
+    "widthScaleToMetres": 0.3048,
+    "coordinateRoundingMetres": 0.1,
+    "unknownGrades": "excluded",
+    "unknownWidths": "excluded",
+    "inventedWidths": 0,
+    "inventedLevels": 0,
+    "gradeMeaning": "CSCL code 13 means At Grade. Original source codes are retained, never recoded to zero.",
+    "sourceDocumentation": [
+      "https://data.cityofnewyork.us/api/views/exjm-f27b/files/cba8af99-6cd5-49fd-9019-b4a6c2d9dff7?download=true&filename=Centerline.pdf",
+      "https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_StreetCenterline.md"
+    ]
+  },
+  "counts": {
+    "sourceRecords": 96678,
+    "sourceFeatures": 96678,
+    "sourcePoints": 296567,
+    "sourceSegments": 199889,
+    "zeroLengthSegments": 3458,
+    "retainedSourceSegments": 196431,
+    "outsideGridSegments": 0,
+    "partiallyOutsideGridSegments": 0,
+    "clippedSegments": 234740,
+    "clippedStreetLines": 134987,
+    "generatedTiles": 6747,
+    "centerlineTiles": 6715,
+    "surfaceOnlyTiles": 32,
+    "surfaceStreetLines": 141379,
+    "surfaceClippedSegments": 245679,
+    "surfaceSourceFeatures": 96678,
+    "sourceLengthMetres": 10207342.990446197,
+    "retainedLengthMetres": 10207342.990446197,
+    "outsideGridLengthMetres": 0
+  },
+  "surfaceBuffer": {
+    "recordedRoadHalfWidth": true,
+    "inferredSidewalkWidthMetres": 1.8,
+    "selection": "Original source ribbon intersects the canonical tile; stored original line portion is clipped only to its width halo",
+    "extrapolatedEndpoints": 0,
+    "canonicalCenterlinesUnchanged": true
+  },
+  "limitations": [
+    "Road-only cells contain no surveyed building coverage; zero building records does not mean no buildings exist.",
+    "Only recorded Street type 1 with two at-grade endpoints and recorded 2–80 metre widths is included.",
+    "Endpoint grade codes are not surveyed continuous elevation profiles; terrain uses the existing DEM separately.",
+    "Only canonical cells whose center round-trips through tileAt are packaged; all other source segment length is accounted as outside-grid.",
+    "The caller must preserve existing detailed cells instead of replacing them with road-only data."
+  ],
+  "roadOnlyTiles": 6311,
+  "roadOnlyStreetLines": 124891,
+  "roadOnlySurfaceStreetLines": 130815,
+  "roadOnlyEdgeCells": 32,
+  "expandedStreetLines": 5504,
+  "expandedSurfaceStreetLines": 5767,
+  "expandedEdgeCells": 0,
+  "uniquePackagedRoadSourceIds": 93390,
+  "detailedTilesTakingPrecedence": 182,
+  "explicitSourceOutcomesPreserved": 0,
+  "runtimeScope": "Only nearby eligible outer-borough and existing upper-Manhattan survey land is rendered, at most nine active survey cells. Packaged building surveys take precedence; other road cells request measured building enrichment in one background worker."
+}
