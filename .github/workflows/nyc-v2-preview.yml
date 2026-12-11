@@ -82,7 +82,18 @@ jobs:
           await page.waitForTimeout(12000);
           const result={status:response?.status(),title:await page.title(),canvasCount:await page.locator('canvas').count(),errors};
           console.log('V2_BROWSER_LOAD',JSON.stringify(result));
-          try{await page.screenshot({path:'v2-browser-screenshot.png',fullPage:false,animations:'disabled',timeout:10000});}catch(e){console.warn('Optional screenshot unavailable:',e.message);}
+          if(result.canvasCount<1)throw Error('No rendering canvas present');
+          const screenshot=await page.screenshot({path:'v2-browser-screenshot.png',fullPage:false,animations:'disabled',timeout:30000});
+          if(screenshot.byteLength<10000)throw Error('Screenshot unexpectedly small');
+          await page.mouse.move(640,360);
+          await page.mouse.down();
+          await page.mouse.move(720,390,{steps:8});
+          await page.mouse.up();
+          await page.keyboard.press('ArrowUp');
+          await page.waitForTimeout(1500);
+          const after=await page.screenshot({path:'v2-browser-after-input.png',fullPage:false,animations:'disabled',timeout:30000});
+          if(after.byteLength<10000)throw Error('Post-input screenshot unexpectedly small');
+          console.log('V2_VISUAL_CAPTURE',JSON.stringify({beforeBytes:screenshot.byteLength,afterBytes:after.byteLength,canvasCount:result.canvasCount}));
           await browser.close();
           if(result.status!==200||!result.title)throw Error('Explorer entrypoint failed');
           if(errors.length)throw Error('Browser runtime errors: '+errors.join('; ').slice(0,1000));
@@ -92,8 +103,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: nyc-v2-browser-screenshot
-          path: v2-browser-screenshot.png
-          if-no-files-found: warn
+          path: |
+            v2-browser-screenshot.png
+            v2-browser-after-input.png
+          if-no-files-found: error
       - name: Upload preview bundle without production deployment
         uses: actions/upload-artifact@v4
         with:
