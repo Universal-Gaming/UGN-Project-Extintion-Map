@@ -35,11 +35,16 @@ jobs:
           with open('queens-3d-intake/archive-inventory.json','w') as f:json.dump(report,f,indent=2)
           print(json.dumps({k:v for k,v in report.items() if k!='members'}))
           PY
+      - name: Extract Queens CityGML feature index and inspect target IDs
+        timeout-minutes: 12
+        run: python world/tools/queens-citygml-target-index.py queens-3d-intake/DA_WISE_GML.zip queens-3d-intake
       - name: Upload small archive inventory (not the 916 MB source)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: queens-3d-archive-inventory
-          path: queens-3d-intake/archive-inventory.json
+          path: |
+            queens-3d-intake/archive-inventory.json
+            queens-3d-intake/citygml-target-index.json
           if-no-files-found: warn
           retention-days: 14
