@@ -34,3 +34,10 @@ This is an isolated geographic-data pipeline, NOT a playable Unreal Engine map. 
 - Validate Manhattan-to-Bronx and Manhattan-to-Queens geographic seams, bridges, roads, shorelines and cross-borough alignment. Validate the other borough interfaces with the same rules.
 - Reject any batch whose projection, tile origin, bounds or units differ from the frozen Manhattan reference; publish a seam error report rather than silently shifting data.
 - Generate Manhattan first as a coordinate-reference validation gate, then launch remaining borough batches in parallel using that frozen grid. Missing building heights must be reported, not used to block unrelated geometry generation.
+
+## Existing Manhattan preservation and seam contract (supersedes Manhattan regeneration)
+- The existing Manhattan map is the immutable geographic and visual anchor. Do NOT regenerate, replace, or reset Manhattan. Read its actual tile IDs, world origin, scale, rotation, terrain elevations, road endpoints, and asset transforms before adjacent generation.
+- Generate new areas outward from Manhattan with exactly the same global coordinate reference, grid origin, tile size, projection, height datum and world units. A planning grid assertion is not proof of compatibility with existing Manhattan assets.
+- Require edge checks for terrain height and normals, road and bridge endpoints, shoreline alignment, building ownership, collision, and cross-tile seams. Report any mismatch with IDs, coordinates and measured deltas; never silently snap or shift Manhattan.
+- Scope clarification: user explicitly requested the **whole New York State**, not only NYC's five boroughs. Do not represent five-borough generation as satisfying statewide coverage. Before scheduling statewide extraction, inventory existing Manhattan coverage and define scalable statewide source availability, boundaries, batches, storage and rendering limits. NYC borough work can be a first phase, not the whole state.
+- Existing stable Build 71 remains unchanged. New geometry must be verified in an isolated preview before any promotion.
