@@ -1,5 +1,8 @@
 name: Queens official 3D archive intake
 on:
+  push:
+    branches: [development/queens-geography-audit]
+    paths: ['.github/workflows/queens-3d-archive-intake.yml']
   workflow_dispatch:
 permissions:
   contents: read
