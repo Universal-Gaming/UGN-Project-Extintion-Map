@@ -83,3 +83,31 @@ Source references and checksums are in
 `world/tools/data/build71-geography/sources.json`,
 `world/tools/data/build71-geography/missing-height-footprints.metadata.json`,
 and the generated `world/js/outer-borough-geodata.mjs` provenance header.
+
+## Verification recorded on December 11, 2026
+
+Runtime source commit: `bfeb56f6ff810304ab7e83a6a015390effc45d49`.
+Packaged preview commit: `aaee7a5a02952ad0d1024a93872f04f16be7fcd0`.
+Workflow run `48774898179` passed 268 source/behavior tests and 3 complete-asset
+assembly tests, with no skipped tests. The workflow published only its separate
+preview branch. Main remained `93f00533055fd78065d04f9bcad18b43373ce799`.
+
+The live preview selection page was opened and its Brooklyn link verified. The
+cloud browser reported unavailable WebGPU and could not render the world.
+A separate Chromium 158.0.8127.0 environment provided WebGPU through SwiftShader.
+Both the corrected preview and exact unchanged Build 71 reached the original
+"Preparing shadows and the first frame..." stage and then became unresponsive.
+The corrected preview reached that stage in 13 seconds, the unchanged baseline
+in 10 seconds. Neither completed its first frame within the bounded attempt.
+The baseline had no survey pilot enabled, demonstrating that the added geography
+is not required to reproduce this local first-frame symptom. This does not prove
+that the exact underlying graphics cause is known or that either map renders
+correctly on other hardware.
+
+The corrected preview completed borough, building, DEM, survey, traffic,
+controller, culling and UI initialization before the graphics stall. No
+application exception or GPU-device-loss event was recorded in either local
+attempt. A valid rendered-map screenshot and camera-movement confirmation remain
+unverified. Continue geography acceptance using the actual preserved foundation;
+do not count canvas existence, exported image files or a green packaging job as
+successful visual/gameplay verification.
