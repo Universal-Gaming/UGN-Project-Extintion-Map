@@ -5,6 +5,7 @@ on:
     paths:
       - 'world/tools/ugn-queens-pilot-gis.mjs'
       - 'world/tools/ugn-queens-validate-gis.mjs'
+      - 'world/tools/ugn-queens-height-lookup.mjs'
       - '.github/workflows/queens-gis.yml'
       - 'world/js/nyc-survey.mjs'
       - 'world/js/survey-offline.mjs'
@@ -29,6 +30,8 @@ jobs:
         run: node world/tools/ugn-queens-pilot-gis.mjs queens-pilot-tiles
       - name: Validate duplicate building IDs and missing heights
         run: node world/tools/ugn-queens-validate-gis.mjs queens-pilot-tiles
+      - name: Recheck missing building heights against official NYC source
+        run: node world/tools/ugn-queens-height-lookup.mjs queens-pilot-tiles
       - name: Upload Queens pilot GIS data and manifest
         if: always()
         uses: actions/upload-artifact@v4
