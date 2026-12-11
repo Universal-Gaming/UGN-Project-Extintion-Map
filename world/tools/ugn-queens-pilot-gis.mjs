@@ -4,7 +4,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
-import {PILOTS,tileAt,loadTile} from '../js/nyc-survey.mjs';
+import {PILOTS,tileAt,loadTile,ownedTileData} from '../js/nyc-survey.mjs';
 import {validateTilePayload,TILE_FORMAT,TILE_MAX_COMPRESSED,TILE_MAX_DECODED} from '../js/survey-offline.mjs';
 const out=process.argv[2]||'queens-pilot-tiles';
 await mkdir(out,{recursive:true});
@@ -28,7 +28,7 @@ for(const [i,tile] of candidates.entries()){
   if(err?.code==='UNRENDERABLE_TILE'){unrenderable[tile.id]={sourceCounts:err.sourceCounts};continue;}
   failures[tile.id]=err?.message||'Unknown GIS error';continue;
  }
- const payload={version:TILE_FORMAT,id:tile.id,bounds:tile.bounds,raw};
+ // Intersecting GIS queries repeat features in adjacent tiles. Keep only\n // geometries owned by this tile, and clip road segments at tile edges.\n const owned=ownedTileData(raw,tile);\n const payload={version:TILE_FORMAT,id:tile.id,bounds:tile.bounds,raw:owned};
  validateTilePayload(payload,tile);
  const json=Buffer.from(JSON.stringify(payload)),compressed=gzipSync(json,{level:9});
  if(json.length>TILE_MAX_DECODED||compressed.length>TILE_MAX_COMPRESSED)throw Error('Tile exceeds payload budget: '+tile.id);
@@ -36,7 +36,7 @@ for(const [i,tile] of candidates.entries()){
  const sha256=createHash('sha256').update(compressed).digest('hex');
  const file=tile.id+'-'+sha256.slice(0,16)+'.json.gz';
  await writeFile(join(out,file),compressed);
- tiles[tile.id]={file,sha256,bytes:compressed.length,decodedBytes:json.length,bounds:tile.bounds,sourceCounts:raw.sourceCounts,renderableBuildings:raw.buildings.length,streetLines:raw.streets.length,missingHeights:raw.missingHeights};
+ tiles[tile.id]={file,sha256,bytes:compressed.length,decodedBytes:json.length,bounds:tile.bounds,sourceCounts:raw.sourceCounts,renderableBuildings:owned.buildings.length,streetLines:owned.streets.length,missingHeights:raw.missingHeights};
 }
 const report={version:TILE_FORMAT,scope:'Queens pilot 3x3 grid ONLY; not complete Queens, not a gameplay build',center:center.id,requestedTiles:candidates.length,generatedTiles:Object.keys(tiles).length,emptyTiles:empty,unrenderableTiles:unrenderable,failures,tiles};
 await writeFile(join(out,'manifest.json'),JSON.stringify(report,null,2));
