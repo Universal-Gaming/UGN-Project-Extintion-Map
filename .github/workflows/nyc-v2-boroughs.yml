@@ -26,7 +26,7 @@ jobs:
         run: node --check world/tools/nyc-v2-borough-batch.mjs
       - name: Generate Manhattan-aligned borough reference batch
         timeout-minutes: 32
-        run: node world/tools/nyc-v2-borough-batch.mjs ${{ matrix.borough }} nyc-v2-${{ matrix.borough }}
+        run: node world/tools/nyc-v2-borough-batch.mjs ${{ matrix.borough }} nyc-v2-${{ matrix.borough }} 3
       - name: Validate GIS payloads
         run: node world/tools/ugn-queens-validate-gis.mjs nyc-v2-${{ matrix.borough }}
       - name: Upload report and tiles
