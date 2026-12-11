@@ -1,0 +1,34 @@
+name: NYC V2 master GIS report
+on:
+  workflow_run:
+    workflows: ['NYC V2 four-borough GIS reference batches']
+    types: [completed]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  reconcile:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'development/nyc-geography-v2'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: development/nyc-geography-v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: nyc-v2-*
+          path: nyc-v2-artifacts
+      - name: Reconcile four borough manifests
+        run: node world/tools/nyc-v2-master-report.mjs
+      - name: Upload master audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nyc-v2-master-report
+          path: nyc-v2-master/
+          if-no-files-found: warn
