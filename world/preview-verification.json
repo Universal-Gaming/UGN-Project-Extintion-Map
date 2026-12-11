@@ -1,0 +1,3043 @@
+{
+  "schema": 1,
+  "assembler": "build71-geography-preview",
+  "revision": "bfeb56f6ff810304ab7e83a6a015390effc45d49",
+  "base71Commit": "95436037cf12d5327dd29a950e94295f36bd29e7",
+  "scope": "Build 71 foundation with official outer-borough land and 183 bounded survey tiles; not complete citywide building coverage or gameplay verification",
+  "verification": {
+    "inputIntegrity": "passed",
+    "canonicalGrid": "passed",
+    "uniqueMeasuredPolygonOwnership": "passed",
+    "sourceIdentity": "passed",
+    "missingHeightGeometry": "passed",
+    "browserRendering": "not-run",
+    "gameplay": "not-run"
+  },
+  "sources": {
+    "repository": "Universal-Gaming/UGN-Project-Extintion-Map",
+    "sourceRun": 48761880295,
+    "threeEngine": {
+      "repository": "mrdoob/three.js",
+      "commit": "1d3772857eb8970ce24b3757980c5e9d46c0d6ff",
+      "license": "MIT",
+      "sourceIndexSHA256": "45df97d09391859634614380359de383918d254fa1d35f509856dc86afb575cc",
+      "assembledIndexSHA256": "1f38e8115157d269722b36337f12458c6dfc2cc9c1f3321dbfb109323fa63d22",
+      "importMap": {
+        "three": "./vendor/three/build/three.webgpu.js",
+        "three/webgpu": "./vendor/three/build/three.webgpu.js",
+        "three/tsl": "./vendor/three/build/three.tsl.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      },
+      "files": [
+        {
+          "path": "build/three.core.js",
+          "bytes": 1493509,
+          "sha256": "5658d4d797d41da9eebfd28770dc7def572b2dc68b1ba16d4dcf421c414ce0a2",
+          "imports": []
+        },
+        {
+          "path": "build/three.nodes.js",
+          "bytes": 1089086,
+          "sha256": "44c86b23e758c86bc9b3bc1bcd1e4479a873db6fe772412edc50b5221487c9f2",
+          "imports": [
+            "./three.core.js"
+          ]
+        },
+        {
+          "path": "build/three.tsl.js",
+          "bytes": 10093,
+          "sha256": "d82d12955fcb45f540145fca8181c04f6d541e02e3f574f54bb3fabcbe004179",
+          "imports": [
+            "./three.nodes.js",
+            "./three.core.js"
+          ]
+        },
+        {
+          "path": "build/three.webgpu.js",
+          "bytes": 1369577,
+          "sha256": "c3a858c036622510af733b0aa432e4034108f9d4aaa8e756b4c65d9bb7338b8f",
+          "imports": [
+            "./three.core.js",
+            "./three.nodes.js"
+          ]
+        },
+        {
+          "path": "examples/jsm/geometries/LoftGeometry.js",
+          "bytes": 8761,
+          "sha256": "e49b03dc9b057fe4ba1a12e3a5dabd99d28ede21ce7ea87394efedeb8b4a5e53",
+          "imports": [
+            "three"
+          ]
+        },
+        {
+          "path": "examples/jsm/lighting/ClusteredLighting.js",
+          "bytes": 4240,
+          "sha256": "28d00d4a745a8927d7e0f0d8664d94d23d98ffea120ff54183b40973be45bf17",
+          "imports": [
+            "three/webgpu",
+            "../tsl/lighting/ClusteredLightsNode.js"
+          ]
+        },
+        {
+          "path": "examples/jsm/lights/SunLight.js",
+          "bytes": 2225,
+          "sha256": "a823d549b8fc001b5fd41f0e5e690628fcb21f25b96b9627d5ca8feffeda8bf2",
+          "imports": [
+            "three",
+            "./SunLightShadow.js"
+          ]
+        },
+        {
+          "path": "examples/jsm/lights/SunLightNode.js",
+          "bytes": 1148,
+          "sha256": "d64be448da7631e35c8382b4b80906326613739f4891301820886bddaaf9c337",
+          "imports": [
+            "three/webgpu",
+            "three/tsl",
+            "./SunShadowNode.js"
+          ]
+        },
+        {
+          "path": "examples/jsm/lights/SunLightShadow.js",
+          "bytes": 9326,
+          "sha256": "fd3ecd1e7d426813607f2829a1f767c0473ddbf3b3507d1cc9cca888a6839e31",
+          "imports": [
+            "three"
+          ]
+        },
+        {
+          "path": "examples/jsm/lights/SunShadowNode.js",
+          "bytes": 8825,
+          "sha256": "3e5e7f347c49f59b946b6958f2b88863fc7ee38fd6b992917f4a6c2f2190654c",
+          "imports": [
+            "three/webgpu",
+            "three/tsl"
+          ]
+        },
+        {
+          "path": "examples/jsm/objects/SkyMesh.js",
+          "bytes": 29230,
+          "sha256": "5d0684175ea0b33bf3d2a4b8ea493816dbaa68a6a79c72b8dc5eb33e2a6570ad",
+          "imports": [
+            "three/webgpu",
+            "three/tsl"
+          ]
+        },
+        {
+          "path": "examples/jsm/tsl/display/BloomNode.js",
+          "bytes": 17230,
+          "sha256": "e7a39bf41581b5ada6463dfd2e571c6fff27648e459cc0d7fd13d64bbcf0f6ea",
+          "imports": [
+            "three/webgpu",
+            "three/tsl"
+          ]
+        },
+        {
+          "path": "examples/jsm/tsl/display/boxBlur.js",
+          "bytes": 2748,
+          "sha256": "fa6f4ce3c9b1205fa3cc8a9da7783e57405402b6aa62a4bd984a8b0ac5ded115",
+          "imports": [
+            "three/tsl"
+          ]
+        },
+        {
+          "path": "examples/jsm/tsl/display/DenoiseNode.js",
+          "bytes": 58596,
+          "sha256": "982e86b5684a92ae3ebfaccc897969fc1b275267824dbc40ea110646b84ee44a",
+          "imports": [
+            "three/webgpu",
+            "three/tsl"
+          ]
+        },
+        {
+          "path": "examples/jsm/tsl/display/FSR1Node.js",
+          "bytes": 15359,
+          "sha256": "f968f97cd733a97c51bbe3bf06c495a280be53fe0da95b5b8fd8781208447d47",
+          "imports": [
+            "three/webgpu",
+            "three/tsl"
+          ]
+        },
+        {
+          "path": "examples/jsm/tsl/display/GTAONode.js",
+          "bytes": 23409,
+          "sha256": "fda6ab2d75fef78202227f68ce66697ee15ca415cda911160aba7d7f999babf6",
+          "imports": [
+            "three/webgpu",
+            "three/tsl"
+          ]
+        },
+        {
+          "path": "examples/jsm/tsl/display/ImportanceSampledEnvironment.js",
+          "bytes": 16680,
+          "sha256": "51d331a9053a03bb9cbb8a7a2d53d9952ea88d4009820628763bc412f9a66150",
+          "imports": [
+            "three/tsl",
+            "three/webgpu",
+            "../utils/SpecularHelpers.js"
+          ]
+        },
+        {
+          "path": "examples/jsm/tsl/display/SSRNode.js",
+          "bytes": 45824,
+          "sha256": "86ec666467b97d9e1a397d06d6ffb84efe82ea863ffc2da43db95b746532d393",
+          "imports": [
+            "three/tsl",
+            "three/webgpu",
+            "../utils/RNoise.js",
+            "../utils/SpecularHelpers.js",
+            "./boxBlur.js",
+            "./ImportanceSampledEnvironment.js"
+          ]
+        },
+        {
+          "path": "examples/jsm/tsl/lighting/ClusteredLightsNode.js",
+          "bytes": 30391,
+          "sha256": "b630754af89855a58daf082a3ca677007b1089912de61a3bdeb68c38c3da3c04",
+          "imports": [
+            "three/webgpu",
+            "three/tsl"
+          ]
+        },
+        {
+          "path": "examples/jsm/tsl/utils/RNoise.js",
+          "bytes": 1499,
+          "sha256": "a235650eba39528ff10f987c497552c65a3affc4633591f34aae24b4ae98a20b",
+          "imports": [
+            "three/tsl"
+          ]
+        },
+        {
+          "path": "examples/jsm/tsl/utils/SpecularHelpers.js",
+          "bytes": 12322,
+          "sha256": "55b5b399aa03e5b384dee384a57e8bcc17372a1c200ccf11634ac3317f9b5bed",
+          "imports": [
+            "three/tsl"
+          ]
+        },
+        {
+          "path": "examples/jsm/utils/BufferGeometryUtils.js",
+          "bytes": 40071,
+          "sha256": "37aa68a6eb05645d54c54d4df493b1b0a118810daf51cdc726423e1125c31a93",
+          "imports": [
+            "three"
+          ]
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1081,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+          "imports": []
+        }
+      ]
+    },
+    "boroughArchives": [
+      {
+        "borough": "bronx",
+        "source": "https://github.com/Universal-Gaming/UGN-Project-Extintion-Map/actions/runs/48761880295/artifacts/16511480052",
+        "artifactId": 16511480052,
+        "sha256": "b2ffd3394083f0840b5f30fa2116863a0a93467891632646839d324b3cec0c5e",
+        "bytes": 1167899,
+        "manifestSHA256": "c21432e6c075deb070f4867fef5c636cbce42043de89c70814d0267250c4d0a6"
+      },
+      {
+        "borough": "queens",
+        "source": "https://github.com/Universal-Gaming/UGN-Project-Extintion-Map/actions/runs/48761880295/artifacts/16511386896",
+        "artifactId": 16511386896,
+        "sha256": "b3fb022176266e09fbffdb899591d8d1165310583b6940fb2f72150d9e3183b0",
+        "bytes": 604300,
+        "manifestSHA256": "4e33c6efb3145abdc298f290e16b8ceadb2a7aae4eefa393ea2f61be6e0269ee"
+      },
+      {
+        "borough": "staten",
+        "source": "https://github.com/Universal-Gaming/UGN-Project-Extintion-Map/actions/runs/48761880295/artifacts/16511312059",
+        "artifactId": 16511312059,
+        "sha256": "dafd048d6c9bc01efc5c8847e6b6e1db498c8e8c87d0504e1aab01157e8b2420",
+        "bytes": 1196114,
+        "manifestSHA256": "87d1e042bf6c14ee5a06ffd1cba836b6297e1d3276a4ebc8f3322dad3025b610"
+      },
+      {
+        "borough": "brooklyn",
+        "source": "https://github.com/Universal-Gaming/UGN-Project-Extintion-Map/actions/runs/48761880295/artifacts/16509768038",
+        "artifactId": 16509768038,
+        "sha256": "206b0d8ca88dd8f7cad715a0f44d25b584b5f347882ebd91498defea91166932",
+        "bytes": 1325046,
+        "manifestSHA256": "f8ecfd641b86dc32d28b84ebc9519303c23e94b0106699e733a480029ed096d3"
+      }
+    ],
+    "generatedAssets": [
+      {
+        "path": "js/citywide-streets.json.gz",
+        "bytes": 4070654,
+        "sha256": "42fd5af73953746f4b593a11ef1b3885cf8ab98930f9bb9783a059fc48b27750",
+        "source": "https://universal-gaming.github.io/UGN-Project-Extintion-Map/baseline-71-clean/js/citywide-streets.json.gz"
+      },
+      {
+        "path": "js/terrain/nyc-dem.json",
+        "bytes": 648,
+        "sha256": "920112f798c67ae0fe82423a29a7055b5a8da747ad304ebdc58d232a1887c10f",
+        "source": "https://universal-gaming.github.io/UGN-Project-Extintion-Map/baseline-71-clean/js/terrain/nyc-dem.json"
+      },
+      {
+        "path": "js/terrain/nyc-dem.f32.gz",
+        "bytes": 6212299,
+        "sha256": "a1acdd0e6c3efb917fc23aa5671c199564fbc528518dc1eeee1c6deae308ee4f",
+        "source": "https://universal-gaming.github.io/UGN-Project-Extintion-Map/baseline-71-clean/js/terrain/nyc-dem.f32.gz"
+      }
+    ],
+    "recoveredFootprints": {
+      "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+      "fetchedAt": "2026-12-11T11:23:45.493960+00:00",
+      "sha256": "1fc1a9751fe537cc4497f27e817136bab2949f9de1e2d3da37e8dbc23fb77fae",
+      "bytes": 46553,
+      "records": 105,
+      "metadataSHA256": "d24518a79ba97a01c67c29f80616a70061d7e6bdc81c7fad43bbd64448bbff99"
+    },
+    "originalTiles": {
+      "grid-45-45": {
+        "borough": "staten",
+        "sha256": "64f8a2d42e89d12c29648d2ba92ca47ee95e56d7b546daf39a4c833eed4611af",
+        "bytes": 24340,
+        "decodedBytes": 68437
+      },
+      "grid-45-46": {
+        "borough": "staten",
+        "sha256": "8f0a36ef00eac621af16151da0d567bad53edffe918e426c37d621348aecf25b",
+        "bytes": 23595,
+        "decodedBytes": 68222
+      },
+      "grid-45-47": {
+        "borough": "staten",
+        "sha256": "42165a4ca9228cd382a791b1c9789f211c0165a513a6425c5fde36a92eff11f4",
+        "bytes": 49334,
+        "decodedBytes": 148901
+      },
+      "grid-45-48": {
+        "borough": "staten",
+        "sha256": "f1352b8563d39095e5f2977660cfa46d71db15a20ca4b0428174f4d4f22c416f",
+        "bytes": 36618,
+        "decodedBytes": 114767
+      },
+      "grid-45-49": {
+        "borough": "staten",
+        "sha256": "cd1fb442ead6098b82a0420ea63caf01bb7732d07afa3c38424c849439af6969",
+        "bytes": 48321,
+        "decodedBytes": 147661
+      },
+      "grid-45-50": {
+        "borough": "staten",
+        "sha256": "cc0e217ff90797613c05e5883a5d78d41c18b7e2b167ae268cda7b0d3145de6c",
+        "bytes": 39706,
+        "decodedBytes": 121747
+      },
+      "grid-45-51": {
+        "borough": "staten",
+        "sha256": "17f171dd04545dcebcead1a1b5780d7611f59a16880267cc8cecca94bfc1fd81",
+        "bytes": 40380,
+        "decodedBytes": 120963
+      },
+      "grid-46-45": {
+        "borough": "staten",
+        "sha256": "f238a7f6f4b441d07639857812e32b2394905c317139d5e84a2d53548f4f5942",
+        "bytes": 45520,
+        "decodedBytes": 137214
+      },
+      "grid-46-46": {
+        "borough": "staten",
+        "sha256": "6177f4a0c439f1523951d0be69ed911f151d0738fe526120ff43fb84d12455ba",
+        "bytes": 51520,
+        "decodedBytes": 153676
+      },
+      "grid-46-47": {
+        "borough": "staten",
+        "sha256": "4c5f897d4260de49ce72db78dd879074ad1b9f22cf32037775a69ef48d2d89e3",
+        "bytes": 56901,
+        "decodedBytes": 175986
+      },
+      "grid-46-48": {
+        "borough": "staten",
+        "sha256": "685f873723bb1fcc4d45f63df2ac3f2b022aeabc2fc42d798bd19e851ec5e0c2",
+        "bytes": 57281,
+        "decodedBytes": 172307
+      },
+      "grid-46-49": {
+        "borough": "staten",
+        "sha256": "e895b098a950146462facd35309b2c6365a13dc820bc232f48984314eba9ddc2",
+        "bytes": 75529,
+        "decodedBytes": 224330
+      },
+      "grid-46-50": {
+        "borough": "staten",
+        "sha256": "390be3d3086e0e4d6aab9e1a67e57199c2efe41ce24948fe9d728149f7a8d404",
+        "bytes": 60054,
+        "decodedBytes": 179804
+      },
+      "grid-46-51": {
+        "borough": "staten",
+        "sha256": "d5bb7bb211a315863cb0745c1f3cc4b70beaf82a20d1d788d31806cb87595ded",
+        "bytes": 45048,
+        "decodedBytes": 135465
+      },
+      "grid-47-45": {
+        "borough": "staten",
+        "sha256": "edf3da0e42a3f7d9636005405fda29dbfa5758942ed207cd8347560679420643",
+        "bytes": 48567,
+        "decodedBytes": 154597
+      },
+      "grid-47-46": {
+        "borough": "staten",
+        "sha256": "77286deff920d1109bcf3dd218d70fe5e8e0b0a2a426403ed2e7f32b4233e72a",
+        "bytes": 49756,
+        "decodedBytes": 153764
+      },
+      "grid-47-47": {
+        "borough": "staten",
+        "sha256": "d7a9e052f41f3758a9492b976ababd121d29bbb059587fa59420dc64c37785fd",
+        "bytes": 40917,
+        "decodedBytes": 119568
+      },
+      "grid-47-48": {
+        "borough": "staten",
+        "sha256": "881c841a37c6339b7780945ca876a91196bb75b4e48b8e474cab05b17da9ce5f",
+        "bytes": 52006,
+        "decodedBytes": 154737
+      },
+      "grid-47-49": {
+        "borough": "staten",
+        "sha256": "4a2b5fd40aa3c3f52739080fc23ddbfb89ce03acb82ca26875d941080d8280bd",
+        "bytes": 70719,
+        "decodedBytes": 215601
+      },
+      "grid-47-50": {
+        "borough": "staten",
+        "sha256": "f93f9a15b2e1652728eca0528c04b6161dfb66dd2d6899909798a80efedbaddc",
+        "bytes": 50812,
+        "decodedBytes": 153605
+      },
+      "grid-47-51": {
+        "borough": "staten",
+        "sha256": "c44fdc65def69494371eb1b67e5a70144214b4da301d19649139c1620f893394",
+        "bytes": 27324,
+        "decodedBytes": 82008
+      },
+      "grid-48-45": {
+        "borough": "staten",
+        "sha256": "1ce17e51dd1049818edab39139f8a4f43ef9d67cf5ba44e475cd1948fab6a240",
+        "bytes": 34614,
+        "decodedBytes": 113981
+      },
+      "grid-48-46": {
+        "borough": "staten",
+        "sha256": "af91239d30b5774fd0022743f1257f8367f86f3bc3fcb9901d95abaef66ee615",
+        "bytes": 21759,
+        "decodedBytes": 68829
+      },
+      "grid-48-47": {
+        "borough": "staten",
+        "sha256": "321b329ee738bd0c4c83aadcb34f2796159de7c1ba539bacaf7b726c4e2c66a4",
+        "bytes": 29021,
+        "decodedBytes": 90991
+      },
+      "grid-48-48": {
+        "borough": "staten",
+        "sha256": "50ab89ff5f21a77203ac1b6dd72ceada899025cf5884ce45edd440dceeccb8d3",
+        "bytes": 31122,
+        "decodedBytes": 100118
+      },
+      "grid-48-49": {
+        "borough": "staten",
+        "sha256": "d00bbceb4eb6eaae9dbab168fa6f14802778dd0974975a5a3c5a59ebb40e726a",
+        "bytes": 21347,
+        "decodedBytes": 67289
+      },
+      "grid-48-50": {
+        "borough": "staten",
+        "sha256": "23bdeb7b9e4ba78b4cafb5f3f90c6d4a19ff1f92023f491ef9c90ac4d61fb986",
+        "bytes": 18781,
+        "decodedBytes": 58506
+      },
+      "grid-48-51": {
+        "borough": "staten",
+        "sha256": "90969fffbf5fec13344e04fc1c46472f13afd39c13d3a06e1887dc8655c33fdb",
+        "bytes": 13256,
+        "decodedBytes": 40399
+      },
+      "grid-49-45": {
+        "borough": "staten",
+        "sha256": "6d16b75c9726f5ba9bb91ef01549ec6feb135af554ffbb3d9af7f06c932ee0de",
+        "bytes": 664,
+        "decodedBytes": 1581
+      },
+      "grid-49-46": {
+        "borough": "staten",
+        "sha256": "07bf6852514d63098058b83a9f546d1c8154b4f989bca157eef07bb8c83c59f8",
+        "bytes": 1650,
+        "decodedBytes": 5058
+      },
+      "grid-49-47": {
+        "borough": "staten",
+        "sha256": "ed67570684bc1325a7e415b9a16257edc0e4e583983c6cb9cbdc7a4984dbf091",
+        "bytes": 843,
+        "decodedBytes": 2282
+      },
+      "grid-49-48": {
+        "borough": "staten",
+        "sha256": "2b57f69fdf7897092ab9d9ab1a92aea2fa81d33a752ea12c86cdd9f1b9fd7a68",
+        "bytes": 1888,
+        "decodedBytes": 5153
+      },
+      "grid-49-49": {
+        "borough": "staten",
+        "sha256": "c351b1f18b80cbabe71c020008e164871c540c1f00b6ff7b142f8befcb4ca9fd",
+        "bytes": 1228,
+        "decodedBytes": 3361
+      },
+      "grid-49-50": {
+        "borough": "staten",
+        "sha256": "f0dc8b006088ce3f6c72349a4567525aa72bf2b36f466e375a5e474716d582b0",
+        "bytes": 6601,
+        "decodedBytes": 19219
+      },
+      "grid-49-51": {
+        "borough": "staten",
+        "sha256": "6ed826c73c3bcf161abb14791058c7974082b97576a0f4cf586d64cbeb6eb7cb",
+        "bytes": 7599,
+        "decodedBytes": 21058
+      },
+      "grid-50-51": {
+        "borough": "staten",
+        "sha256": "a0fd1f97a6f942fe99d988a398eb1dca02bf2d7035f18da421cdcaf1490c3e7e",
+        "bytes": 329,
+        "decodedBytes": 503
+      },
+      "grid-68-64": {
+        "borough": "brooklyn",
+        "sha256": "12f0f0a56bb7a2e26acc66258c2cea5ecb7e3b507297a145f92a428d43e1dea2",
+        "bytes": 53501,
+        "decodedBytes": 184150
+      },
+      "grid-68-65": {
+        "borough": "brooklyn",
+        "sha256": "9ec8290d7064231eb62138851079d99ae62f0fbeefe5b954561e8b0601538eae",
+        "bytes": 50756,
+        "decodedBytes": 172437
+      },
+      "grid-68-66": {
+        "borough": "brooklyn",
+        "sha256": "09eb40a9256d89d0b720140ffe8c909429a76ad45e7d92bf75dd331695fd4585",
+        "bytes": 39837,
+        "decodedBytes": 135226
+      },
+      "grid-68-67": {
+        "borough": "brooklyn",
+        "sha256": "f85be3ed9bf5f28e5f31debf26f01df65d010fe41e6ac1ec7a49990e92a02fe9",
+        "bytes": 67278,
+        "decodedBytes": 216674
+      },
+      "grid-68-68": {
+        "borough": "brooklyn",
+        "sha256": "8c86f47eeee4f14a15ec1040812d79c2fd40c96a551ca46a364f4007cf473bad",
+        "bytes": 53245,
+        "decodedBytes": 165185
+      },
+      "grid-68-69": {
+        "borough": "brooklyn",
+        "sha256": "662432d72346cbb73264633c59de43cbd97bf5b8b76eb5be4cb5ea97db59852d",
+        "bytes": 43034,
+        "decodedBytes": 135019
+      },
+      "grid-68-70": {
+        "borough": "brooklyn",
+        "sha256": "a2d566601604e0a6dc5c3abaeb4722439a7f8d9529faa214d316470b5d1b1281",
+        "bytes": 15627,
+        "decodedBytes": 50784
+      },
+      "grid-69-64": {
+        "borough": "brooklyn",
+        "sha256": "794bbed1020ab3c8e4410eae9de8f465bf62fd868cc25b48a2bc6861af671172",
+        "bytes": 49980,
+        "decodedBytes": 173190
+      },
+      "grid-69-65": {
+        "borough": "brooklyn",
+        "sha256": "0fd0f1d74510cffcf2627a0da0ab1963066a6d8ad0823115f255318949b47566",
+        "bytes": 50521,
+        "decodedBytes": 170472
+      },
+      "grid-69-66": {
+        "borough": "brooklyn",
+        "sha256": "ac35ddbb4a2513fe5192e4bfd36c4124bac3f7b0f104ca37ab353606c9b776c8",
+        "bytes": 35146,
+        "decodedBytes": 120017
+      },
+      "grid-69-67": {
+        "borough": "brooklyn",
+        "sha256": "638cc9973318598b1366acafe4d0bb40ccf4ebb1e2f23e4cb87813a546611235",
+        "bytes": 32092,
+        "decodedBytes": 106522
+      },
+      "grid-69-68": {
+        "borough": "brooklyn",
+        "sha256": "e801d68a72ab1c4adc07315a95e28ca9bedd28c7841e557d7c315c226e903700",
+        "bytes": 28831,
+        "decodedBytes": 97562
+      },
+      "grid-69-69": {
+        "borough": "brooklyn",
+        "sha256": "6fad48d8c34c5906f6c9051ab678b71496a7a693be7d18d4654bfbbc1cded896",
+        "bytes": 30491,
+        "decodedBytes": 96403
+      },
+      "grid-69-70": {
+        "borough": "brooklyn",
+        "sha256": "f6eb1c2ec40d2631ce013589c6cf836951cdd1951e8ee70a79e1fc48cb351ffc",
+        "bytes": 29147,
+        "decodedBytes": 99216
+      },
+      "grid-70-64": {
+        "borough": "brooklyn",
+        "sha256": "bfeb13127eb0c745fc5abb13fc5266a0308c34afd26fbcdecbbfdc94fd6f477e",
+        "bytes": 30277,
+        "decodedBytes": 99287
+      },
+      "grid-70-65": {
+        "borough": "brooklyn",
+        "sha256": "20afbc4b9f82f642cbe7284071b1d909a4f9f642adaa4136cf45fb4721d3bfe9",
+        "bytes": 46008,
+        "decodedBytes": 164505
+      },
+      "grid-70-66": {
+        "borough": "brooklyn",
+        "sha256": "9b27ef2c67dc2dc6d90e4ca81073dfc20ba1ff3cc995f3aa28bdcbd61fce3886",
+        "bytes": 20821,
+        "decodedBytes": 76671
+      },
+      "grid-70-67": {
+        "borough": "brooklyn",
+        "sha256": "91351f3a5491d4cfae511defef9398f876ce00a496e4a937df777005241dfa35",
+        "bytes": 13101,
+        "decodedBytes": 47231
+      },
+      "grid-70-68": {
+        "borough": "brooklyn",
+        "sha256": "cef85d14100bffd10964ec2b2b7bedb673111002922ee2d86de57b764fc683ba",
+        "bytes": 12136,
+        "decodedBytes": 38024
+      },
+      "grid-70-69": {
+        "borough": "brooklyn",
+        "sha256": "5d6dbef8bbbcdf43ecc8defb22ffd233b0e9d936b56da8131e1b6084f968d2ed",
+        "bytes": 14210,
+        "decodedBytes": 45475
+      },
+      "grid-70-70": {
+        "borough": "brooklyn",
+        "sha256": "4c7e86e3aad54c6fa045f3a08c12b6aca61deec45d3cbcb2f539c6cd715f492d",
+        "bytes": 16990,
+        "decodedBytes": 70604
+      },
+      "grid-71-64": {
+        "borough": "brooklyn",
+        "sha256": "d63e19863fcdb1fb50abd46a30d595fed6ff2b157b255f8cddccbe7207a151b3",
+        "bytes": 33435,
+        "decodedBytes": 120947
+      },
+      "grid-71-65": {
+        "borough": "brooklyn",
+        "sha256": "b7ab61730aee0c7ad88898f7018e88ce1a1e04867b180d1f48a7cc977df31dc9",
+        "bytes": 42957,
+        "decodedBytes": 152301
+      },
+      "grid-71-66": {
+        "borough": "brooklyn",
+        "sha256": "81c5de5455e8f5bf24d90306d8862ada3cc435d699cd6b36bb0acf2e258ba372",
+        "bytes": 12385,
+        "decodedBytes": 44856
+      },
+      "grid-71-67": {
+        "borough": "brooklyn",
+        "sha256": "5330d06dc75112ee3114a86a89663de1e071e66d9c189f2bba5d4d2067dea5a2",
+        "bytes": 13414,
+        "decodedBytes": 45882
+      },
+      "grid-71-68": {
+        "borough": "brooklyn",
+        "sha256": "35282948b4f4574eebe4a6b70f75317ca827464b9eb33fa61356b22098f81a72",
+        "bytes": 13320,
+        "decodedBytes": 45600
+      },
+      "grid-71-69": {
+        "borough": "brooklyn",
+        "sha256": "bd95cdbde953c57fc5840b3c638078c10a1255eb2d06e79c135b72e714b768eb",
+        "bytes": 19139,
+        "decodedBytes": 64729
+      },
+      "grid-71-70": {
+        "borough": "brooklyn",
+        "sha256": "4a5357329463fab388da04c225ac68b9853af2a8bbb97001d787d0703c96f6fd",
+        "bytes": 15666,
+        "decodedBytes": 49103
+      },
+      "grid-72-64": {
+        "borough": "brooklyn",
+        "sha256": "e01965fc24ee03a0bf9920da9654e93d8d2b108ab4143273dfcf5705a54a4684",
+        "bytes": 31138,
+        "decodedBytes": 110673
+      },
+      "grid-72-65": {
+        "borough": "brooklyn",
+        "sha256": "03bd3e020f6714a601f79726ad869c8ecded4556843b675a20fb19b490eb0b11",
+        "bytes": 22509,
+        "decodedBytes": 82719
+      },
+      "grid-72-66": {
+        "borough": "brooklyn",
+        "sha256": "20bdad3ac3660b2863689d6f0ecc974b24baf74111909bebc47512224ec32873",
+        "bytes": 16567,
+        "decodedBytes": 54693
+      },
+      "grid-72-67": {
+        "borough": "brooklyn",
+        "sha256": "563adbb704ec45694e2d5a8d531cd97a5ccb0de848c850dc70c11b958217b2c0",
+        "bytes": 11062,
+        "decodedBytes": 32184
+      },
+      "grid-72-68": {
+        "borough": "brooklyn",
+        "sha256": "54163385f9800af1ddb940dca6bd455e2a385ed2358221f0c3ef136dfab55ecf",
+        "bytes": 20556,
+        "decodedBytes": 65441
+      },
+      "grid-72-69": {
+        "borough": "brooklyn",
+        "sha256": "384e20f2e66b35eda882e3c7930b2861f8c8740d24f8714419f35d77e57fa2fd",
+        "bytes": 7141,
+        "decodedBytes": 22009
+      },
+      "grid-72-70": {
+        "borough": "brooklyn",
+        "sha256": "3841e0bd7b456f59533ce97111d8996a84fdbb733f49f5bb8e721cbc212d60b7",
+        "bytes": 12995,
+        "decodedBytes": 39720
+      },
+      "grid-73-64": {
+        "borough": "brooklyn",
+        "sha256": "2e0dc01a56a7d3bda8190ff35525e2b7e7f10c9c6d42e6ee20a539f503cfc452",
+        "bytes": 12809,
+        "decodedBytes": 44192
+      },
+      "grid-73-65": {
+        "borough": "brooklyn",
+        "sha256": "1e2a28f650988179ed6b5206d1a95af06d268f8849a4d1117be2f2bbcfab9d8c",
+        "bytes": 33909,
+        "decodedBytes": 120866
+      },
+      "grid-73-66": {
+        "borough": "brooklyn",
+        "sha256": "139663b2648d9169aec1e42fa35382abd8dc9763dac44411ecbc50ace80d3973",
+        "bytes": 26972,
+        "decodedBytes": 97304
+      },
+      "grid-73-67": {
+        "borough": "brooklyn",
+        "sha256": "1778ba7d334913548e5cc6934d67fc6ba83a7aef367e316136229d1e83f1becc",
+        "bytes": 6784,
+        "decodedBytes": 19429
+      },
+      "grid-73-68": {
+        "borough": "brooklyn",
+        "sha256": "80ebdaaa950920739a6a3cda2665e85465559389d4d724f80922ee9e9c364a56",
+        "bytes": 18299,
+        "decodedBytes": 57060
+      },
+      "grid-73-69": {
+        "borough": "brooklyn",
+        "sha256": "939d9499c5429abb86ea3498a5188c012b85e1a0a473279e94a8fcc7cee64a62",
+        "bytes": 13508,
+        "decodedBytes": 45860
+      },
+      "grid-73-70": {
+        "borough": "brooklyn",
+        "sha256": "9a033b2695e0777c728d841145d0c01931e5f258bf8e1d8ee03a64701d874ea2",
+        "bytes": 4071,
+        "decodedBytes": 13680
+      },
+      "grid-74-64": {
+        "borough": "brooklyn",
+        "sha256": "1d5e78c332429ec8aa8939f779cb59dd08df9866aac8461aefa87814e504b3e6",
+        "bytes": 21708,
+        "decodedBytes": 81152
+      },
+      "grid-74-65": {
+        "borough": "brooklyn",
+        "sha256": "02aaaab75c374d81f0843d1b81b6a269a8f47f5df8fb135921dbe98872a24d82",
+        "bytes": 43406,
+        "decodedBytes": 151459
+      },
+      "grid-74-66": {
+        "borough": "brooklyn",
+        "sha256": "4cf1156420e93f63e91e984630f3aebe45c5f426db1485edc749513f5c308395",
+        "bytes": 39288,
+        "decodedBytes": 134010
+      },
+      "grid-74-67": {
+        "borough": "brooklyn",
+        "sha256": "490bf3eb2939d1f2530eab630ed77f5575a75b158dabc3d15d64d380781f38e8",
+        "bytes": 34868,
+        "decodedBytes": 119972
+      },
+      "grid-74-68": {
+        "borough": "brooklyn",
+        "sha256": "efb00ad3d40b7d7a65d539199ee6e71aac73aa7cbff520d1ccc317ec4ff81c97",
+        "bytes": 34761,
+        "decodedBytes": 116542
+      },
+      "grid-74-69": {
+        "borough": "brooklyn",
+        "sha256": "e3ac9152eec35878d96d356feb32d9b5ee7064f8703228b2ac872d3f495103cd",
+        "bytes": 12841,
+        "decodedBytes": 45391
+      },
+      "grid-74-70": {
+        "borough": "brooklyn",
+        "sha256": "caedc9226663b9bf14ca8171f99742fc629ce6d305b11ffe24d25542381fcd69",
+        "bytes": 1848,
+        "decodedBytes": 4893
+      },
+      "grid-78-82": {
+        "borough": "queens",
+        "sha256": "385a427cabee5eabde7515bf72d8ee1c57f7807e7ee5da540760228a12fc838f",
+        "bytes": 15300,
+        "decodedBytes": 51860
+      },
+      "grid-78-83": {
+        "borough": "queens",
+        "sha256": "14b2e86b6708ebdf368c704294fb96205526372c4dbf59ebde3823bee33c21a4",
+        "bytes": 5884,
+        "decodedBytes": 19140
+      },
+      "grid-78-84": {
+        "borough": "queens",
+        "sha256": "685851b28c0c1c747ee58dd40d50d8849b8e1bb210518b497d97eb0f118b9301",
+        "bytes": 25555,
+        "decodedBytes": 83917
+      },
+      "grid-78-85": {
+        "borough": "queens",
+        "sha256": "d02df2945c6384d3f65e4d973f1f89be5aafc66a5f139a18ef065a969efa9b7e",
+        "bytes": 9862,
+        "decodedBytes": 33057
+      },
+      "grid-78-86": {
+        "borough": "queens",
+        "sha256": "8478f7b7d444ca39ac4431e908c726a9737f54f6959dc09cd43284344c816e30",
+        "bytes": 4149,
+        "decodedBytes": 10995
+      },
+      "grid-78-87": {
+        "borough": "queens",
+        "sha256": "5b4c9c1cf8b8d921ecd6ab2dbe065e1da5abab1e8116e9cc3967e086e668a61c",
+        "bytes": 839,
+        "decodedBytes": 2219
+      },
+      "grid-78-88": {
+        "borough": "queens",
+        "sha256": "2c4d7a5f210e35eeef94827c578583aa7bc98611272c33c218bf07d231377d86",
+        "bytes": 3433,
+        "decodedBytes": 10499
+      },
+      "grid-79-82": {
+        "borough": "queens",
+        "sha256": "912122aa8e42822d5f45681bc45fc1dafcc1c3aaa65f7acfe706c49d47cdf098",
+        "bytes": 11641,
+        "decodedBytes": 42989
+      },
+      "grid-79-83": {
+        "borough": "queens",
+        "sha256": "04ae85d15717159f63fa8de3bc1d3d12b8e264297e2ba3d753481e71792008a4",
+        "bytes": 9319,
+        "decodedBytes": 38485
+      },
+      "grid-79-84": {
+        "borough": "queens",
+        "sha256": "f008089a0f369de6d3d0d46e88d3b58cced6cbb1c43034eaf1111dac5b86b496",
+        "bytes": 34374,
+        "decodedBytes": 114620
+      },
+      "grid-79-85": {
+        "borough": "queens",
+        "sha256": "b264fd96678d91fd45fbff6efb81f4a0ec490405c15f5d3afcf1b6bc002f0653",
+        "bytes": 25968,
+        "decodedBytes": 90836
+      },
+      "grid-79-86": {
+        "borough": "queens",
+        "sha256": "196d920a977343793a3e656c523ae693087ab90f8b7d7bde6865b6a73c8f47e2",
+        "bytes": 9584,
+        "decodedBytes": 34186
+      },
+      "grid-79-87": {
+        "borough": "queens",
+        "sha256": "0a2b1637962efca9ad968f4932ded92703755972d4d0f3224b48584597bed3bf",
+        "bytes": 4826,
+        "decodedBytes": 16658
+      },
+      "grid-79-88": {
+        "borough": "queens",
+        "sha256": "7044da360c7d624ef3a6fe296fc25f62b8f2813eb585dc1580539a335869824a",
+        "bytes": 1636,
+        "decodedBytes": 8064
+      },
+      "grid-80-82": {
+        "borough": "queens",
+        "sha256": "b46d6342d30ecd1dc99259e27a3726080fd2c68a89f06b5d7deefcd40a8ae0e8",
+        "bytes": 2186,
+        "decodedBytes": 5482
+      },
+      "grid-80-83": {
+        "borough": "queens",
+        "sha256": "3297461e10cf1571958f8b39539710f734d70a70af100edca10c859269a13a74",
+        "bytes": 7928,
+        "decodedBytes": 26351
+      },
+      "grid-80-84": {
+        "borough": "queens",
+        "sha256": "59cd5b1be32289465811df77687f1234238a81efcc339390b8f7af714331002e",
+        "bytes": 8915,
+        "decodedBytes": 28735
+      },
+      "grid-80-85": {
+        "borough": "queens",
+        "sha256": "04e2939f3ffe0b6b6eb47e63244b820911fe44b00103b3403f847e51f0d3832a",
+        "bytes": 24470,
+        "decodedBytes": 85252
+      },
+      "grid-80-86": {
+        "borough": "queens",
+        "sha256": "4bf4f0f2e928acdd5d36916fa3c33ac047fa654c8afae4d95743b29ef9891b94",
+        "bytes": 14011,
+        "decodedBytes": 47884
+      },
+      "grid-80-87": {
+        "borough": "queens",
+        "sha256": "11e28e92bde030600689af6eacf6a14939576acb06b6e5dd665314b93f50a44c",
+        "bytes": 13725,
+        "decodedBytes": 53151
+      },
+      "grid-80-88": {
+        "borough": "queens",
+        "sha256": "23a7bf39c5f5d18307db9131eeb23d00f3e03df083bca9d7bc37884fe1b3c2d6",
+        "bytes": 11686,
+        "decodedBytes": 37941
+      },
+      "grid-81-82": {
+        "borough": "queens",
+        "sha256": "40678c3f8768ea9b15d99915c3c1dda7b2e48dd7b815bdecc9275ece9b14a65f",
+        "bytes": 3428,
+        "decodedBytes": 9682
+      },
+      "grid-81-83": {
+        "borough": "queens",
+        "sha256": "72af88fa23e3b1109ad473765f2d235189c5761fe06d6afed685d5467dd4f420",
+        "bytes": 6172,
+        "decodedBytes": 22261
+      },
+      "grid-81-84": {
+        "borough": "queens",
+        "sha256": "29f403dd64e87f2b6aeba59f73149fb9b25e7078a728b8eee4db1b381d2faa60",
+        "bytes": 4129,
+        "decodedBytes": 12257
+      },
+      "grid-81-85": {
+        "borough": "queens",
+        "sha256": "c88aaedbd286485c8f08e7d341cac706e912f4a65e340668e57f219e6616b36f",
+        "bytes": 15734,
+        "decodedBytes": 54727
+      },
+      "grid-81-86": {
+        "borough": "queens",
+        "sha256": "044a591e32572b01171e56b950866b0d99059385b50de8bf30519ba81f2e172a",
+        "bytes": 9895,
+        "decodedBytes": 36028
+      },
+      "grid-81-87": {
+        "borough": "queens",
+        "sha256": "405800309db79d3a3addc04c87321426870e2aa31f10511d51a0d8485cbeb058",
+        "bytes": 11327,
+        "decodedBytes": 50433
+      },
+      "grid-81-88": {
+        "borough": "queens",
+        "sha256": "760dbb70914315eb8a1cd610a887bcc6b540f4f426b470418ab9ee2f681b1328",
+        "bytes": 18279,
+        "decodedBytes": 59060
+      },
+      "grid-82-82": {
+        "borough": "queens",
+        "sha256": "4f5d66b7b5fba271efa439b8e2a7436f1648a80dde8b6ed0c505d7a2c12f4898",
+        "bytes": 5664,
+        "decodedBytes": 19394
+      },
+      "grid-82-83": {
+        "borough": "queens",
+        "sha256": "9d8f66e2772ecad6a5dbd9127073cb1a767e374e28a9beb602c8b4582db74991",
+        "bytes": 6258,
+        "decodedBytes": 18483
+      },
+      "grid-82-84": {
+        "borough": "queens",
+        "sha256": "809cf8e14939514d4263ccf5a4b2de250243304f1bb83f4e52546905a4088a89",
+        "bytes": 6261,
+        "decodedBytes": 20140
+      },
+      "grid-82-85": {
+        "borough": "queens",
+        "sha256": "31339650ee5aad5a3e91fdf1d60f9821a14614d545bfdbd1869c8f77e97b4dd2",
+        "bytes": 7871,
+        "decodedBytes": 28453
+      },
+      "grid-82-86": {
+        "borough": "queens",
+        "sha256": "1165aacda2ba307b85b56f42b32f68fda2b2b51145f434e8d59923dbd1e8c137",
+        "bytes": 13402,
+        "decodedBytes": 51665
+      },
+      "grid-82-87": {
+        "borough": "queens",
+        "sha256": "106bb4647705a87f36f8545dfb74a6d839f6ce2d20092d2316ac4266f845dd10",
+        "bytes": 25226,
+        "decodedBytes": 82503
+      },
+      "grid-82-88": {
+        "borough": "queens",
+        "sha256": "23f1ecbdfd9e07de11d50588dde332eb655acb1bf22cd29b1d211b49a931760f",
+        "bytes": 19027,
+        "decodedBytes": 62954
+      },
+      "grid-83-82": {
+        "borough": "queens",
+        "sha256": "f1368bc9013891cffe2afbcfda5c44ae93ca5e7a11a979676996722d8b0f9596",
+        "bytes": 15189,
+        "decodedBytes": 53028
+      },
+      "grid-83-83": {
+        "borough": "queens",
+        "sha256": "d35c85166d551d62060fe7fe7c0683a1dc7eede5d6af6fb34a7220a2a0d17dba",
+        "bytes": 5933,
+        "decodedBytes": 20612
+      },
+      "grid-83-84": {
+        "borough": "queens",
+        "sha256": "622f816fd364b4278e867e2de8036c291540303881accaa19fcaf6700b56634e",
+        "bytes": 4647,
+        "decodedBytes": 13601
+      },
+      "grid-83-85": {
+        "borough": "queens",
+        "sha256": "07ed2308cfc1a6b24398a2275def3276614db85e1654cec532c2d27bc5b88154",
+        "bytes": 2807,
+        "decodedBytes": 9225
+      },
+      "grid-83-86": {
+        "borough": "queens",
+        "sha256": "5a799b893913c6ed4e62f485282d3253dfed16412b345f4e616f62d1a90537a2",
+        "bytes": 10513,
+        "decodedBytes": 36021
+      },
+      "grid-83-87": {
+        "borough": "queens",
+        "sha256": "15db26c2d55d19c7d976c7add67bef4b7ffc4de4b4fcbbb0232051b42ac7b375",
+        "bytes": 25528,
+        "decodedBytes": 85158
+      },
+      "grid-83-88": {
+        "borough": "queens",
+        "sha256": "3f456b0f9916528479dee6cbc3dd7caeb122c42375cd56ac6a1252996056bc39",
+        "bytes": 38209,
+        "decodedBytes": 120996
+      },
+      "grid-83-109": {
+        "borough": "bronx",
+        "sha256": "286c20e721ba190a328d8647019fa4b035f764320997cbc8223df6d20daad891",
+        "bytes": 11093,
+        "decodedBytes": 37849
+      },
+      "grid-83-110": {
+        "borough": "bronx",
+        "sha256": "dbe3eeac90d53cd019c1d5ec0b683e6380f36a35800071f383942f64c073543c",
+        "bytes": 10482,
+        "decodedBytes": 34327
+      },
+      "grid-83-111": {
+        "borough": "bronx",
+        "sha256": "b9aa1c6a24e601455768352ef4f7e4787abd06c1f586fff69cf258c9dfb7570e",
+        "bytes": 13619,
+        "decodedBytes": 43260
+      },
+      "grid-83-112": {
+        "borough": "bronx",
+        "sha256": "dd1752dae705d44b66c7acfd2464193f9bfd5d26a44696cf598dfe78a44a9b3d",
+        "bytes": 20244,
+        "decodedBytes": 69653
+      },
+      "grid-83-113": {
+        "borough": "bronx",
+        "sha256": "9ddf4e578e370d576b42cb4e71e603b2341f2d993e7b7ab71bcc07399a773cc2",
+        "bytes": 7408,
+        "decodedBytes": 24459
+      },
+      "grid-83-114": {
+        "borough": "bronx",
+        "sha256": "6e1cfcef27e98070ffdc3784be636d322fc2b67897037302200b65a2fe601c8d",
+        "bytes": 9718,
+        "decodedBytes": 27595
+      },
+      "grid-83-115": {
+        "borough": "bronx",
+        "sha256": "ad74e16809838fecf370613ae4e36be5bc3bbddd4c46999e06dd8d077a599b72",
+        "bytes": 12366,
+        "decodedBytes": 39085
+      },
+      "grid-84-82": {
+        "borough": "queens",
+        "sha256": "e3b1d8e0a87b02172cdf7c2af7f1461c1cc8bf840eb2f7a315234dbd588dcf34",
+        "bytes": 11266,
+        "decodedBytes": 37270
+      },
+      "grid-84-83": {
+        "borough": "queens",
+        "sha256": "f8dfd4a67c811744879b76c01eb09178cca10bb54fbc3d7cf98ae71256f79480",
+        "bytes": 10809,
+        "decodedBytes": 33226
+      },
+      "grid-84-84": {
+        "borough": "queens",
+        "sha256": "26ee2257ab5aa95fbf44a9b1122e8d331a3d9b7d34f98f7265bb512ec2db5dc6",
+        "bytes": 6453,
+        "decodedBytes": 23099
+      },
+      "grid-84-85": {
+        "borough": "queens",
+        "sha256": "6c988973395b5156d7426b65908af8b3d5ea1e4a852cd2343db063d88da1f650",
+        "bytes": 6182,
+        "decodedBytes": 21194
+      },
+      "grid-84-86": {
+        "borough": "queens",
+        "sha256": "b9cd420c0204487e47ec30afe8ea24368d72f8f490528b13ea8b4b4c1485de2e",
+        "bytes": 1853,
+        "decodedBytes": 4881
+      },
+      "grid-84-87": {
+        "borough": "queens",
+        "sha256": "f7f67ce1bd82e6e43039cf63fc86fc03a2f09d2a05ca524b231c9e20c221659f",
+        "bytes": 20401,
+        "decodedBytes": 67942
+      },
+      "grid-84-88": {
+        "borough": "queens",
+        "sha256": "1e83107fcc85f91f721f3427d1443afacd44e45e3a801ff83f1ae3693e492785",
+        "bytes": 32153,
+        "decodedBytes": 107734
+      },
+      "grid-84-109": {
+        "borough": "bronx",
+        "sha256": "0e182d9471b71ef2d234e371425c0f53e836ff2a8a5a200a503fb0cd496667b7",
+        "bytes": 7271,
+        "decodedBytes": 30554
+      },
+      "grid-84-110": {
+        "borough": "bronx",
+        "sha256": "8412c0e771310b455cf2cd62a16a1a531859e1b1547bb9fe3055c2b6d1b9dc2d",
+        "bytes": 2520,
+        "decodedBytes": 8956
+      },
+      "grid-84-111": {
+        "borough": "bronx",
+        "sha256": "c032f64d8e8768309a932e8f3562546f001561f574e0cd1098c3452fddafaa31",
+        "bytes": 3793,
+        "decodedBytes": 14212
+      },
+      "grid-84-112": {
+        "borough": "bronx",
+        "sha256": "45af854c58fd3dbc6a7fa05dc20f4c4bb25fe6bd86b78c026d66818a1020d6c6",
+        "bytes": 9942,
+        "decodedBytes": 39434
+      },
+      "grid-84-113": {
+        "borough": "bronx",
+        "sha256": "3876f045a01f3c837c661e9fe68b9e5ca062b58cda3222693798cd1ad0ec6c19",
+        "bytes": 17199,
+        "decodedBytes": 55201
+      },
+      "grid-84-114": {
+        "borough": "bronx",
+        "sha256": "b9d15d98341ca470e327394c7908f751bbf6562709d22019c689be7693f20a09",
+        "bytes": 16326,
+        "decodedBytes": 49249
+      },
+      "grid-84-115": {
+        "borough": "bronx",
+        "sha256": "b9022ce4321eb00cce3ab6787c27463a8b39e89d8c2808faaae45f9edc2ae96a",
+        "bytes": 3891,
+        "decodedBytes": 10400
+      },
+      "grid-85-109": {
+        "borough": "bronx",
+        "sha256": "e49ac9129330d5d99c4f35441e81ee4ee1d29aa7af08b0f83b6392ac87fe2566",
+        "bytes": 20227,
+        "decodedBytes": 66244
+      },
+      "grid-85-110": {
+        "borough": "bronx",
+        "sha256": "e824e1b6c33fc1c3fc7227801561d98338409547a53588a5e3adf3fea5e5b36f",
+        "bytes": 13758,
+        "decodedBytes": 46811
+      },
+      "grid-85-111": {
+        "borough": "bronx",
+        "sha256": "f77704b04d9f054c50f2bf2ca4e2ae2f254a2070b1846374b25eb0a6879a6d7f",
+        "bytes": 15832,
+        "decodedBytes": 43955
+      },
+      "grid-85-112": {
+        "borough": "bronx",
+        "sha256": "d2249a0e9558b971f846881627c765d9cce43e1bdfbffc061dcf9f1478a473c5",
+        "bytes": 4938,
+        "decodedBytes": 16211
+      },
+      "grid-85-113": {
+        "borough": "bronx",
+        "sha256": "d9c2d874e36fc792e7b40ceaf70a075ea12a49aee6ea0af58e185f3637c9b5e0",
+        "bytes": 27679,
+        "decodedBytes": 83473
+      },
+      "grid-85-114": {
+        "borough": "bronx",
+        "sha256": "90a8458df2ae7b29465af78b90a6afb0cccd36e4a43be4ebb54e3955c50b987a",
+        "bytes": 48918,
+        "decodedBytes": 148341
+      },
+      "grid-85-115": {
+        "borough": "bronx",
+        "sha256": "e23199673e3ab3884071eccd855673202fd1528d3873a739d5ece96136570780",
+        "bytes": 25959,
+        "decodedBytes": 80458
+      },
+      "grid-86-109": {
+        "borough": "bronx",
+        "sha256": "87c243c85c58b66c67851abc8dcd9e51be17970033cd0c80a65a4574ff2c5568",
+        "bytes": 12410,
+        "decodedBytes": 36774
+      },
+      "grid-86-110": {
+        "borough": "bronx",
+        "sha256": "e10e1b328c1d230389fd435aa5d1b7a9bc22a752f13fcfa34355f549f1b1a47d",
+        "bytes": 10379,
+        "decodedBytes": 29507
+      },
+      "grid-86-111": {
+        "borough": "bronx",
+        "sha256": "85b598625d07b0800dbe614eb11b5d70a24fd260055aaaa249a7af48913b9454",
+        "bytes": 17022,
+        "decodedBytes": 46789
+      },
+      "grid-86-112": {
+        "borough": "bronx",
+        "sha256": "46595bca78a7b477a0224faf42954e14140dd8ef84c08b34bafe6d499fce4d6f",
+        "bytes": 19699,
+        "decodedBytes": 61956
+      },
+      "grid-86-113": {
+        "borough": "bronx",
+        "sha256": "9a60af65a8cfa5cb98930e32efee86512137ae9c2395b8985b006cd98c6c6dc0",
+        "bytes": 15983,
+        "decodedBytes": 46773
+      },
+      "grid-86-114": {
+        "borough": "bronx",
+        "sha256": "732d0f8a45b69c14477866895247908f953576b3253e2e7312a027692b4de647",
+        "bytes": 22665,
+        "decodedBytes": 65213
+      },
+      "grid-86-115": {
+        "borough": "bronx",
+        "sha256": "f730cbfc6bf5befb19216fa72591c9c6cce9eef7999b73ee6bae8370386446b8",
+        "bytes": 51598,
+        "decodedBytes": 153581
+      },
+      "grid-87-109": {
+        "borough": "bronx",
+        "sha256": "68635ff926963a3f647fae24fb0f2a11268884b501d275f074d0ed3f4e557d77",
+        "bytes": 33538,
+        "decodedBytes": 103038
+      },
+      "grid-87-110": {
+        "borough": "bronx",
+        "sha256": "82c3f7636bb397fd26b8de9e3b089c546883cfdc45dc7d950504d4ae9f040ad6",
+        "bytes": 14691,
+        "decodedBytes": 45406
+      },
+      "grid-87-111": {
+        "borough": "bronx",
+        "sha256": "daf93a2ddfa463d3fa1f7fb1ac478b97c5fef7d7d8bfc817a45eb0396302b1b7",
+        "bytes": 8632,
+        "decodedBytes": 24507
+      },
+      "grid-87-112": {
+        "borough": "bronx",
+        "sha256": "8c511d41f251a6b86c9a206b106ea3e3619b257af50b5f4e376a78f9de0959d1",
+        "bytes": 31289,
+        "decodedBytes": 91558
+      },
+      "grid-87-113": {
+        "borough": "bronx",
+        "sha256": "e37f624a552fccd3a98106a437aa3063d04b646cc185172a7e4a540d4fee6ce9",
+        "bytes": 36898,
+        "decodedBytes": 107927
+      },
+      "grid-87-114": {
+        "borough": "bronx",
+        "sha256": "8925992cd25a63f025911e4cf9bcc05980e7a527b346e6f330a3ba44f443bd62",
+        "bytes": 32833,
+        "decodedBytes": 94777
+      },
+      "grid-87-115": {
+        "borough": "bronx",
+        "sha256": "789a81af43ad55195ee5c29b58a610e2338d161c577f55eececac3e9f1fe4e03",
+        "bytes": 26497,
+        "decodedBytes": 79212
+      },
+      "grid-88-109": {
+        "borough": "bronx",
+        "sha256": "851623d5b72cdb6e6a963fa4938055bdea752c960603efff0c17ab6ce5f4f66e",
+        "bytes": 46560,
+        "decodedBytes": 150304
+      },
+      "grid-88-110": {
+        "borough": "bronx",
+        "sha256": "70deee9ca89fa520f494b3d876530e32a2a4f7f81e503c43fc27e0ef27ae4f14",
+        "bytes": 28477,
+        "decodedBytes": 91998
+      },
+      "grid-88-111": {
+        "borough": "bronx",
+        "sha256": "ab8b4af4b8cbc46e8532c38945298026acd96f82b57ca3ccadf59105cea49ce7",
+        "bytes": 27182,
+        "decodedBytes": 85435
+      },
+      "grid-88-112": {
+        "borough": "bronx",
+        "sha256": "56eba607358eb4b5142dd7f87c17d552beb68363f58af7c8cc317f6d40210c88",
+        "bytes": 41540,
+        "decodedBytes": 129407
+      },
+      "grid-88-113": {
+        "borough": "bronx",
+        "sha256": "f5c6720673e4fe3363786b9e8c2b3d95db8bf8f52aa5f45d1ba4d471267471f5",
+        "bytes": 53666,
+        "decodedBytes": 166995
+      },
+      "grid-88-114": {
+        "borough": "bronx",
+        "sha256": "ddd88546701c5bc19ae41f18fd86f9e51e243aba98062d735dc0c709739fcabb",
+        "bytes": 45271,
+        "decodedBytes": 138332
+      },
+      "grid-88-115": {
+        "borough": "bronx",
+        "sha256": "3da7062f899ef2d79f195a194878625abe018300f995a4392055228aad23d5e0",
+        "bytes": 45935,
+        "decodedBytes": 133488
+      },
+      "grid-89-109": {
+        "borough": "bronx",
+        "sha256": "c064b7337210a8401465dd1b74ea3a9579c380e61e79c034368b96c4a1fc5dea",
+        "bytes": 24511,
+        "decodedBytes": 84326
+      },
+      "grid-89-110": {
+        "borough": "bronx",
+        "sha256": "59f5520676a726238a6c0f24f42b35e12f2735df9fb62827206ac8cc4111a5db",
+        "bytes": 41554,
+        "decodedBytes": 138088
+      },
+      "grid-89-111": {
+        "borough": "bronx",
+        "sha256": "451b741b07ffe9da7324f96d770c4b80fa4ae8713bce7b407cf7c5017a25e83d",
+        "bytes": 16656,
+        "decodedBytes": 52656
+      },
+      "grid-89-112": {
+        "borough": "bronx",
+        "sha256": "5fe45bd1109c52a1874e22240a9a7abe5fd48bb33f88b0113dce068dc3c1c6ca",
+        "bytes": 16188,
+        "decodedBytes": 55780
+      },
+      "grid-89-113": {
+        "borough": "bronx",
+        "sha256": "419423aaa8628adedf6c4edd677c7c56161724644cb1f97e66bfd3a58b918da2",
+        "bytes": 32283,
+        "decodedBytes": 99157
+      },
+      "grid-89-114": {
+        "borough": "bronx",
+        "sha256": "dd67d0b378b6cbd7ee8de94b5103a6e5164875a82d5e9b40d189a8a2b64f3699",
+        "bytes": 51312,
+        "decodedBytes": 160014
+      },
+      "grid-89-115": {
+        "borough": "bronx",
+        "sha256": "a288bfc8eceae86bc8046f9cbec4062207694c6ff41ff3719c874a5306c5e645",
+        "bytes": 45225,
+        "decodedBytes": 139022
+      }
+    }
+  },
+  "coverage": {
+    "requestedTiles": 196,
+    "generatedTiles": 183,
+    "explicitlyEmptyTiles": 13,
+    "failedTiles": 0,
+    "unrenderableTiles": 0,
+    "measuredBuildingRecords": 17506,
+    "measuredBuildingPolygons": 17506,
+    "clippedStreetLines": 6090,
+    "uniqueStreetSourceIds": 4782,
+    "missingHeightQueryRecords": 121,
+    "uniqueMissingHeightSourceIds": 105,
+    "recoveredSourceFootprints": 105,
+    "recoveredFootprintsInPresentTiles": 101,
+    "recoveredFootprintsBeyondPresentOwnerTiles": 4,
+    "enrichedTiles": 64,
+    "inventedHeights": 0,
+    "boroughs": [
+      {
+        "borough": "bronx",
+        "requested": 49,
+        "generated": 49,
+        "empty": 0,
+        "unrenderable": 0,
+        "failed": 0,
+        "renderableBuildingRecords": 3217,
+        "polygons": 3217,
+        "streetLines": 1733,
+        "missingHeightQueryRecords": 16
+      },
+      {
+        "borough": "queens",
+        "requested": 49,
+        "generated": 49,
+        "empty": 0,
+        "unrenderable": 0,
+        "failed": 0,
+        "renderableBuildingRecords": 2595,
+        "polygons": 2595,
+        "streetLines": 1584,
+        "missingHeightQueryRecords": 41
+      },
+      {
+        "borough": "staten",
+        "requested": 49,
+        "generated": 36,
+        "empty": 13,
+        "unrenderable": 0,
+        "failed": 0,
+        "renderableBuildingRecords": 4517,
+        "polygons": 4517,
+        "streetLines": 833,
+        "missingHeightQueryRecords": 24
+      },
+      {
+        "borough": "brooklyn",
+        "requested": 49,
+        "generated": 49,
+        "empty": 0,
+        "unrenderable": 0,
+        "failed": 0,
+        "renderableBuildingRecords": 7177,
+        "polygons": 7177,
+        "streetLines": 1940,
+        "missingHeightQueryRecords": 40
+      }
+    ]
+  },
+  "missingHeightFootprints": {
+    "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+    "sourceSHA256": "1fc1a9751fe537cc4497f27e817136bab2949f9de1e2d3da37e8dbc23fb77fae",
+    "recovered": 105,
+    "assignedToPresentTiles": 101,
+    "owners": {
+      "52156": "grid-72-64",
+      "52390": "grid-79-84",
+      "54671": "grid-69-64",
+      "55810": "grid-69-66",
+      "56389": "grid-45-51",
+      "56858": "grid-81-86",
+      "59077": "grid-71-69",
+      "59167": "grid-69-68",
+      "59256": "grid-46-49",
+      "59257": "grid-46-49",
+      "59258": "grid-46-49",
+      "59286": "grid-45-51",
+      "59452": "grid-46-50",
+      "59524": "grid-84-85",
+      "59525": "grid-84-85",
+      "60117": "grid-49-51",
+      "60118": "grid-48-49",
+      "60119": "grid-48-45",
+      "60127": "grid-87-115",
+      "60395": "grid-70-70",
+      "60510": "grid-83-86",
+      "60511": "grid-83-86",
+      "60795": "grid-89-113",
+      "60854": "grid-82-86",
+      "60908": "grid-89-113",
+      "62289": "grid-70-66",
+      "62558": "grid-86-112",
+      "62614": "grid-69-64",
+      "62962": "grid-68-70",
+      "63414": "grid-67-66",
+      "63527": "grid-83-89",
+      "63674": "grid-80-85",
+      "63840": "grid-47-50",
+      "63889": "grid-45-48",
+      "63890": "grid-45-48",
+      "64233": "grid-88-110",
+      "64234": "grid-88-110",
+      "64235": "grid-89-111",
+      "64365": "grid-89-115",
+      "64564": "grid-46-49",
+      "64645": "grid-83-83",
+      "64646": "grid-83-83",
+      "64806": "grid-85-114",
+      "65013": "grid-85-111",
+      "65089": "grid-69-65",
+      "65190": "grid-70-66",
+      "65603": "grid-48-46",
+      "65725": "grid-78-88",
+      "104162": "grid-47-50",
+      "104163": "grid-70-68",
+      "263178": "grid-79-85",
+      "334238": "grid-74-68",
+      "358411": "grid-80-88",
+      "358412": "grid-80-87",
+      "431209": "grid-71-68",
+      "492056": "grid-78-85",
+      "695374": "grid-71-66",
+      "706360": "grid-83-82",
+      "941920": "grid-74-70",
+      "942482": "grid-80-85",
+      "942709": "grid-48-46",
+      "942716": "grid-71-65",
+      "942966": "grid-73-65",
+      "944027": "grid-88-110",
+      "944058": "grid-85-109",
+      "944471": "grid-47-46",
+      "944927": "grid-70-65",
+      "945126": "grid-80-87",
+      "945127": "grid-80-87",
+      "946877": "grid-88-111",
+      "947391": "grid-81-86",
+      "949201": "grid-69-64",
+      "949420": "grid-49-46",
+      "951825": "grid-73-68",
+      "952993": "grid-79-85",
+      "953362": "grid-74-64",
+      "953364": "grid-74-64",
+      "979561": "grid-86-115",
+      "980954": "grid-80-83",
+      "983498": "grid-71-66",
+      "983594": "grid-73-70",
+      "983927": "grid-82-86",
+      "984522": "grid-48-50",
+      "984893": "grid-71-69",
+      "985098": "grid-84-88",
+      "985675": "grid-74-63",
+      "986121": "grid-74-64",
+      "988006": "grid-87-109",
+      "990447": "grid-72-69",
+      "991855": "grid-71-66",
+      "1003876": "grid-79-84",
+      "1006799": "grid-78-88",
+      "1009820": "grid-68-70",
+      "1012435": "grid-46-49",
+      "1013967": "grid-69-66",
+      "1014229": "grid-82-87",
+      "1019058": "grid-83-112",
+      "1076920": "grid-81-85",
+      "1078046": "grid-82-87",
+      "1078114": "grid-80-88",
+      "1079410": "grid-82-85",
+      "1080474": "grid-68-70",
+      "1081405": "grid-78-85",
+      "1081406": "grid-77-85",
+      "1081590": "grid-69-64"
+    },
+    "outsidePresentTiles": [
+      {
+        "sourceId": 63414,
+        "tileId": "grid-67-66"
+      },
+      {
+        "sourceId": 63527,
+        "tileId": "grid-83-89"
+      },
+      {
+        "sourceId": 985675,
+        "tileId": "grid-74-63"
+      },
+      {
+        "sourceId": 1081406,
+        "tileId": "grid-77-85"
+      }
+    ]
+  },
+  "citywideStreets": {
+    "sourceCount": 119135,
+    "records": 119135,
+    "source": "https://services9.arcgis.com/1MbK4fp7GOXPpnXP/ArcGIS/rest/services/SDE_CSCL_Street_Segments/FeatureServer/5",
+    "generated": "2026-12-10T05:10:52.726Z"
+  },
+  "terrain": {
+    "width": 1536,
+    "height": 1536,
+    "validSamples": 2359296,
+    "min": -10.698771476745605,
+    "max": 208.719970703125,
+    "decodedBytes": 9437184,
+    "source": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage",
+    "attribution": "USGS National Map 3DEP",
+    "boundsWGS84": [
+      -74.27,
+      40.49,
+      -73.69,
+      40.92
+    ],
+    "units": "meters",
+    "note": "Resampled bare-earth DEM; not an exact 1-meter reproduction."
+  },
+  "protectedBuild71Files": {
+    "js/main.js": "dbef4558c824d66b80236d0cf8027f3ca29abf9f81353d38b5043733ca748cd3",
+    "js/nyc-geodata.js": "aa47ef2b62cfdbdc9d81332810fdfe2b17352576b9871b506cf76417ece9cc27",
+    "js/building-geodata.bin.gz": "fba671e4bf6d5e56f21a65d75c2f14bbdbe952820bdc3d847247fc2828a6be51",
+    "js/buildings.js": "a2617565fb064cf4d8c9af7c2bb0ba2f05340708bf10d61e437482f27dd61bda",
+    "js/controllers.js": "f994bae7dad2c5aca35d258d75e51405f2406f838ca96a81c139b5ee822e961c",
+    "js/vehicle-physics.js": "1d98e0f728442b63129667f7f6a356873cd570b0c9376ae7f6ddfbf21f1f79b1"
+  },
+  "assembledManifest": {
+    "path": "js/survey-tiles/manifest.json",
+    "bytes": 144408,
+    "sha256": "25f87e3066d679c48f90b7019a6fa2eafc49c5bc56209d2a28823906bfced521"
+  },
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "css/extinction.css",
+      "bytes": 302,
+      "sha256": "7fe7b0c2f9c8ecf22e620b0b15a765cc4eb1f259c07064b85bb2da68735ea9a6"
+    },
+    {
+      "path": "css/style.css",
+      "bytes": 33545,
+      "sha256": "b7dcedc4b27ecec0115b4ddba80469768ecb6d9fa2e504d966ccd86ba53839e3"
+    },
+    {
+      "path": "index.html",
+      "bytes": 25007,
+      "sha256": "1f38e8115157d269722b36337f12458c6dfc2cc9c1f3321dbfb109323fa63d22"
+    },
+    {
+      "path": "js/audio-acoustics.js",
+      "bytes": 4460,
+      "sha256": "4f6aec01546528cc9f6cc668ef309a223517c3e7fd7e6c19d3976ace60ac77b5"
+    },
+    {
+      "path": "js/audio-events.js",
+      "bytes": 22664,
+      "sha256": "ca0ed1cbd312f1be6383ebb628a3baf2c77bc3c2f86c6dd894d3f1b899321128"
+    },
+    {
+      "path": "js/audio-sources.js",
+      "bytes": 10391,
+      "sha256": "90243673c83b1c657f19ffe328edd8ccc3062d6bfb75bf76146984a736832ad4"
+    },
+    {
+      "path": "js/audio-synthesis.js",
+      "bytes": 29994,
+      "sha256": "42dada5c6e6809a2b80ea60fd799c41fee0b175bfef65a73b98e1584d5e19bc9"
+    },
+    {
+      "path": "js/audio-system.js",
+      "bytes": 25593,
+      "sha256": "9a98fd2f00746f72c2ede969248296b01ab59507bcf1eaad41d066198b396cd6"
+    },
+    {
+      "path": "js/batching.js",
+      "bytes": 4036,
+      "sha256": "55a06b97963f36bfe7f7b0d0317e01b0346a0fff89c5e758e592758c2242b95c"
+    },
+    {
+      "path": "js/boroughs.js",
+      "bytes": 163771,
+      "sha256": "cc78b989b32e24085b6d6b711ccca90a7bdcc71dd94f91447171e456e19f845a"
+    },
+    {
+      "path": "js/building-collision.js",
+      "bytes": 9016,
+      "sha256": "e1b4487d570e3a3a2ff6f986c15d84be6d8d89d659ab6ac29eb8f47859a98d04"
+    },
+    {
+      "path": "js/building-details.js",
+      "bytes": 7576,
+      "sha256": "437da2838301549149dadc89ad91b513ce6bad85d8b020ff91e1de125c39b65f"
+    },
+    {
+      "path": "js/building-footprints.js",
+      "bytes": 7992,
+      "sha256": "bc820b4b04d3c9a69e16c00bde92fba56af452feab705d5d3868dd92e021a83f"
+    },
+    {
+      "path": "js/building-geodata.bin.gz",
+      "bytes": 440558,
+      "sha256": "fba671e4bf6d5e56f21a65d75c2f14bbdbe952820bdc3d847247fc2828a6be51"
+    },
+    {
+      "path": "js/building-geodata.js",
+      "bytes": 2920,
+      "sha256": "b752076aed4279caf97a77fdb07f71ca718de78ecd79b57fbb43ead6c3f4f4a2"
+    },
+    {
+      "path": "js/buildings.js",
+      "bytes": 30282,
+      "sha256": "a2617565fb064cf4d8c9af7c2bb0ba2f05340708bf10d61e437482f27dd61bda"
+    },
+    {
+      "path": "js/bus.js",
+      "bytes": 45106,
+      "sha256": "18fd3fd8ce0e8730c355f01f4e087c5e35a410ca3ecb26bf3666b51dd3921d1f"
+    },
+    {
+      "path": "js/cameras.js",
+      "bytes": 15555,
+      "sha256": "d537146af8f0488de21aa7596ebec3938b65a0aecbb384c7f3c9a4c2dd539f9f"
+    },
+    {
+      "path": "js/cars.js",
+      "bytes": 130028,
+      "sha256": "8ea20c9d0d015f4613721d7cfcfaeb6d9415fa4eec866a5831cf29f498f717f2"
+    },
+    {
+      "path": "js/city-config.js",
+      "bytes": 40290,
+      "sha256": "69de0fb499c3b0cf43a59f88ffe0c4c3c8fe924af743cf528807b8552127663b"
+    },
+    {
+      "path": "js/city-grid.js",
+      "bytes": 175309,
+      "sha256": "c11e324a63b844a95c5c407e7943f96b52e67c855f8ba49f9ff83f1fb1d56b6c"
+    },
+    {
+      "path": "js/citywide-streets.json.gz",
+      "bytes": 4070654,
+      "sha256": "42fd5af73953746f4b593a11ef1b3885cf8ab98930f9bb9783a059fc48b27750"
+    },
+    {
+      "path": "js/controllers.js",
+      "bytes": 59877,
+      "sha256": "f994bae7dad2c5aca35d258d75e51405f2406f838ca96a81c139b5ee822e961c"
+    },
+    {
+      "path": "js/fire-escapes.js",
+      "bytes": 15014,
+      "sha256": "455d969a1b91711046f3e30b6a49c1aa5289be782db379661b3b8f08f1c68726"
+    },
+    {
+      "path": "js/gamepad-controls.js",
+      "bytes": 6380,
+      "sha256": "5ac078cd579e116a4c0738f937970aaf15508270f38372b30c63bf174947a38e"
+    },
+    {
+      "path": "js/helicopter.js",
+      "bytes": 21563,
+      "sha256": "06beed1e7d795c9aadbf8d352394084ef4e8543e2b2494598fbf3358c8fb6892"
+    },
+    {
+      "path": "js/landmarks.js",
+      "bytes": 40067,
+      "sha256": "66fb5fc5908a0df082309abff2b015f81363f33390d349306af35cc8bc0e68de"
+    },
+    {
+      "path": "js/lighting.js",
+      "bytes": 20339,
+      "sha256": "533f58596a40bf2db20fd012548a6fe70ece9732c02dc25e03cae3d4d2c8d75f"
+    },
+    {
+      "path": "js/main.js",
+      "bytes": 44104,
+      "sha256": "dbef4558c824d66b80236d0cf8027f3ca29abf9f81353d38b5043733ca748cd3"
+    },
+    {
+      "path": "js/nyc-geodata.js",
+      "bytes": 1132359,
+      "sha256": "aa47ef2b62cfdbdc9d81332810fdfe2b17352576b9871b506cf76417ece9cc27"
+    },
+    {
+      "path": "js/nyc-map.js",
+      "bytes": 51562,
+      "sha256": "f27b5e13289e45b8a3d6b0bf7b951eb1724fea9ca54ba95ee5f2430a26a80561"
+    },
+    {
+      "path": "js/nyc-signals.mjs",
+      "bytes": 1155,
+      "sha256": "03040eee5d56193f0780e0d99dc9239430c2f4c99c01569e3ac78e963afabac8"
+    },
+    {
+      "path": "js/nyc-survey.mjs",
+      "bytes": 13746,
+      "sha256": "a9840c9b07962339ddb22f02ec118a586e6b27e14a7751572e72590917d7985a"
+    },
+    {
+      "path": "js/nyc-terrain.mjs",
+      "bytes": 1972,
+      "sha256": "55e73b1c0aa4c0f4416687860bc31d8fd5bf1f4097090e94b6e8ba74c4dad087"
+    },
+    {
+      "path": "js/outer-borough-geodata.mjs",
+      "bytes": 1435122,
+      "sha256": "e7228d4fedefe36d8566a14c9900d00c63dfeaa50847c79f2dc71b6e1f0e29a5"
+    },
+    {
+      "path": "js/pedestrian-routes.js",
+      "bytes": 11016,
+      "sha256": "037ecfe5f12f877cfa440eabd2ae3219324645cdb375054343d4197ad2dcf0b5"
+    },
+    {
+      "path": "js/pedestrian-system.js",
+      "bytes": 56118,
+      "sha256": "a868487ee76cfd8f46a8523d9d835d8211c2e7d6b46d9c0296b5cb5e0cc531a9"
+    },
+    {
+      "path": "js/pedestrians.js",
+      "bytes": 131225,
+      "sha256": "836e6ed02b78150136730a8c8866ffd44f5b5ee2b64bad58469419fd26967096"
+    },
+    {
+      "path": "js/polygon.js",
+      "bytes": 1509,
+      "sha256": "5c0bb95d75fdcf72a454b0f45c8ce900fc838108acaa1d3ed1f83fce09329e31"
+    },
+    {
+      "path": "js/post-processing.js",
+      "bytes": 5311,
+      "sha256": "6487c42c3df25efd0d3e9451c822825f2dd62d041d6f9b2a35fee253d419f4d7"
+    },
+    {
+      "path": "js/ragdoll.js",
+      "bytes": 48127,
+      "sha256": "017fb3db40839ba73495433e879b8f3ec4c354ed5b1fea273df7b08f9ffca7e7"
+    },
+    {
+      "path": "js/random.js",
+      "bytes": 1079,
+      "sha256": "abb89fe9c152e44c4766df77977e1322d020b7caa331df70fd93fe8a09cc6162"
+    },
+    {
+      "path": "js/road-network.js",
+      "bytes": 53167,
+      "sha256": "655d8991e992fd951036e0bbdb7cdc8ae45d7551135b715f11d81812ca12c060"
+    },
+    {
+      "path": "js/road-paint.js",
+      "bytes": 11623,
+      "sha256": "2fc6cfc79ec414cec94a33e69cf961190ee6a982293503affc57268e83e2f160"
+    },
+    {
+      "path": "js/scene-culling.js",
+      "bytes": 15648,
+      "sha256": "ed61ae9661969b4fdeff6c31eb6af279dc087751626021e4bd1dabc039637833"
+    },
+    {
+      "path": "js/storefront-details.js",
+      "bytes": 13702,
+      "sha256": "ddef803455f62f067ab3237ca7611871f8a800510c90ec5811ac4bcbfd8d5601"
+    },
+    {
+      "path": "js/street-details.js",
+      "bytes": 49624,
+      "sha256": "b2e42ce7950d201704ab8f9300d8839b13f6920a6060b08e98a10eb70420309f"
+    },
+    {
+      "path": "js/street-props.js",
+      "bytes": 9579,
+      "sha256": "c601c500a7471343c966f6d9c82b9a884b949749dfe329e0e85a010e72b259e4"
+    },
+    {
+      "path": "js/subway-entrances.js",
+      "bytes": 5260,
+      "sha256": "ca1917d1e590a5efba6ae42fe2d6ff8c09622fc2783918e0f0f5cf9d54870dfc"
+    },
+    {
+      "path": "js/subway-geodata.js",
+      "bytes": 12217,
+      "sha256": "e7333a2ee4b5c1d0f8faf9881a4126f563e48e7a1e4394ac91a7679064a9db18"
+    },
+    {
+      "path": "js/survey-ground.mjs",
+      "bytes": 923,
+      "sha256": "bd08f085b087d4e40040258711859a8cb7dbc44be9cf0260e4e3ce6239da7434"
+    },
+    {
+      "path": "js/survey-offline.mjs",
+      "bytes": 7408,
+      "sha256": "ab2702b32e22a5fb13e86d56ff77bdda7ec408ede69e9b2c834816c57728a33b"
+    },
+    {
+      "path": "js/survey-pilot.js",
+      "bytes": 12458,
+      "sha256": "e5d1f7502c8dfac54eb5742f9be8ab29edcef4cd7df92a73f8048e286d9fe825"
+    },
+    {
+      "path": "js/survey-stream.js",
+      "bytes": 3140,
+      "sha256": "ee2b62777005be995ec426008305b2207767fe9c57feb2b9e2be1041bb5d6a25"
+    },
+    {
+      "path": "js/survey-tiles/grid-45-45-1af8bc737bce600b.json.gz",
+      "bytes": 24618,
+      "sha256": "1af8bc737bce600bce81614884b380fc5773f51e933790fa32af3cbb816c1dda"
+    },
+    {
+      "path": "js/survey-tiles/grid-45-46-f1d59eaa765bc5be.json.gz",
+      "bytes": 23855,
+      "sha256": "f1d59eaa765bc5beed7e9d6c613292a758f5ea7e1d30c5f958aa0fb31e4aae90"
+    },
+    {
+      "path": "js/survey-tiles/grid-45-47-9bd469b23a9a254a.json.gz",
+      "bytes": 49596,
+      "sha256": "9bd469b23a9a254a87b419bf623041d37edba80ae08a395b79ce53afe6a205b2"
+    },
+    {
+      "path": "js/survey-tiles/grid-45-48-64879bbdd57c98de.json.gz",
+      "bytes": 37475,
+      "sha256": "64879bbdd57c98de3a48569a80653a087ab2fa0edd824edeea2935658b598a05"
+    },
+    {
+      "path": "js/survey-tiles/grid-45-49-f7d05980c8959fe0.json.gz",
+      "bytes": 48652,
+      "sha256": "f7d05980c8959fe090e2641b98d3e89103d846ae6b9ee6367dd638a34eb45e41"
+    },
+    {
+      "path": "js/survey-tiles/grid-45-50-fcd4963d66454c0d.json.gz",
+      "bytes": 40026,
+      "sha256": "fcd4963d66454c0d71e6b8b2531596d0115a08a060a1e41124c09917e7605474"
+    },
+    {
+      "path": "js/survey-tiles/grid-45-51-660a66646c6a7bbc.json.gz",
+      "bytes": 41108,
+      "sha256": "660a66646c6a7bbc01e014a0605c3db389b0cfaefe5dacffc762678fa64b7d9b"
+    },
+    {
+      "path": "js/survey-tiles/grid-46-45-78e935733d9c4164.json.gz",
+      "bytes": 45852,
+      "sha256": "78e935733d9c4164f02e698f89f1670316c22edb93eaaf4fe2657dcc1f45a411"
+    },
+    {
+      "path": "js/survey-tiles/grid-46-46-89fdf3d0c444e373.json.gz",
+      "bytes": 51790,
+      "sha256": "89fdf3d0c444e373cf49d3902f5c4abbec1d53437114ed738fd0eb117f69233e"
+    },
+    {
+      "path": "js/survey-tiles/grid-46-47-935d6fc44bc11744.json.gz",
+      "bytes": 57191,
+      "sha256": "935d6fc44bc11744e76eb5482cf153bc45520ebb971b2cad8412d862fbfae1cc"
+    },
+    {
+      "path": "js/survey-tiles/grid-46-48-25c88cccb25dfc1f.json.gz",
+      "bytes": 57568,
+      "sha256": "25c88cccb25dfc1f5023f12402fc20351ef2dae557e546c9491e9c84fe2f047f"
+    },
+    {
+      "path": "js/survey-tiles/grid-46-49-ff2ed7efc0f1f031.json.gz",
+      "bytes": 76846,
+      "sha256": "ff2ed7efc0f1f03106e590ed248dd8134cf1fd7cb1d020d82f1d3f9d485e3ad5"
+    },
+    {
+      "path": "js/survey-tiles/grid-46-50-5fd2299e55aa357f.json.gz",
+      "bytes": 60748,
+      "sha256": "5fd2299e55aa357f818352f4885bc655a512b07fa3a60e18de6278d77695e73e"
+    },
+    {
+      "path": "js/survey-tiles/grid-46-51-51011caaedc3ef3f.json.gz",
+      "bytes": 45378,
+      "sha256": "51011caaedc3ef3f2eeb6dfe509939684aa1c7d44d90341e213b7c1951b6a9ab"
+    },
+    {
+      "path": "js/survey-tiles/grid-47-45-87221c60285ac940.json.gz",
+      "bytes": 48905,
+      "sha256": "87221c60285ac940ccbe1d2125f0a74748c4068e927436dceb0d3113c5fa2227"
+    },
+    {
+      "path": "js/survey-tiles/grid-47-46-b3660d7f260fa442.json.gz",
+      "bytes": 50256,
+      "sha256": "b3660d7f260fa4428f2fbd358b60a805e987e7ef12fb84b79c576878429623c7"
+    },
+    {
+      "path": "js/survey-tiles/grid-47-47-a5ce052c4c0d9e69.json.gz",
+      "bytes": 41239,
+      "sha256": "a5ce052c4c0d9e6910e8c6b72cb9d942fbc9f4eedab3fec83c236f551ad4fe1c"
+    },
+    {
+      "path": "js/survey-tiles/grid-47-48-1aedbe536da2b087.json.gz",
+      "bytes": 52286,
+      "sha256": "1aedbe536da2b0873ddc27f63acd70cf55cf1c386979f15fde31671eb299fc5f"
+    },
+    {
+      "path": "js/survey-tiles/grid-47-49-dbb271363e586f9c.json.gz",
+      "bytes": 71054,
+      "sha256": "dbb271363e586f9c153a91511852b115bef2acf60dda2b30509fc005ba67b44f"
+    },
+    {
+      "path": "js/survey-tiles/grid-47-50-e0e4ee001fd3719a.json.gz",
+      "bytes": 51787,
+      "sha256": "e0e4ee001fd3719aa4cd87561f0ce7d33f17514d80882543e8774594fbfb5195"
+    },
+    {
+      "path": "js/survey-tiles/grid-47-51-c04d9a40ba3578f8.json.gz",
+      "bytes": 27596,
+      "sha256": "c04d9a40ba3578f8ded7b0140b7a9b6870eaad41cf356845efdfc110ea143c0c"
+    },
+    {
+      "path": "js/survey-tiles/grid-48-45-2582ff854c2040f5.json.gz",
+      "bytes": 35216,
+      "sha256": "2582ff854c2040f5d098d9ae158bfc24c51f6490ad8e88f120a7ec76c8f848f5"
+    },
+    {
+      "path": "js/survey-tiles/grid-48-46-177b4dd25a4a4c0f.json.gz",
+      "bytes": 22598,
+      "sha256": "177b4dd25a4a4c0fd737a3e2c8001a212e6a87dc39769ccad131f8460a18df5d"
+    },
+    {
+      "path": "js/survey-tiles/grid-48-47-da78eb27c59a42cb.json.gz",
+      "bytes": 29306,
+      "sha256": "da78eb27c59a42cb8d442a89cbb82b4efed70fe31ce9889cb0366091081d18d7"
+    },
+    {
+      "path": "js/survey-tiles/grid-48-48-17a2620acdbbb8bc.json.gz",
+      "bytes": 31418,
+      "sha256": "17a2620acdbbb8bcbe6fa746b004d2dc3efdddb3b4f1bd7747f0e6fe5860060f"
+    },
+    {
+      "path": "js/survey-tiles/grid-48-49-ae5d54e630666812.json.gz",
+      "bytes": 21937,
+      "sha256": "ae5d54e630666812d406a2565f16b368750f44300ec2afe65fd3634f8ea63d75"
+    },
+    {
+      "path": "js/survey-tiles/grid-48-50-e73fd72876dccac7.json.gz",
+      "bytes": 19704,
+      "sha256": "e73fd72876dccac7b92b06688bd50ce68a8918bb6fad873485adb0cba90825a8"
+    },
+    {
+      "path": "js/survey-tiles/grid-48-51-d86792e188e99846.json.gz",
+      "bytes": 13563,
+      "sha256": "d86792e188e9984651cb690c5ce80f1da28ecc7e84d8bf9af523fc4aa1d904d3"
+    },
+    {
+      "path": "js/survey-tiles/grid-49-45-3184ea5c3893abfc.json.gz",
+      "bytes": 898,
+      "sha256": "3184ea5c3893abfc6f69a06443f1406552dd8c98541b89ba19a59be833fcddee"
+    },
+    {
+      "path": "js/survey-tiles/grid-49-46-c9f0500ef144c64f.json.gz",
+      "bytes": 2294,
+      "sha256": "c9f0500ef144c64f23f2c123805d4663c28ee4a1f0fc5066db2368b75fc0f51d"
+    },
+    {
+      "path": "js/survey-tiles/grid-49-47-32a2d8899e3878b4.json.gz",
+      "bytes": 1081,
+      "sha256": "32a2d8899e3878b4e3e001b021d28588bef2bd790a6aa63d34a007d4754e6b0a"
+    },
+    {
+      "path": "js/survey-tiles/grid-49-48-a478884a59fdc743.json.gz",
+      "bytes": 2144,
+      "sha256": "a478884a59fdc743fd314a6c3376287d0eb2abf599c35f53c1993b69a0ecfb8b"
+    },
+    {
+      "path": "js/survey-tiles/grid-49-49-8694b744cd22f3a2.json.gz",
+      "bytes": 1473,
+      "sha256": "8694b744cd22f3a253f8400c7f2bb317e9c12ab97eb77f516f949bb4bdf3f925"
+    },
+    {
+      "path": "js/survey-tiles/grid-49-50-ed6221416368f020.json.gz",
+      "bytes": 6889,
+      "sha256": "ed6221416368f020459bf68e647aa796a667c4a5ccf35a0d973356065812460c"
+    },
+    {
+      "path": "js/survey-tiles/grid-49-51-c02266aeaf503278.json.gz",
+      "bytes": 8163,
+      "sha256": "c02266aeaf503278f3186b227b9b6d4e41188290401298c5a338ad3640683c3c"
+    },
+    {
+      "path": "js/survey-tiles/grid-50-51-e2a023b563a0c92b.json.gz",
+      "bytes": 546,
+      "sha256": "e2a023b563a0c92b3c377ebf2e6e804b2267398042e928b5e58e7c74c74746a5"
+    },
+    {
+      "path": "js/survey-tiles/grid-68-64-c3eaec5e35dcce15.json.gz",
+      "bytes": 53778,
+      "sha256": "c3eaec5e35dcce158a582f75ae8db98e8564001a7598ad40abc1e587a2f4ca6e"
+    },
+    {
+      "path": "js/survey-tiles/grid-68-65-92efd44ca74a11bb.json.gz",
+      "bytes": 51004,
+      "sha256": "92efd44ca74a11bb04dc5481a355b139645492fa7da9a7db0027750f672e912f"
+    },
+    {
+      "path": "js/survey-tiles/grid-68-66-fb91bd4eac5d4462.json.gz",
+      "bytes": 40168,
+      "sha256": "fb91bd4eac5d4462e8c7334a60642c8d80898714d1ab07958be727d04cbb7b57"
+    },
+    {
+      "path": "js/survey-tiles/grid-68-67-c34e393d60f69878.json.gz",
+      "bytes": 67592,
+      "sha256": "c34e393d60f69878a25f6cc1468b944f6c63e08af5f14509bd2847a2796c0f00"
+    },
+    {
+      "path": "js/survey-tiles/grid-68-68-6a6577e3679aa5db.json.gz",
+      "bytes": 53506,
+      "sha256": "6a6577e3679aa5db243b93e6c2ac2ad273ef7e2ecc632e74dc40af9203aea0b3"
+    },
+    {
+      "path": "js/survey-tiles/grid-68-69-0ae1bbbc67b07290.json.gz",
+      "bytes": 43355,
+      "sha256": "0ae1bbbc67b0729067c282269aed29c4083bbe263597a1d66d639ddd23dd6e02"
+    },
+    {
+      "path": "js/survey-tiles/grid-68-70-a6e4181e8276ba26.json.gz",
+      "bytes": 17019,
+      "sha256": "a6e4181e8276ba26a2b722703f074105b406661a387f6cfde63b03e99cd88954"
+    },
+    {
+      "path": "js/survey-tiles/grid-69-64-54f1f3d1fd8cf9c0.json.gz",
+      "bytes": 50957,
+      "sha256": "54f1f3d1fd8cf9c0a41d3dc2e7e2acdfed8e62d98497ed1c93e7aa38102872cc"
+    },
+    {
+      "path": "js/survey-tiles/grid-69-65-473d90c22937538e.json.gz",
+      "bytes": 51015,
+      "sha256": "473d90c22937538e450aab2388ed860299c93e67d3454446e5365ef1a16f6b01"
+    },
+    {
+      "path": "js/survey-tiles/grid-69-66-1402cc097937241c.json.gz",
+      "bytes": 35974,
+      "sha256": "1402cc097937241cbfa96b33a921add97368f790e5cc5dce5afb7bc25c2c1da1"
+    },
+    {
+      "path": "js/survey-tiles/grid-69-67-56d7d91d7116eee2.json.gz",
+      "bytes": 32398,
+      "sha256": "56d7d91d7116eee22998ec94c5612c7bbbe94e484da9514167a7b604eee2d256"
+    },
+    {
+      "path": "js/survey-tiles/grid-69-68-8f6e1048ce298b15.json.gz",
+      "bytes": 29366,
+      "sha256": "8f6e1048ce298b15a75dda085e45c46d4942f30b00a230a9460c68e646255de4"
+    },
+    {
+      "path": "js/survey-tiles/grid-69-69-57cc01a109a3959c.json.gz",
+      "bytes": 30781,
+      "sha256": "57cc01a109a3959cc017bea22b8bd4df2432f3212b555f0fb7247b8f7bcafd90"
+    },
+    {
+      "path": "js/survey-tiles/grid-69-70-9e5b78fd5080704c.json.gz",
+      "bytes": 29465,
+      "sha256": "9e5b78fd5080704c430b9dd15e3553bbfb3cc0f021f5f6ff5776d9bc4edfd315"
+    },
+    {
+      "path": "js/survey-tiles/grid-70-64-a63850f8780bc1f3.json.gz",
+      "bytes": 30567,
+      "sha256": "a63850f8780bc1f366c12faeb861cb2c8d13ab7e6610a9e6f0483f137bcc47a2"
+    },
+    {
+      "path": "js/survey-tiles/grid-70-65-230664d5c9113ff8.json.gz",
+      "bytes": 46614,
+      "sha256": "230664d5c9113ff8034b8460289ab2251e9d67c1d16f9776b570c6e070b50850"
+    },
+    {
+      "path": "js/survey-tiles/grid-70-66-1cae611ecf7b29ae.json.gz",
+      "bytes": 21582,
+      "sha256": "1cae611ecf7b29ae54e7ff0b1f4f10c5c70b8c2b66b548b718eeadec975c038f"
+    },
+    {
+      "path": "js/survey-tiles/grid-70-67-ef16a23c3052157b.json.gz",
+      "bytes": 13409,
+      "sha256": "ef16a23c3052157b1ceee2cd568699acd7ab629fece60fc298a18bd5c375d07b"
+    },
+    {
+      "path": "js/survey-tiles/grid-70-68-bac3c80defacdde9.json.gz",
+      "bytes": 12809,
+      "sha256": "bac3c80defacdde9fca1c7c776ee57df5a0d99c3cf5b9d3bd0a4058d02d1015d"
+    },
+    {
+      "path": "js/survey-tiles/grid-70-69-0b641f40b6faa224.json.gz",
+      "bytes": 14517,
+      "sha256": "0b641f40b6faa224294e673f51ff8d5e7d3f6312bf7b08bc20eb2471ba517876"
+    },
+    {
+      "path": "js/survey-tiles/grid-70-70-88b110e7f0e66f24.json.gz",
+      "bytes": 17875,
+      "sha256": "88b110e7f0e66f244fe0e585847c00ad19f104efcd7d7395c53b7ea241e4e47c"
+    },
+    {
+      "path": "js/survey-tiles/grid-71-64-ab5c101825c249d6.json.gz",
+      "bytes": 33743,
+      "sha256": "ab5c101825c249d6928441963c9623d1ef9251731c8d85001c3808698dc699f6"
+    },
+    {
+      "path": "js/survey-tiles/grid-71-65-f26bf85c1e35910b.json.gz",
+      "bytes": 43816,
+      "sha256": "f26bf85c1e35910b0a3493e1f4d01f0a772af81ba798be98ec3c9342326b14f0"
+    },
+    {
+      "path": "js/survey-tiles/grid-71-66-a6a25299ba87fcc0.json.gz",
+      "bytes": 13826,
+      "sha256": "a6a25299ba87fcc03527c70c71d6e5dbfc50f174df2e40b23c45a655604812ca"
+    },
+    {
+      "path": "js/survey-tiles/grid-71-67-99d8f687682a84d9.json.gz",
+      "bytes": 13728,
+      "sha256": "99d8f687682a84d9a779fa155baf3226513b1f73699a80e3871a9212f2d2643f"
+    },
+    {
+      "path": "js/survey-tiles/grid-71-68-c4de1b39e334d5a7.json.gz",
+      "bytes": 13897,
+      "sha256": "c4de1b39e334d5a72e6cf73b91c419c83169124389c2bd8f711310985d6cbf4d"
+    },
+    {
+      "path": "js/survey-tiles/grid-71-69-5c7c3c668496e33b.json.gz",
+      "bytes": 20073,
+      "sha256": "5c7c3c668496e33b737c152be5b3ac5f4e652a0d2108bd21ffc6875060fa2113"
+    },
+    {
+      "path": "js/survey-tiles/grid-71-70-55958dbc7fd1b838.json.gz",
+      "bytes": 15990,
+      "sha256": "55958dbc7fd1b838a7cd0df9acb248d85fe8e733a3cbabeb1258a954dcfedea5"
+    },
+    {
+      "path": "js/survey-tiles/grid-72-64-da6d8b4203a70719.json.gz",
+      "bytes": 31679,
+      "sha256": "da6d8b4203a70719566bb6efe0d44212629e652907ecc1579024b114c2cc7a12"
+    },
+    {
+      "path": "js/survey-tiles/grid-72-65-44023febac59659b.json.gz",
+      "bytes": 22833,
+      "sha256": "44023febac59659bd28178429c7b546a6678089d9b9cfdd7e1d454d7c8e1d35e"
+    },
+    {
+      "path": "js/survey-tiles/grid-72-66-9759f49e828f51a8.json.gz",
+      "bytes": 16896,
+      "sha256": "9759f49e828f51a867fb4c72b4387a6d9add696f5f753f414619ef9e68792215"
+    },
+    {
+      "path": "js/survey-tiles/grid-72-67-fab0f6be833073f7.json.gz",
+      "bytes": 11364,
+      "sha256": "fab0f6be833073f754fe1cc73a54dc236597020e7256eeb99b3b3680b8fb70e2"
+    },
+    {
+      "path": "js/survey-tiles/grid-72-68-fc4c60d25fa6a3e3.json.gz",
+      "bytes": 20894,
+      "sha256": "fc4c60d25fa6a3e301a44d9302ac9e8fa2bc854dcd04981318a89a7bef4a53bf"
+    },
+    {
+      "path": "js/survey-tiles/grid-72-69-708f01455463e1f0.json.gz",
+      "bytes": 7899,
+      "sha256": "708f01455463e1f0b17eda8ab282db89e57d10bbb43923b0ad32751ef8e8f5b1"
+    },
+    {
+      "path": "js/survey-tiles/grid-72-70-846d9d684cbb444d.json.gz",
+      "bytes": 13309,
+      "sha256": "846d9d684cbb444d00d72489e7c9e9bb1bc758dace1bd7df1bb0218f654c0352"
+    },
+    {
+      "path": "js/survey-tiles/grid-73-64-a9107512da29bb68.json.gz",
+      "bytes": 13121,
+      "sha256": "a9107512da29bb685b42bbcae343ad52ac6da7f76fba0e4d0fede2754dfa7bc0"
+    },
+    {
+      "path": "js/survey-tiles/grid-73-65-746ff24ff651d299.json.gz",
+      "bytes": 34478,
+      "sha256": "746ff24ff651d299bae38510cf70be5512f382499411bfcdc5004982976d8270"
+    },
+    {
+      "path": "js/survey-tiles/grid-73-66-e3a1d02271ed5da0.json.gz",
+      "bytes": 27246,
+      "sha256": "e3a1d02271ed5da0257cca986513c020b23acec6c480aefc14f254a38f176881"
+    },
+    {
+      "path": "js/survey-tiles/grid-73-67-8cb6cf57b51cb498.json.gz",
+      "bytes": 7072,
+      "sha256": "8cb6cf57b51cb498ac7d849a31ddc38eb5d6ff5136dd3318ca3b17d297edb72b"
+    },
+    {
+      "path": "js/survey-tiles/grid-73-68-895b48ff74264c37.json.gz",
+      "bytes": 18886,
+      "sha256": "895b48ff74264c37d516f6612ecfc9262cbc60ad944684a5902c64651ed0ec8b"
+    },
+    {
+      "path": "js/survey-tiles/grid-73-69-8bb7962d06263989.json.gz",
+      "bytes": 13819,
+      "sha256": "8bb7962d06263989659210d6a70783570884dab6e65baca122f35d992a616947"
+    },
+    {
+      "path": "js/survey-tiles/grid-73-70-d16c0ba6a99a61f5.json.gz",
+      "bytes": 4597,
+      "sha256": "d16c0ba6a99a61f5a8d25cd09a4cea05a19f2af88679b4f143334804b59f1300"
+    },
+    {
+      "path": "js/survey-tiles/grid-74-64-eb268eafa52d935d.json.gz",
+      "bytes": 23464,
+      "sha256": "eb268eafa52d935ddad255b2e864bd5d5bdede7121fd19e75f2c687cc823cd02"
+    },
+    {
+      "path": "js/survey-tiles/grid-74-65-38319d8a6ab1621c.json.gz",
+      "bytes": 43733,
+      "sha256": "38319d8a6ab1621cd09eb1ecd9c58138534870ee0fef6b9b00e1be758b20880b"
+    },
+    {
+      "path": "js/survey-tiles/grid-74-66-edce7981e8b8fc08.json.gz",
+      "bytes": 39602,
+      "sha256": "edce7981e8b8fc087f5a93321a383bf988260d01024c50bdbf7e657f7ce42cc9"
+    },
+    {
+      "path": "js/survey-tiles/grid-74-67-c6f6f5f53ba74e62.json.gz",
+      "bytes": 35175,
+      "sha256": "c6f6f5f53ba74e6245051b6113b3e8ca866750df3b7c922b7d1bc8df2fcf09da"
+    },
+    {
+      "path": "js/survey-tiles/grid-74-68-80ddd2b19c9a510a.json.gz",
+      "bytes": 35328,
+      "sha256": "80ddd2b19c9a510ac566de2d52ea71c3b606c559f49652a66fd571056ab86351"
+    },
+    {
+      "path": "js/survey-tiles/grid-74-69-07c1b7b2d137d921.json.gz",
+      "bytes": 13149,
+      "sha256": "07c1b7b2d137d921d5501840c74236f0625179b355fc86894c6f794d64490eaf"
+    },
+    {
+      "path": "js/survey-tiles/grid-74-70-da6cabad24e2db22.json.gz",
+      "bytes": 2350,
+      "sha256": "da6cabad24e2db229640108e49d31b249ca85d409597d12cb7423c44f5065d5d"
+    },
+    {
+      "path": "js/survey-tiles/grid-78-82-e17f07e62dd20a24.json.gz",
+      "bytes": 15614,
+      "sha256": "e17f07e62dd20a245c2d5e16359578d135111b107073666ac25046dd4af7b0ad"
+    },
+    {
+      "path": "js/survey-tiles/grid-78-83-c4c012ec663bc987.json.gz",
+      "bytes": 6169,
+      "sha256": "c4c012ec663bc987453c09f4d29fe73143f097dce13d2e4dde7141669a505809"
+    },
+    {
+      "path": "js/survey-tiles/grid-78-84-e3704b278bfceb2d.json.gz",
+      "bytes": 25819,
+      "sha256": "e3704b278bfceb2db688ff53283398b9ba32edc0dded17cd698b2ef5e6819956"
+    },
+    {
+      "path": "js/survey-tiles/grid-78-85-6975ad6ea7c44532.json.gz",
+      "bytes": 10591,
+      "sha256": "6975ad6ea7c445320d0ccb38421547f7bdaa45f88b237e738c275ec8cbea9eeb"
+    },
+    {
+      "path": "js/survey-tiles/grid-78-86-ab313ed595aaba77.json.gz",
+      "bytes": 4426,
+      "sha256": "ab313ed595aaba77a5e200e6bb24ecf9f0da6c62d91c63f82993de2cb2791c42"
+    },
+    {
+      "path": "js/survey-tiles/grid-78-87-a4011b531277986c.json.gz",
+      "bytes": 1083,
+      "sha256": "a4011b531277986cdc6a483850f20577a0aaa30edf86e27b484dfcc4e0e5f7b0"
+    },
+    {
+      "path": "js/survey-tiles/grid-78-88-39700ef166d6bf35.json.gz",
+      "bytes": 5141,
+      "sha256": "39700ef166d6bf35c0df7756db7fd2552c9b62fb65bb6f3ea88ad1b2776caeda"
+    },
+    {
+      "path": "js/survey-tiles/grid-79-82-38ad39ea1d5a334e.json.gz",
+      "bytes": 11949,
+      "sha256": "38ad39ea1d5a334ee9c9329c655fdafc57ca0c1328269c5fc19df4a6e07df574"
+    },
+    {
+      "path": "js/survey-tiles/grid-79-83-44de1f7139bc4549.json.gz",
+      "bytes": 9617,
+      "sha256": "44de1f7139bc454906db8f652f58273fd18c10133fd785fa757d26244b4564b1"
+    },
+    {
+      "path": "js/survey-tiles/grid-79-84-ae290afd30bceed6.json.gz",
+      "bytes": 35213,
+      "sha256": "ae290afd30bceed69753b691b2639c625f9419791c6ff042eabacff78ca3245e"
+    },
+    {
+      "path": "js/survey-tiles/grid-79-85-f1f7c077c1a23089.json.gz",
+      "bytes": 26624,
+      "sha256": "f1f7c077c1a230899b60cde386c01722ee8614e306c90f31341624843f8d5c69"
+    },
+    {
+      "path": "js/survey-tiles/grid-79-86-db412ee568dc5db6.json.gz",
+      "bytes": 9890,
+      "sha256": "db412ee568dc5db6db81f18ec7bc87e9afed14b3fb029319cd681bb5f74e270d"
+    },
+    {
+      "path": "js/survey-tiles/grid-79-87-941b3f3bc2184934.json.gz",
+      "bytes": 5108,
+      "sha256": "941b3f3bc21849345391628233589fd9409948665872f6bbbc4fc80fc6d7370f"
+    },
+    {
+      "path": "js/survey-tiles/grid-79-88-ce7d68d5b703222e.json.gz",
+      "bytes": 1890,
+      "sha256": "ce7d68d5b703222e473de8f0f1a5074e9bcf0c2fa42481ed2cbf2849f8f2d909"
+    },
+    {
+      "path": "js/survey-tiles/grid-80-82-ba95e4d7a5da6897.json.gz",
+      "bytes": 2451,
+      "sha256": "ba95e4d7a5da6897d4bc7020ab7cedd55d56c11da19a5d2c9753d63d74c9003d"
+    },
+    {
+      "path": "js/survey-tiles/grid-80-83-f616453387a45584.json.gz",
+      "bytes": 8496,
+      "sha256": "f616453387a4558465c19d3b3defbde51581ea476d66a9c6765368259a594ca9"
+    },
+    {
+      "path": "js/survey-tiles/grid-80-84-2c2a127227f642c8.json.gz",
+      "bytes": 9214,
+      "sha256": "2c2a127227f642c8b67b6300a8db35e481f5ee2b504ebc22e191191e32969772"
+    },
+    {
+      "path": "js/survey-tiles/grid-80-85-557633b7bb99a4c2.json.gz",
+      "bytes": 25156,
+      "sha256": "557633b7bb99a4c2cdce53c9a4b58d1db3a57e488175555c491b751e65482aed"
+    },
+    {
+      "path": "js/survey-tiles/grid-80-86-ec68905c640ffec0.json.gz",
+      "bytes": 14318,
+      "sha256": "ec68905c640ffec061665e8d5874bece4ebafdfa7781af668fd6cfcb630e70b5"
+    },
+    {
+      "path": "js/survey-tiles/grid-80-87-aae9b92b9189ea15.json.gz",
+      "bytes": 14691,
+      "sha256": "aae9b92b9189ea1545509410a159085a0ad50e0f1bcaa844791146766341f4f4"
+    },
+    {
+      "path": "js/survey-tiles/grid-80-88-11962b80ef856277.json.gz",
+      "bytes": 12470,
+      "sha256": "11962b80ef85627782ea2c46cfd431499e680b2a266d5955b21ebb7bf81d743c"
+    },
+    {
+      "path": "js/survey-tiles/grid-81-82-d53995aeea412b34.json.gz",
+      "bytes": 3698,
+      "sha256": "d53995aeea412b34d9ed5221cd0ec1916181fa3547c55adbe170d8a69ebf9711"
+    },
+    {
+      "path": "js/survey-tiles/grid-81-83-cfd74b102ff72897.json.gz",
+      "bytes": 6465,
+      "sha256": "cfd74b102ff7289763811b6249730f6e059509622b8996d0f772291d3259e617"
+    },
+    {
+      "path": "js/survey-tiles/grid-81-84-01c2944b349aad3d.json.gz",
+      "bytes": 4408,
+      "sha256": "01c2944b349aad3d78db4d8824039aebac681d1d6a2a5a40d29df5a31f22ae14"
+    },
+    {
+      "path": "js/survey-tiles/grid-81-85-83adac6fe7e6550e.json.gz",
+      "bytes": 16268,
+      "sha256": "83adac6fe7e6550ec6cc8960bfa3771dc04069b3c22efb0a3e858c599d62f552"
+    },
+    {
+      "path": "js/survey-tiles/grid-81-86-adea3b369c878de5.json.gz",
+      "bytes": 10803,
+      "sha256": "adea3b369c878de5c148a1c51a4fbccf54a477023db9d074159347b36c9cafaf"
+    },
+    {
+      "path": "js/survey-tiles/grid-81-87-a4076c2819e81ad4.json.gz",
+      "bytes": 11629,
+      "sha256": "a4076c2819e81ad43c5dced67781fab57f5e33e58a0cd833a51064c9a0b4e155"
+    },
+    {
+      "path": "js/survey-tiles/grid-81-88-e1ef4eb30f9948b6.json.gz",
+      "bytes": 18604,
+      "sha256": "e1ef4eb30f9948b66d1600b898f95173155e99caeaee81ff4890b98c6df21990"
+    },
+    {
+      "path": "js/survey-tiles/grid-82-82-d82be0d34bc8cc5e.json.gz",
+      "bytes": 5947,
+      "sha256": "d82be0d34bc8cc5e4dc0321b837959777594c01112b1faac1ad827d2b6e738c4"
+    },
+    {
+      "path": "js/survey-tiles/grid-82-83-b1124f212287ccf2.json.gz",
+      "bytes": 6545,
+      "sha256": "b1124f212287ccf2b03beabe06163e9da96b96e4050a6fad6d872d92566016ed"
+    },
+    {
+      "path": "js/survey-tiles/grid-82-84-42798df92eecaade.json.gz",
+      "bytes": 6550,
+      "sha256": "42798df92eecaade402487d53d2754c46f9752863d9919de7ba7ddbfca5b9eb9"
+    },
+    {
+      "path": "js/survey-tiles/grid-82-85-1b09bb70d3642d24.json.gz",
+      "bytes": 8426,
+      "sha256": "1b09bb70d3642d24b39d2f92170a88f39a25b9d672f944fa51fd5d1447380294"
+    },
+    {
+      "path": "js/survey-tiles/grid-82-86-2ce80edc339208ea.json.gz",
+      "bytes": 14301,
+      "sha256": "2ce80edc339208eabe4ddaab36b1a9bf421c97e156f71261d01052815f68bafd"
+    },
+    {
+      "path": "js/survey-tiles/grid-82-87-351afe392bf9c304.json.gz",
+      "bytes": 26197,
+      "sha256": "351afe392bf9c3045b761717289dbfef06d36a718c525cb956c4c4bd49fab2d0"
+    },
+    {
+      "path": "js/survey-tiles/grid-82-88-2924a00ffd66b5f0.json.gz",
+      "bytes": 19360,
+      "sha256": "2924a00ffd66b5f0a0966acb08d365c28659317f277654a2c0166b216ecf9ed2"
+    },
+    {
+      "path": "js/survey-tiles/grid-83-82-b3ab4faa446b70d9.json.gz",
+      "bytes": 15783,
+      "sha256": "b3ab4faa446b70d976c064b094fce5c54709241eeaaf9dbb37d06ca0ec319ec6"
+    },
+    {
+      "path": "js/survey-tiles/grid-83-83-625832fbbdd0e919.json.gz",
+      "bytes": 6654,
+      "sha256": "625832fbbdd0e919e4d2b2eb770550c87a230c046ae4a9079c43cccd7ecb0603"
+    },
+    {
+      "path": "js/survey-tiles/grid-83-84-c8e1c68b5f068302.json.gz",
+      "bytes": 4928,
+      "sha256": "c8e1c68b5f068302897c30621423366879fa197ed1930549f92fc2eabb862805"
+    },
+    {
+      "path": "js/survey-tiles/grid-83-85-bd81d3384c277b4e.json.gz",
+      "bytes": 3085,
+      "sha256": "bd81d3384c277b4e287310b1d1aad038dc381b73b9814c9c51606e29d92688b2"
+    },
+    {
+      "path": "js/survey-tiles/grid-83-86-9d544ecc737fefc0.json.gz",
+      "bytes": 11522,
+      "sha256": "9d544ecc737fefc0da681285703190895622f5637d1f49eeb79251804c4596c0"
+    },
+    {
+      "path": "js/survey-tiles/grid-83-87-804594fa22b5f088.json.gz",
+      "bytes": 25792,
+      "sha256": "804594fa22b5f088f45f049e74e6cd2428c12dacfb67fa6f7cd7c088322a4638"
+    },
+    {
+      "path": "js/survey-tiles/grid-83-88-1b5995b9e42f1451.json.gz",
+      "bytes": 38541,
+      "sha256": "1b5995b9e42f14518edb827887f3f6e625f5ab2eb083db5e7b5349604589e5d7"
+    },
+    {
+      "path": "js/survey-tiles/grid-83-109-c6262073a6dc0b11.json.gz",
+      "bytes": 11390,
+      "sha256": "c6262073a6dc0b11012d0a5d81a587ae9cccc55aa18f454c305c349b0583b19f"
+    },
+    {
+      "path": "js/survey-tiles/grid-83-110-5b1ed5a137480398.json.gz",
+      "bytes": 10780,
+      "sha256": "5b1ed5a137480398b14905552ee64b12d156d5eac7264caf82356081220a0da9"
+    },
+    {
+      "path": "js/survey-tiles/grid-83-111-8828bc71d6916419.json.gz",
+      "bytes": 13928,
+      "sha256": "8828bc71d6916419f34fbcedbd8d51259e378497c73a2f029488fe8b9efcbbd9"
+    },
+    {
+      "path": "js/survey-tiles/grid-83-112-416ef973783905a5.json.gz",
+      "bytes": 21011,
+      "sha256": "416ef973783905a5272480cf5a0058d8d559c5d7fdd11570910158a7faec8d31"
+    },
+    {
+      "path": "js/survey-tiles/grid-83-113-77f16c7b38332efb.json.gz",
+      "bytes": 7701,
+      "sha256": "77f16c7b38332efb516c1c612deaefefafd80bae8fd02ba70b2b14ab815e2d00"
+    },
+    {
+      "path": "js/survey-tiles/grid-83-114-7d27019bbc349e67.json.gz",
+      "bytes": 10021,
+      "sha256": "7d27019bbc349e67c6f798efcb8d9a5d3b13321a8eb7d962ec6b576a148ff823"
+    },
+    {
+      "path": "js/survey-tiles/grid-83-115-eb5bc334d170111b.json.gz",
+      "bytes": 12671,
+      "sha256": "eb5bc334d170111b8a01e6e8e8bb00eba7a16e5ddc1d263690ac74814272b8e4"
+    },
+    {
+      "path": "js/survey-tiles/grid-84-82-98e9dee9702618f9.json.gz",
+      "bytes": 11571,
+      "sha256": "98e9dee9702618f93e8cc841d7a85fdf735d5a650cb565d257bae7d14210084a"
+    },
+    {
+      "path": "js/survey-tiles/grid-84-83-fd5801d3ac3d466b.json.gz",
+      "bytes": 11113,
+      "sha256": "fd5801d3ac3d466b0cb037692260edbe7c74b093407046897d72f81bbb93bce3"
+    },
+    {
+      "path": "js/survey-tiles/grid-84-84-dc0f9d49d4c22fed.json.gz",
+      "bytes": 6747,
+      "sha256": "dc0f9d49d4c22fedc115300fe1b5ca50dc8932f348edab2b5422cac2d542fc06"
+    },
+    {
+      "path": "js/survey-tiles/grid-84-85-aca87042f6c920ff.json.gz",
+      "bytes": 6900,
+      "sha256": "aca87042f6c920ffd3ca9f868192aef89652873575b1364f0884c6c5fecaf268"
+    },
+    {
+      "path": "js/survey-tiles/grid-84-86-f427e2a6e6dddc26.json.gz",
+      "bytes": 2111,
+      "sha256": "f427e2a6e6dddc269066ad29c3094ea1755028551c0802f4273ee42ea6b7d2ba"
+    },
+    {
+      "path": "js/survey-tiles/grid-84-87-d4a703dd9edfd1bc.json.gz",
+      "bytes": 20733,
+      "sha256": "d4a703dd9edfd1bc4ec3906eeb35ae16a54667d0af8a0ce843310ab8d7509494"
+    },
+    {
+      "path": "js/survey-tiles/grid-84-88-de9c99a687137718.json.gz",
+      "bytes": 32704,
+      "sha256": "de9c99a687137718d0642b49ccc0b723faf8eec1e936c75251b07adbc97a4901"
+    },
+    {
+      "path": "js/survey-tiles/grid-84-109-c8d60bbf644c50f4.json.gz",
+      "bytes": 7563,
+      "sha256": "c8d60bbf644c50f4af3d3530a0deabba7cf6a86d5ad5b170b29043ae154610df"
+    },
+    {
+      "path": "js/survey-tiles/grid-84-110-44d3c06dc6e5e91f.json.gz",
+      "bytes": 2782,
+      "sha256": "44d3c06dc6e5e91fa85da3d0f0fc584839cc85dcf20384df69ccfde03b23ee78"
+    },
+    {
+      "path": "js/survey-tiles/grid-84-111-8b84dbb782601a98.json.gz",
+      "bytes": 4060,
+      "sha256": "8b84dbb782601a98a33481e3a333271fc89a0f2f8924601ad2feebb1080a4b69"
+    },
+    {
+      "path": "js/survey-tiles/grid-84-112-3ff2107d8ba70e97.json.gz",
+      "bytes": 10261,
+      "sha256": "3ff2107d8ba70e97fba07a658f3680c03e4b0c06ecc4796cd0b7463699e00675"
+    },
+    {
+      "path": "js/survey-tiles/grid-84-113-c2b0aca22090d34c.json.gz",
+      "bytes": 17521,
+      "sha256": "c2b0aca22090d34ccbaf5a1778b47a25d4597b8588fd895f853e28858384e487"
+    },
+    {
+      "path": "js/survey-tiles/grid-84-114-4b19c7bd5fd127e4.json.gz",
+      "bytes": 16647,
+      "sha256": "4b19c7bd5fd127e4e47a61450a11f3e54dd5c35e64bc1f38fa0a38c464198bfd"
+    },
+    {
+      "path": "js/survey-tiles/grid-84-115-6225f7712fad623f.json.gz",
+      "bytes": 4166,
+      "sha256": "6225f7712fad623f1485c9acd6043518384c0a842665adcf7f433a03990f7130"
+    },
+    {
+      "path": "js/survey-tiles/grid-85-109-d15d9b0e4c6c3b94.json.gz",
+      "bytes": 20821,
+      "sha256": "d15d9b0e4c6c3b940b12cce41ba94919ed10c57a951f0083c22f0b69d0523967"
+    },
+    {
+      "path": "js/survey-tiles/grid-85-110-c0d51ef807d44b4f.json.gz",
+      "bytes": 14066,
+      "sha256": "c0d51ef807d44b4f31adf76d6355dc1cf2df8dc3abae9ad592101fc9b1fa01aa"
+    },
+    {
+      "path": "js/survey-tiles/grid-85-111-e968b0b703131e71.json.gz",
+      "bytes": 16481,
+      "sha256": "e968b0b703131e71fdeb657abc84cb91d0642695b99bc8358b85ba20cd11a208"
+    },
+    {
+      "path": "js/survey-tiles/grid-85-112-c7896698a09eae5d.json.gz",
+      "bytes": 5216,
+      "sha256": "c7896698a09eae5d663edb8bebb6c3c7e6709d961a108b792ea45de2271db719"
+    },
+    {
+      "path": "js/survey-tiles/grid-85-113-e0c36afd76794838.json.gz",
+      "bytes": 27960,
+      "sha256": "e0c36afd76794838e82bd106a1a3620705079090474c7e752e4e78a7becdfa48"
+    },
+    {
+      "path": "js/survey-tiles/grid-85-114-30a3bfafb9e189f7.json.gz",
+      "bytes": 49768,
+      "sha256": "30a3bfafb9e189f7a0686ca4bc2774b46fbd9cb53b64e6192119709efed8eef3"
+    },
+    {
+      "path": "js/survey-tiles/grid-85-115-9b56b4d2f1d0e523.json.gz",
+      "bytes": 26227,
+      "sha256": "9b56b4d2f1d0e523f5bc5521e5b505f681b3b272856a15e1a2b3ca82457fd178"
+    },
+    {
+      "path": "js/survey-tiles/grid-86-109-b8b7e958cedfb3e5.json.gz",
+      "bytes": 12720,
+      "sha256": "b8b7e958cedfb3e5a26a1df26c0571450a80c92afde0ae6c9f292347df8ae0f1"
+    },
+    {
+      "path": "js/survey-tiles/grid-86-110-a1e6a4eaaa2ccc57.json.gz",
+      "bytes": 10675,
+      "sha256": "a1e6a4eaaa2ccc57c4730402f3ce33dc629122a9030235b628c95d64adfebe2a"
+    },
+    {
+      "path": "js/survey-tiles/grid-86-111-761cf21827922ed7.json.gz",
+      "bytes": 17342,
+      "sha256": "761cf21827922ed7f55edd558b9b59e1ef73cce3520eeea5a1c8bc6b825f850d"
+    },
+    {
+      "path": "js/survey-tiles/grid-86-112-3b9405bf4a97b9a4.json.gz",
+      "bytes": 20292,
+      "sha256": "3b9405bf4a97b9a4aa8b423c266e760324636178ea8a01804c3cdd57806acff2"
+    },
+    {
+      "path": "js/survey-tiles/grid-86-113-397506799c8c5fbf.json.gz",
+      "bytes": 16297,
+      "sha256": "397506799c8c5fbffa924306e376f913103cc24dd7cd1c684eba1fe80e472811"
+    },
+    {
+      "path": "js/survey-tiles/grid-86-114-65b420e4943892d1.json.gz",
+      "bytes": 22959,
+      "sha256": "65b420e4943892d11a01c27dc94a0069feee87fe5c28cf3c55345dc020f5f6cb"
+    },
+    {
+      "path": "js/survey-tiles/grid-86-115-914234b246cc07f5.json.gz",
+      "bytes": 52108,
+      "sha256": "914234b246cc07f55dc9b7421c16bf1cf27c2a2c43086df000519523dd25b9be"
+    },
+    {
+      "path": "js/survey-tiles/grid-87-109-bbc46d62d6bec95b.json.gz",
+      "bytes": 34104,
+      "sha256": "bbc46d62d6bec95b8ba2c369bdb404436ac90216f743cefebdaf2179d6a9611e"
+    },
+    {
+      "path": "js/survey-tiles/grid-87-110-e027c95169ee6114.json.gz",
+      "bytes": 15012,
+      "sha256": "e027c95169ee6114ea1de7e6189f9cfde4d88ac4607922706b8f9d4b2573a6f7"
+    },
+    {
+      "path": "js/survey-tiles/grid-87-111-cd94a527ca1f5933.json.gz",
+      "bytes": 8927,
+      "sha256": "cd94a527ca1f5933c99ebabf644898cf6e1ba48673a766b9a37c15e0d1372bf9"
+    },
+    {
+      "path": "js/survey-tiles/grid-87-112-36fee15c0ef843ee.json.gz",
+      "bytes": 31585,
+      "sha256": "36fee15c0ef843ee80a84adb4be59e10f82e4324d1f23431392068b88082cab6"
+    },
+    {
+      "path": "js/survey-tiles/grid-87-113-e3916112760d6d09.json.gz",
+      "bytes": 37212,
+      "sha256": "e3916112760d6d09e619e61febc95054061d71c5b748a724a1e5992a41f8efed"
+    },
+    {
+      "path": "js/survey-tiles/grid-87-114-216d9b8d8afc8174.json.gz",
+      "bytes": 33137,
+      "sha256": "216d9b8d8afc81741b7ab9f92184d429272d846ac948c89d76a5f3e62772fcfb"
+    },
+    {
+      "path": "js/survey-tiles/grid-87-115-20fdcc69f51eb658.json.gz",
+      "bytes": 27087,
+      "sha256": "20fdcc69f51eb65813c6b06befd1a943bd2b4c88d5f6ed0bb36fd2fb3e0a93a4"
+    },
+    {
+      "path": "js/survey-tiles/grid-88-109-f17d83bfc7847737.json.gz",
+      "bytes": 46892,
+      "sha256": "f17d83bfc7847737d24b4a6f6d6ee899e198d1ada99f6f5d5428e044e26749da"
+    },
+    {
+      "path": "js/survey-tiles/grid-88-110-7ca210d237875c0f.json.gz",
+      "bytes": 29347,
+      "sha256": "7ca210d237875c0f4b066e248c90934ee0cae766b2202d3a8aa0cfc806344085"
+    },
+    {
+      "path": "js/survey-tiles/grid-88-111-f58bce93ff2f3ea6.json.gz",
+      "bytes": 27745,
+      "sha256": "f58bce93ff2f3ea6d33f6133cb069719339feefb13c37301a0e9e637954806c4"
+    },
+    {
+      "path": "js/survey-tiles/grid-88-112-d6b2d84694b82a60.json.gz",
+      "bytes": 41858,
+      "sha256": "d6b2d84694b82a60de5583384e32f9120ffdd5360ea9737fc5f477910820b8a6"
+    },
+    {
+      "path": "js/survey-tiles/grid-88-113-3ab1f62a9be1ba10.json.gz",
+      "bytes": 53940,
+      "sha256": "3ab1f62a9be1ba10b56e8ab94cfab64708dba3bea1d1f339fb5c9c964ca3433d"
+    },
+    {
+      "path": "js/survey-tiles/grid-88-114-8b5765d78ab353ac.json.gz",
+      "bytes": 45599,
+      "sha256": "8b5765d78ab353ac1e407ff23ce33755fab1d7a22f1064015167e98c6efef0f9"
+    },
+    {
+      "path": "js/survey-tiles/grid-88-115-bacac75596e9e109.json.gz",
+      "bytes": 46261,
+      "sha256": "bacac75596e9e109f6c71f1820eefa4d9f53c8aa5831e1d86b2e0fcb74ed1202"
+    },
+    {
+      "path": "js/survey-tiles/grid-89-109-9e15ad375e59d484.json.gz",
+      "bytes": 24765,
+      "sha256": "9e15ad375e59d48476e34937a0ceb8ac281c0797295c61b230fece5dd7620d24"
+    },
+    {
+      "path": "js/survey-tiles/grid-89-110-7ec897cc7844ad41.json.gz",
+      "bytes": 41868,
+      "sha256": "7ec897cc7844ad4137ae1dbe9304cc673a8cd2570b0bd3dee9e8cbc457b95712"
+    },
+    {
+      "path": "js/survey-tiles/grid-89-111-dac3abbf4b63ad67.json.gz",
+      "bytes": 17365,
+      "sha256": "dac3abbf4b63ad670254e51457e9f4099c9d90eb22d2d0dde449b3b9e8256ce6"
+    },
+    {
+      "path": "js/survey-tiles/grid-89-112-23fe7dbe01158c4b.json.gz",
+      "bytes": 16515,
+      "sha256": "23fe7dbe01158c4b21d5662fa96a23bff3f0c631af90a7493c1cae889cd5a4e0"
+    },
+    {
+      "path": "js/survey-tiles/grid-89-113-6b2e4b7371e4e847.json.gz",
+      "bytes": 33254,
+      "sha256": "6b2e4b7371e4e847d82d3bae747bb261058a4697a74fc86b17c52b2989ce9a34"
+    },
+    {
+      "path": "js/survey-tiles/grid-89-114-69bbb859b1fdd8b5.json.gz",
+      "bytes": 51575,
+      "sha256": "69bbb859b1fdd8b50f6dd5d9feaa6531fc160b852036927b7be03eeed50cf050"
+    },
+    {
+      "path": "js/survey-tiles/grid-89-115-03748045f7c5a8c9.json.gz",
+      "bytes": 45815,
+      "sha256": "03748045f7c5a8c98e8b84eaaf8498431c078c5cc6ea066861486403d2591a75"
+    },
+    {
+      "path": "js/survey-tiles/manifest.json",
+      "bytes": 144408,
+      "sha256": "25f87e3066d679c48f90b7019a6fa2eafc49c5bc56209d2a28823906bfced521"
+    },
+    {
+      "path": "js/survey-tiles/missing-height-footprints.geojson",
+      "bytes": 46553,
+      "sha256": "1fc1a9751fe537cc4497f27e817136bab2949f9de1e2d3da37e8dbc23fb77fae"
+    },
+    {
+      "path": "js/survey-tiles/missing-height-footprints.metadata.json",
+      "bytes": 3545,
+      "sha256": "d24518a79ba97a01c67c29f80616a70061d7e6bdc81c7fad43bbd64448bbff99"
+    },
+    {
+      "path": "js/survey-tiles/missing-height-footprints.owners.json",
+      "bytes": 3506,
+      "sha256": "bdb164d044f1416ca884edcd4a6f90948ccb8ac50f58aea5708514e9db3dfd25"
+    },
+    {
+      "path": "js/terrain/nyc-dem.f32.gz",
+      "bytes": 6212299,
+      "sha256": "a1acdd0e6c3efb917fc23aa5671c199564fbc528518dc1eeee1c6deae308ee4f"
+    },
+    {
+      "path": "js/terrain/nyc-dem.json",
+      "bytes": 648,
+      "sha256": "920112f798c67ae0fe82423a29a7055b5a8da747ad304ebdc58d232a1887c10f"
+    },
+    {
+      "path": "js/touch-controls.js",
+      "bytes": 7153,
+      "sha256": "7c99a2c70c031682412e941e6f87dcf5861b9d4ac8a2998fd3b343a1a9067762"
+    },
+    {
+      "path": "js/traffic.js",
+      "bytes": 126969,
+      "sha256": "ceb0ae5b71c81016c35060dc7b9deec3dd53eeadeae9168a002162d5980c5a68"
+    },
+    {
+      "path": "js/tree-geodata.bin.gz",
+      "bytes": 122875,
+      "sha256": "95f9d65959e423bda624178b9720366b87e3073ba45a9d1a179b433d880c1009"
+    },
+    {
+      "path": "js/tree-geodata.js",
+      "bytes": 1975,
+      "sha256": "46f88c9ca449b31403c955b620545fd8a349f7c794edbda75fdeb83bcf2c35dc"
+    },
+    {
+      "path": "js/tree-placements.js",
+      "bytes": 3451,
+      "sha256": "cce6e955e2ebc259578883a520a4d0d75f4523f49fb1150452ddf428f712fdb4"
+    },
+    {
+      "path": "js/trees.js",
+      "bytes": 52429,
+      "sha256": "f52731d36e0044bfaf9d9d25b1a724db14d2bc76923591ab0c00e7b559e03906"
+    },
+    {
+      "path": "js/tsl-materials.js",
+      "bytes": 191572,
+      "sha256": "7741cd56af4c94710531c7bb389055be1d1d7cffb490848cffbc3da9b67eb3ea"
+    },
+    {
+      "path": "js/vehicle-lights.js",
+      "bytes": 2644,
+      "sha256": "bd63227f5249aaacdd7f14347d1422ee95cb21fffb5a148dfcb4c2388d819a32"
+    },
+    {
+      "path": "js/vehicle-physics.js",
+      "bytes": 7716,
+      "sha256": "1d98e0f728442b63129667f7f6a356873cd570b0c9376ae7f6ddfbf21f1f79b1"
+    },
+    {
+      "path": "js/vehicles.js",
+      "bytes": 1990,
+      "sha256": "715109b1f4743c21e8e8aa42474ca6d785093ede106627898a1a015be94edab0"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1064,
+      "sha256": "4055bb326062de5f065b294022ebdc54cdcc3954f8499d4f1d19b8c86a4dd7e8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1280,
+      "sha256": "e91cc0db6433d6a16562df8ea025dad14ae0ffe5b99f321a891a0291c4176e97"
+    },
+    {
+      "path": "UGN-UPSTREAM.txt",
+      "bytes": 220,
+      "sha256": "42aecd955b02431e4fc137a2aa9a38284fbcc2f48f698917d2fb7914b596da83"
+    },
+    {
+      "path": "vendor/three/build/three.core.js",
+      "bytes": 1493509,
+      "sha256": "5658d4d797d41da9eebfd28770dc7def572b2dc68b1ba16d4dcf421c414ce0a2"
+    },
+    {
+      "path": "vendor/three/build/three.nodes.js",
+      "bytes": 1089086,
+      "sha256": "44c86b23e758c86bc9b3bc1bcd1e4479a873db6fe772412edc50b5221487c9f2"
+    },
+    {
+      "path": "vendor/three/build/three.tsl.js",
+      "bytes": 10093,
+      "sha256": "d82d12955fcb45f540145fca8181c04f6d541e02e3f574f54bb3fabcbe004179"
+    },
+    {
+      "path": "vendor/three/build/three.webgpu.js",
+      "bytes": 1369577,
+      "sha256": "c3a858c036622510af733b0aa432e4034108f9d4aaa8e756b4c65d9bb7338b8f"
+    },
+    {
+      "path": "vendor/three/examples/jsm/geometries/LoftGeometry.js",
+      "bytes": 8761,
+      "sha256": "e49b03dc9b057fe4ba1a12e3a5dabd99d28ede21ce7ea87394efedeb8b4a5e53"
+    },
+    {
+      "path": "vendor/three/examples/jsm/lighting/ClusteredLighting.js",
+      "bytes": 4240,
+      "sha256": "28d00d4a745a8927d7e0f0d8664d94d23d98ffea120ff54183b40973be45bf17"
+    },
+    {
+      "path": "vendor/three/examples/jsm/lights/SunLight.js",
+      "bytes": 2225,
+      "sha256": "a823d549b8fc001b5fd41f0e5e690628fcb21f25b96b9627d5ca8feffeda8bf2"
+    },
+    {
+      "path": "vendor/three/examples/jsm/lights/SunLightNode.js",
+      "bytes": 1148,
+      "sha256": "d64be448da7631e35c8382b4b80906326613739f4891301820886bddaaf9c337"
+    },
+    {
+      "path": "vendor/three/examples/jsm/lights/SunLightShadow.js",
+      "bytes": 9326,
+      "sha256": "fd3ecd1e7d426813607f2829a1f767c0473ddbf3b3507d1cc9cca888a6839e31"
+    },
+    {
+      "path": "vendor/three/examples/jsm/lights/SunShadowNode.js",
+      "bytes": 8825,
+      "sha256": "3e5e7f347c49f59b946b6958f2b88863fc7ee38fd6b992917f4a6c2f2190654c"
+    },
+    {
+      "path": "vendor/three/examples/jsm/objects/SkyMesh.js",
+      "bytes": 29230,
+      "sha256": "5d0684175ea0b33bf3d2a4b8ea493816dbaa68a6a79c72b8dc5eb33e2a6570ad"
+    },
+    {
+      "path": "vendor/three/examples/jsm/tsl/display/BloomNode.js",
+      "bytes": 17230,
+      "sha256": "e7a39bf41581b5ada6463dfd2e571c6fff27648e459cc0d7fd13d64bbcf0f6ea"
+    },
+    {
+      "path": "vendor/three/examples/jsm/tsl/display/boxBlur.js",
+      "bytes": 2748,
+      "sha256": "fa6f4ce3c9b1205fa3cc8a9da7783e57405402b6aa62a4bd984a8b0ac5ded115"
+    },
+    {
+      "path": "vendor/three/examples/jsm/tsl/display/DenoiseNode.js",
+      "bytes": 58596,
+      "sha256": "982e86b5684a92ae3ebfaccc897969fc1b275267824dbc40ea110646b84ee44a"
+    },
+    {
+      "path": "vendor/three/examples/jsm/tsl/display/FSR1Node.js",
+      "bytes": 15359,
+      "sha256": "f968f97cd733a97c51bbe3bf06c495a280be53fe0da95b5b8fd8781208447d47"
+    },
+    {
+      "path": "vendor/three/examples/jsm/tsl/display/GTAONode.js",
+      "bytes": 23409,
+      "sha256": "fda6ab2d75fef78202227f68ce66697ee15ca415cda911160aba7d7f999babf6"
+    },
+    {
+      "path": "vendor/three/examples/jsm/tsl/display/ImportanceSampledEnvironment.js",
+      "bytes": 16680,
+      "sha256": "51d331a9053a03bb9cbb8a7a2d53d9952ea88d4009820628763bc412f9a66150"
+    },
+    {
+      "path": "vendor/three/examples/jsm/tsl/display/SSRNode.js",
+      "bytes": 45824,
+      "sha256": "86ec666467b97d9e1a397d06d6ffb84efe82ea863ffc2da43db95b746532d393"
+    },
+    {
+      "path": "vendor/three/examples/jsm/tsl/lighting/ClusteredLightsNode.js",
+      "bytes": 30391,
+      "sha256": "b630754af89855a58daf082a3ca677007b1089912de61a3bdeb68c38c3da3c04"
+    },
+    {
+      "path": "vendor/three/examples/jsm/tsl/utils/RNoise.js",
+      "bytes": 1499,
+      "sha256": "a235650eba39528ff10f987c497552c65a3affc4633591f34aae24b4ae98a20b"
+    },
+    {
+      "path": "vendor/three/examples/jsm/tsl/utils/SpecularHelpers.js",
+      "bytes": 12322,
+      "sha256": "55b5b399aa03e5b384dee384a57e8bcc17372a1c200ccf11634ac3317f9b5bed"
+    },
+    {
+      "path": "vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "bytes": 40071,
+      "sha256": "37aa68a6eb05645d54c54d4df493b1b0a118810daf51cdc726423e1125c31a93"
+    },
+    {
+      "path": "vendor/three/LICENSE",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    }
+  ],
+  "limitations": [
+    "The 183 offline tiles cover four bounded outer-borough clusters, not all citywide buildings.",
+    "Four of the 105 recovered footprints have canonical owner tiles outside this package. All 105 raw geometries remain in the supplement.",
+    "Source roof heights for the recovered footprints are zero. They remain unknown and are not replaced with invented heights.",
+    "Archived github-pages artifact for Build 71 source run 48479565999 was unavailable. Street and DEM bytes were recovered from the preserved baseline-71-clean URLs and pinned by SHA256.",
+    "The 1536 by 1536 DEM is a resampled bare-earth elevation grid, not an exact one-meter reproduction.",
+    "These checks verify source integrity, coordinates, ownership, and packaging. Browser appearance, movement, terrain seams, and gameplay require separate verification."
+  ]
+}

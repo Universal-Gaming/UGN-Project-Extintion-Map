@@ -1,0 +1,28 @@
+{
+  "source": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage",
+  "attribution": "USGS National Map 3DEP",
+  "crs": "EPSG:4326",
+  "transform": [
+    0.0003776041666666656,
+    0.0,
+    -74.27,
+    0.0,
+    -0.00027994791666666646,
+    40.92
+  ],
+  "boundsWGS84": [
+    -74.27,
+    40.49,
+    -73.69,
+    40.92
+  ],
+  "width": 1536,
+  "height": 1536,
+  "nodata": "NaN",
+  "storage": "little-endian float32 row-major gzip",
+  "units": "meters",
+  "validSamples": 2359296,
+  "min": -10.698771476745605,
+  "max": 208.719970703125,
+  "note": "Resampled bare-earth DEM; not an exact 1-meter reproduction."
+}
