@@ -28,7 +28,10 @@ for(const [tileId,meta] of Object.entries(manifest.tiles)){
 const duplicateIds=[...byId.entries()].filter(([,v])=>v.tiles.length>1);
 if(missingHeights)warnings.push(missingHeights+' source building heights missing; these records are not renderable');
 if(duplicateIds.length)warnings.push(duplicateIds.length+' building IDs occur across multiple tiles; renderer must deduplicate by ID');
-if(manifest.generatedTiles!==Object.keys(manifest.tiles).length||manifest.generatedTiles!==manifest.requestedTiles)errors.push('Pilot tile coverage incomplete');
+const accounted=manifest.generatedTiles+(manifest.emptyTiles||[]).length+Object.keys(manifest.unrenderableTiles||{}).length+Object.keys(manifest.failures||{}).length;
+if(manifest.generatedTiles!==Object.keys(manifest.tiles).length||accounted!==manifest.requestedTiles)errors.push('Tile accounting mismatch: '+accounted+' of '+manifest.requestedTiles);
+if(Object.keys(manifest.failures||{}).length)errors.push('GIS source failures: '+Object.keys(manifest.failures).join(','));
+if(Object.keys(manifest.unrenderableTiles||{}).length)warnings.push('Unrenderable source tiles require review');
 const report={status:errors.length?'failed':'passed-with-limitations',scope:'data integrity only; no independent geographic or gameplay verification',generatedTiles:manifest.generatedTiles,buildingRecords:buildings,uniqueBuildingIds:byId.size,duplicateBuildingIds:duplicateIds.length,streetLines:streets,missingSourceHeights:missingHeights,errors,warnings};
 await writeFile(join(dir,'validation-report.json'),JSON.stringify(report,null,2));
 console.log('QUEENS_GIS_VALIDATION',JSON.stringify(report));
