@@ -1,0 +1,46 @@
+name: NYC V2 isolated browser preview
+on:
+  push:
+    branches: [development/nyc-geography-v2]
+    paths:
+      - '.github/workflows/nyc-v2-preview.yml'
+      - 'world/tools/nyc-v2-assemble-preview.mjs'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48761880295
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: nyc-v2-*
+          path: nyc-v2-artifacts
+      - name: Validate existing renderer and V2 offline interface
+        run: |
+          node --check world/js/survey-offline.mjs
+          node --check world/js/survey-stream.js
+          node --check world/js/survey-pilot.js
+          node --test world/tests/*.test.cjs
+      - name: Assemble isolated preview from existing site source
+        run: |
+          mkdir -p dist/world
+          cp index.html recon.html dist/
+          cp -r world/js world/css world/index.html world/LICENSE world/README.md world/UGN-UPSTREAM.txt dist/world/
+          node world/tools/nyc-v2-assemble-preview.mjs
+          test -s dist/world/js/survey-tiles/manifest.json
+          touch dist/.nojekyll
+      - name: Upload preview bundle without production deployment
+        uses: actions/upload-artifact@v4
+        with:
+          name: nyc-v2-isolated-browser-preview
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
