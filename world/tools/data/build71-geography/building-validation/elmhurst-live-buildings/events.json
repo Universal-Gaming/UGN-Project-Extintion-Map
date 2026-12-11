@@ -1,0 +1,51 @@
+[
+  {
+    "ms": 196,
+    "type": "environment",
+    "value": {
+      "browser": "158.0.8127.0",
+      "mode": "enrichment",
+      "root": "/workspace/scratch/1f2768ea7c29/build71-buildings-preview/world",
+      "renderer": "Pinned Three WebGPU / headless Chromium SwiftShader",
+      "scope": "Production neighborhood component with GPU render-target readback; not full gameplay"
+    }
+  },
+  {
+    "ms": 223,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": null
+    }
+  },
+  {
+    "ms": 1972,
+    "type": "official-building-request",
+    "value": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0/query?f=json&where=1%3D1&geometry=-73.882%2C40.736%2C-73.878%2C40.739&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true"
+  },
+  {
+    "ms": 1987,
+    "type": "requestfailed",
+    "value": {
+      "url": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0/query?f=json&where=1%3D1&geometry=-73.882%2C40.736%2C-73.878%2C40.739&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+      "failure": {
+        "errorText": "net::ERR_EMPTY_RESPONSE"
+      }
+    }
+  },
+  {
+    "ms": 1991,
+    "type": "console:error",
+    "value": "Failed to load resource: net::ERR_EMPTY_RESPONSE"
+  },
+  {
+    "ms": 1993,
+    "type": "pageerror",
+    "value": "Failed to fetch"
+  },
+  {
+    "ms": 61231,
+    "type": "check-error",
+    "value": "page.waitForFunction: Timeout 60000ms exceeded.\n    at /workspace/scratch/1f2768ea7c29/city/world/tools/verify-road-preview.mjs:151:16"
+  }
+]

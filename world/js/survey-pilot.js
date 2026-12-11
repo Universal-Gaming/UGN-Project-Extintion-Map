@@ -10,18 +10,20 @@ export async function buildSurveyPilot(scene,boroughs,name){
  const tile=typeof name==='string'?canonicalOfflineTile(raw):name;
  const data=tile?ownedTileData(raw,tile):raw;
  const roadsOnly=data.coverage==='roads-only';
+ const streamedSurface=roadsOnly||data.coverage==='roads-with-buildings';
  // Canonical centerlines remain in data.streets for audit. Source segments in
  // surfaceStreets retain the width halo needed to pave across tile borders;
  // clipping against this tile's cover triangles owns the actual surface.
- const renderedStreets=roadsOnly&&Array.isArray(data.surfaceStreets)?data.surfaceStreets:data.streets;
+ const renderedStreets=streamedSurface&&Array.isArray(data.surfaceStreets)?data.surfaceStreets:data.streets;
  const group=new THREE.Group();group.name='UGNSurveyPilot';
  const isLand=(x,z)=>{const l=boroughs.landAt(x,z);return !!l&&!l.filler&&['brooklyn','queens','bronx','si','upper'].includes(l.borough);};
  const sampledGroundAt=(x,z)=>{const y=isLand(x,z)?boroughs.surveyTerrain?.sample(x,z):null;return Number.isFinite(y)?Math.max(0,y):null;};
  // A real street must not be drawn on top of an unrelated procedural street grid.
  // Keep the baseline elevation where the DEM has no sample and leave water open.
  const patch=surveyGroundPatch({bounds:data.bounds},sampledGroundAt,isLand);
- const roadSurface=roadsOnly?createSurveySurface(patch):null;
- const groundAt=roadsOnly?(x,z)=>roadSurface.heightAt(x,z):sampledGroundAt;
+ const roadSurface=streamedSurface?createSurveySurface(patch):null;
+ const groundAt=streamedSurface?(x,z)=>roadSurface.heightAt(x,z):sampledGroundAt;
+ const buildingGroundAt=(x,z)=>groundAt(x,z)??sampledGroundAt(x,z);
  const baseAt=(x,z)=>groundAt(x,z)??0;
  if(patch.indices.length){
   const g=new THREE.BufferGeometry();
@@ -34,9 +36,11 @@ export async function buildSurveyPilot(scene,boroughs,name){
  group.userData.survey={bounds:data.bounds,center:data.center,source:data.source||'live',
   dataSource:data.dataSource||null,buildings:data.buildings.length,streets:renderedStreets.length,
   canonicalStreetRecords:data.streets.length,
-  coverage:roadsOnly?'roads-only':'buildings-and-streets',buildingCoverageComplete:false,
-  groundSurface:roadsOnly?'retained-cover-triangles':'resampled-dem',
-  roadSurface:roadsOnly?'cover-triangle-offsets':'resampled-dem-offsets',
+  coverage:streamedSurface?data.coverage:'buildings-and-streets',buildingCoverageComplete:false,
+  buildingCoverage:data.coverage==='roads-with-buildings'?'surveyed':roadsOnly?'pending':'surveyed',
+  buildingQueryComplete:data.coverage==='roads-with-buildings',buildingSource:data.buildingSource||null,
+  groundSurface:streamedSurface?'retained-cover-triangles':'resampled-dem',
+  roadSurface:streamedSurface?'cover-triangle-offsets':'resampled-dem-offsets',
   measuredBuildings:data.buildings.length,missingHeights:data.missingHeights||0,
   retainedMissingHeightFootprints:missingHeightFootprints.length,missingHeightOutlineRings:0,
   groundTriangles:patch.indices.length/3};
@@ -45,7 +49,13 @@ export async function buildSurveyPilot(scene,boroughs,name){
  const lampPoles=[],lampHeads=[],bins=[],markings=[],signalPoles=[],signalHeads=[],debris=[];
  const aftermath=new THREE.Group();aftermath.name='ExtinctionDebris';aftermath.visible=false;group.add(aftermath);
  const wallColor=new THREE.Color();
+ let buildingLayer=null;
  try{
+ if(streamedSurface){
+  buildingLayer=buildSurveyBuildingLayer({data,groundAt:buildingGroundAt,isLand,groundPatch:patch});
+  group.add(buildingLayer.group);colliders.push(...buildingLayer.colliders);
+  Object.assign(group.userData.survey,buildingLayer.stats);
+ }else{
  // The footprint is surveyed even when the source does not report a usable roof height.
  // Keep each exterior and courtyard boundary at terrain level; do not invent a building volume.
  for(const footprint of missingHeightFootprints)for(const polygon of footprint.polygons){
@@ -99,6 +109,7 @@ export async function buildSurveyPilot(scene,boroughs,name){
  const mat=new THREE.MeshStandardMaterial({color:0x817c75,roughness:0.9});
  group.add(new THREE.Mesh(merged,mat));}
  if(facadePositions.length){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(facadePositions,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(facadeColors,3));group.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}))); }
+ }
  // Surveyed centerlines and widths, rendered as flat surface ribbons. Elevated roads need terrain/bridge integration first.
  function strip(target,a,b,lo,hi,y){
  const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);if(len<0.01)return;
@@ -128,10 +139,10 @@ export async function buildSurveyPilot(scene,boroughs,name){
  if(len<.01)continue;
  if(road.width>=5){for(let d=5;d+2<len;d+=12){const p={x:a.x+dx*d/len,z:a.z+dz*d/len},q={x:a.x+dx*(d+2)/len,z:a.z+dz*(d+2)/len};strip(markings,p,q,-.055,.055,.175);}}
  // Generated roadside furniture uses fixed spacing, not claimed surveyed locations.
- if(!roadsOnly&&road.name&&road.width>=4&&len>=12){for(let d=10;d<len-4;d+=32){const x=a.x+dx*d/len-dz/len*(half+1.2),z=a.z+dz*d/len+dx/len*(half+1.2);if(!isLand(x,z))continue;lampPoles.push([x,baseAt(x,z)+3,z]);lampHeads.push([x,baseAt(x,z)+6.05,z]);if(lampPoles.length%4===0){const bx=x+dx/len*1.5,bz=z+dz/len*1.5;if(isLand(bx,bz))bins.push([bx,baseAt(bx,bz)+.45,bz]);if(lampPoles.length%8===0&&isLand(bx+.45,bz))debris.push([bx+.45,baseAt(bx+.45,bz)+.12,bz]);}}}
+ if(!streamedSurface&&road.name&&road.width>=4&&len>=12){for(let d=10;d<len-4;d+=32){const x=a.x+dx*d/len-dz/len*(half+1.2),z=a.z+dz*d/len+dx/len*(half+1.2);if(!isLand(x,z))continue;lampPoles.push([x,baseAt(x,z)+3,z]);lampHeads.push([x,baseAt(x,z)+6.05,z]);if(lampPoles.length%4===0){const bx=x+dx/len*1.5,bz=z+dz/len*1.5;if(isLand(bx,bz))bins.push([bx,baseAt(bx,bz)+.45,bz]);if(lampPoles.length%8===0&&isLand(bx+.45,bz))debris.push([bx+.45,baseAt(bx+.45,bz)+.12,bz]);}}}
 
  }
- if(!roadsOnly&&road.name&&!labels.has(road.name)&&labels.size<80){
+ if(!streamedSurface&&road.name&&!labels.has(road.name)&&labels.size<80){
  const a=road.points[0],b=road.points[1],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
  if(len<5)continue;
  const x=(a.x+b.x)/2-dz/len*(half+1),z=(a.z+b.z)/2+dx/len*(half+1);
@@ -144,10 +155,9 @@ export async function buildSurveyPilot(scene,boroughs,name){
  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,3,6),new THREE.MeshStandardMaterial({color:0x626966}));pole.position.set(x,baseAt(x,z)+1.5,z);group.add(pole);
  }
  }
- if(roadsOnly&&!roadPositions.length){
+ if(streamedSurface&&!roadPositions.length&&!buildingLayer?.stats.supportedBuildingFeatures){
  // Do not erase scenery for a road tile whose supported centerlines produce
  // no land pavement (for example, an edge tile lying entirely in water).
- group.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});
  const error=Error('Road survey has no supported land surface');error.code='NO_LAND_ROADS';throw error;
  }
  function surface(positions,color){if(!positions.length)return;const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.computeVertexNormals();group.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,side:THREE.DoubleSide,roughness:1})));}
@@ -157,9 +167,9 @@ export async function buildSurveyPilot(scene,boroughs,name){
  props(lampPoles,new THREE.CylinderGeometry(.065,.1,6,7),new THREE.MeshStandardMaterial({color:0x51575a,roughness:.72}));
  props(lampHeads,new THREE.BoxGeometry(.48,.16,.25),new THREE.MeshStandardMaterial({color:0xbcb8a1,roughness:.5}));
  props(bins,new THREE.CylinderGeometry(.28,.25,.9,8),new THREE.MeshStandardMaterial({color:0x33433a,roughness:.85}));
- // Road-only packages attach without an unrelated external signal request or
- // generated furniture/textures. Detailed measured-building cells retain it.
- if(!roadsOnly)try{
+ // Streamed street packages, including enriched buildings, attach without an
+ // unrelated signal request or generated furniture/textures. Original detailed cells retain it.
+ if(!streamedSurface)try{
  const locations=signalsInTile(await loadSignalLocations(),data.bounds);
  for(const p of locations){if(!isLand(p.x,p.z))continue;
  // Dataset points identify intersections, not individual pole locations. Place an inferred roadside pole
@@ -189,11 +199,205 @@ export async function buildSurveyPilot(scene,boroughs,name){
  scene.add(group);group.updateMatrixWorld(true);
  // Surveyed elevation is applied only in streamed tiles.
  const center=toWorld(...data.center);
- let disposed=false;
- return {colliders,center,data,groundAt,source:data.source||'live',setExtinction(enabled){aftermath.visible=enabled;},hidden:changes.length,dispose(){
+ let disposed=false,buildingEnriched=data.coverage==='roads-with-buildings';
+ const value={colliders,center,data,groundAt,source:data.source||'live',setExtinction(enabled){aftermath.visible=enabled;},hidden:changes.length,
+ enrichBuildings(enrichment){
+  if(disposed){const error=Error('Survey tile is already retired');error.code='RETIRED_TILE';throw error;}
+  if(!streamedSurface||buildingEnriched)return [];
+  if(!tile||enrichment?.tileId!==tile.id||!sameNumbers(enrichment.bounds,tile.bounds)||
+    !sameNumbers(enrichment.center,tile.center)||enrichment.buildingSource?.complete!==true||
+    !Array.isArray(enrichment.buildings)||!Number.isInteger(enrichment.sourceCounts?.buildings)||
+    enrichment.sourceCounts.buildings<enrichment.buildings.length)throw Error('Invalid complete building enrichment');
+  const owned=ownedTileData({...enrichment,streets:[]},tile);
+  for(const key of ['buildings','missingHeightFootprints','placeholderFootprints']){
+   if(polygonCount(owned[key])!==polygonCount(enrichment[key]))throw Error('Building enrichment crosses tile ownership');
+  }
+  // Every potentially failing geometry operation happens off-scene. Roads and
+  // their collision/terrain state stay intact if the source cannot be rendered.
+  const staged=buildSurveyBuildingLayer({data:owned,groundAt:buildingGroundAt,isLand,groundPatch:patch});
+  const next={...data,buildings:owned.buildings,missingHeightFootprints:owned.missingHeightFootprints||[],
+   missingHeightRecords:owned.missingHeightRecords||[],placeholderFootprints:owned.placeholderFootprints||[],
+   missingHeights:owned.missingHeights||0,placeholderCount:owned.placeholderCount||0,
+   buildingSource:owned.buildingSource,buildingCoverage:'surveyed',coverage:'roads-with-buildings',
+   sourceCounts:{...data.sourceCounts,buildings:owned.sourceCounts.buildings}};
+  group.add(staged.group);
+  colliders.push(...staged.colliders);Object.assign(data,next);buildingEnriched=true;
+  Object.assign(group.userData.survey,staged.stats,{coverage:'roads-with-buildings',buildingCoverage:'surveyed',
+   buildingSource:owned.buildingSource,buildingQueryComplete:true,buildings:data.buildings.length,
+   measuredBuildings:data.buildings.length,missingHeights:data.missingHeights,
+   retainedMissingHeightFootprints:data.missingHeightFootprints.length});
+  group.updateMatrixWorld(true);
+  return staged.colliders;
+ },dispose(){
  if(disposed)return;disposed=true;
  for(const [mesh,i,original] of changes){mesh.setMatrixAt(i,original);mesh.instanceMatrix.needsUpdate=true;}
- scene.remove(group);group.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose();}});
+ scene.remove(group);disposeSurveyObject(group);
  }};
- }finally{for(const geo of geos)geo.dispose();}
+ return value;
+ }catch(error){disposeSurveyObject(group);throw error;}finally{for(const geo of geos)geo.dispose();}
+}
+
+const sameNumbers=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>Number.isFinite(v)&&Math.abs(v-b[i])<1e-9);
+const polygonCount=records=>(records||[]).reduce((sum,record)=>sum+(record.polygons?.length||0),0);
+function disposeSurveyObject(group){
+ const geometries=new Set(),materials=new Set(),textures=new Set();
+ group.traverse(object=>{
+  if(object.geometry)geometries.add(object.geometry);
+  for(const material of object.material?(Array.isArray(object.material)?object.material:[object.material]):[]){
+   materials.add(material);if(material.map)textures.add(material.map);
+  }
+ });
+ for(const texture of textures)texture.dispose();
+ for(const material of materials)material.dispose();
+ for(const geometry of geometries)geometry.dispose();
+}
+
+// Only the new measured-building layer uses this bounded detailing path. Original
+// detailed cells retain their established geometry. Footprint and roof height are
+// source measurements; facade colors, windows and the buried foundation are visual
+// interpretations, explicitly recorded below rather than claimed as surveyed assets.
+export function buildSurveyBuildingLayer({data,groundAt,isLand,groundPatch}){
+ const group=new THREE.Group();group.name='SurveyMeasuredBuildings';
+ const geos=[],colliders=[],facades=[],colors=[];
+ const stats={measuredBuildingPolygons:0,renderedMeasuredBuildings:0,missingHeightOutlineRings:0,
+  supportedBuildingFeatures:0,skippedOffLandPolygons:0,windowQuads:0,
+  architectureDetail:'Inferred muted materials and bounded window pattern; measured footprints and roof heights',
+  buildingGroundPlacement:'Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately'};
+ const buildings=data.buildings||[],missing=data.missingHeightFootprints||[];
+ if(!Array.isArray(buildings)||!Array.isArray(missing)||buildings.length>10000||missing.length>10000)throw Error('Invalid measured building collection');
+ const finite=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.z);
+ let sourceVertices=0,geometryVertices=0,groundSamples=0;
+ function checkedPolygon(polygon){
+  if(!polygon||!Array.isArray(polygon.outer)||polygon.outer.length<3||!Array.isArray(polygon.holes))throw Error('Invalid measured building footprint');
+  for(const ring of [polygon.outer,...polygon.holes]){
+   if(!Array.isArray(ring)||ring.length<3||!ring.every(finite))throw Error('Invalid measured building ring');
+   sourceVertices+=ring.length;if(sourceVertices>120000)throw Error('Measured building geometry exceeds tile budget');
+  }
+ }
+ const maxWindowQuads=8192,windowBudget=Math.max(2,Math.floor(maxWindowQuads/Math.max(1,polygonCount(buildings))));
+ const palette=[0x82786a,0x897c6c,0x927466,0x736c64,0x8a8170,0x887d70,0x736f6b,0x9b9182];
+ const wallColor=new THREE.Color(),windowColor=new THREE.Color();
+ const supportTriangles=[];
+ if(groundPatch)for(let i=0;i<groundPatch.indices.length;i+=3){
+  const points=groundPatch.indices.slice(i,i+3).map(index=>groundPatch.points[index]);
+  if(points.length===3&&points.every(point=>point&&Number.isFinite(point.y)))supportTriangles.push({
+   minX:Math.min(...points.map(p=>p.x)),maxX:Math.max(...points.map(p=>p.x)),
+   minZ:Math.min(...points.map(p=>p.z)),maxZ:Math.max(...points.map(p=>p.z)),
+   points:points.map(p=>({x:Math.fround(p.x),y:Math.fround(p.y+.04),z:Math.fround(p.z)}))});
+ }
+ function support(polygon){
+  const points=polygon.outer,xs=points.map(p=>p.x),zs=points.map(p=>p.z);
+  const bounds={minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs)};
+  let minimum=Infinity;const include=y=>{if(Number.isFinite(y))minimum=Math.min(minimum,y);};
+  for(const ring of [polygon.outer,...polygon.holes])for(let i=0;i<ring.length;i++){
+   const a=ring[i],b=ring[(i+1)%ring.length],steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/8));
+   groundSamples+=steps;if(groundSamples>120000)throw Error('Measured building ground support exceeds tile budget');
+   for(let j=0;j<steps;j++){
+    const x=a.x+(b.x-a.x)*j/steps,z=a.z+(b.z-a.z)*j/steps;
+    include(groundAt(x,z));
+   }
+  }
+  // Clip retained terrain triangles to the footprint box before finding its
+  // lowest support. This bounds the planar surface from below without lowering
+  // the entire building to an unrelated downhill vertex outside that box.
+  for(const triangle of supportTriangles){
+   if(triangle.maxX<bounds.minX||triangle.minX>bounds.maxX||triangle.maxZ<bounds.minZ||triangle.minZ>bounds.maxZ)continue;
+   let clipped=triangle.points;
+   for(const [axis,edge,sign] of [['x',bounds.minX,1],['x',bounds.maxX,-1],['z',bounds.minZ,1],['z',bounds.maxZ,-1]]){
+    if(!clipped.length)break;const output=[];let previous=clipped.at(-1),dp=(previous[axis]-edge)*sign;
+    for(const current of clipped){
+     const dc=(current[axis]-edge)*sign;
+     if((dp>=0)!==(dc>=0)){const t=dp/(dp-dc);output.push({x:previous.x+(current.x-previous.x)*t,y:previous.y+(current.y-previous.y)*t,z:previous.z+(current.z-previous.z)*t});}
+     if(dc>=0)output.push(current);previous=current;dp=dc;
+    }
+    clipped=output;
+   }
+   for(const point of clipped)include(point.y);
+  }
+  return {...bounds,base:Number.isFinite(minimum)?minimum:0};
+ }
+ try{
+  for(const building of buildings){
+   if(!Number.isFinite(building.height)||building.height<=0||!Array.isArray(building.polygons)||!building.polygons.length||Number(building.featureCode)===1003||Number(building.featCode)===1003)throw Error('Unmeasured or placeholder building volume');
+   let rendered=false;
+   for(const polygon of building.polygons){
+    checkedPolygon(polygon);
+    if(!polygon.outer.some(p=>isLand(p.x,p.z))){stats.skippedOffLandPolygons++;continue;}
+    const {outer,holes}=polygon,{base,...bounds}=support(polygon),bottom=base-.15;
+    const shape=new THREE.Shape(outer.map(p=>new THREE.Vector2(p.x,-p.z)));
+    for(const hole of holes)shape.holes.push(new THREE.Path(hole.map(p=>new THREE.Vector2(p.x,-p.z))));
+    const geometry=new THREE.ExtrudeGeometry(shape,{depth:building.height+.15,bevelEnabled:false,curveSegments:1});
+    geometry.rotateX(-Math.PI/2);geometry.translate(0,bottom,0);geos.push(geometry);
+    const positions=geometry.getAttribute('position'),normals=geometry.getAttribute('normal');
+    geometryVertices+=positions.count;if(geometryVertices>1500000)throw Error('Measured building mesh exceeds tile budget');
+    let hash=0;for(const char of String(building.id??building.sourceId??''))hash=(hash*31+char.charCodeAt(0))>>>0;
+    const vertexColors=new Float32Array(positions.count*3);
+    for(let i=0;i<positions.count;i++){
+     wallColor.set(normals.getY(i)>.8?0x555653:palette[hash%palette.length]);
+     vertexColors.set([wallColor.r,wallColor.g,wallColor.b],i*3);
+    }
+    geometry.setAttribute('color',new THREE.BufferAttribute(vertexColors,3));
+    const floorCount=Math.min(60,Math.max(0,Math.floor((building.height-1)/3.25)));
+    const baysFor=ring=>ring.map((a,i)=>{const b=ring[(i+1)%ring.length],len=Math.hypot(b.x-a.x,b.z-a.z);return len>=3?Math.min(40,Math.floor(len/2.7)):0;});
+    const rings=[outer,...holes],bayCounts=rings.map(baysFor);
+    const potential=bayCounts.reduce((sum,bays)=>sum+bays.reduce((a,b)=>a+b,0),0)*floorCount*2;
+    const stride=Math.max(1,Math.ceil(potential/windowBudget));let candidate=0,localQuads=0;
+    for(let r=0;r<rings.length;r++)for(let i=0;i<rings[r].length;i++){
+     const a=rings[r][i],b=rings[r][(i+1)%rings[r].length],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz),bays=bayCounts[r][i];
+     const slots=floorCount*bays,first=stride-(candidate%stride)-1;
+     for(let slot=first;slot<slots;slot+=stride){
+      if(stats.windowQuads+2>maxWindowQuads||localQuads+2>windowBudget)break;
+      const f=Math.floor(slot/bays),j=slot%bays;
+      const k=(j+.5)/bays,wx=a.x+dx*k,wz=a.z+dz*k,y=base+1.6+f*3.25;
+      if(y+.72>base+building.height)continue;
+      const ux=dx/len*.65,uz=dz/len*.65;
+      for(const sign of [-1,1]){
+       const x=wx-dz/len*.025*sign,z=wz+dx/len*.025*sign;
+       facades.push(x-ux,y-.72,z-uz,x+ux,y-.72,z+uz,x+ux,y+.72,z+uz,x-ux,y-.72,z-uz,x+ux,y+.72,z+uz,x-ux,y+.72,z-uz);
+       windowColor.set(((f*13+j*7+i*3+hash)%11===0)?0x655f54:0x26343b);
+       for(let n=0;n<6;n++)colors.push(windowColor.r,windowColor.g,windowColor.b);
+      }
+      stats.windowQuads+=2;localQuads+=2;
+     }
+     candidate+=slots;
+    }
+    colliders.push({...bounds,minY:bottom,maxY:base+building.height,polygon,sourceId:building.sourceId??building.id});
+    stats.measuredBuildingPolygons++;stats.supportedBuildingFeatures++;rendered=true;
+   }
+   if(rendered)stats.renderedMeasuredBuildings++;
+  }
+  if(geos.length){
+   const merged=mergeGeometries(geos,false);if(!merged)throw Error('Cannot merge measured building layer');
+   const mesh=new THREE.Mesh(merged,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92}));
+   mesh.name='MeasuredBuildingVolumes';group.add(mesh);
+  }
+  if(facades.length){
+   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(facades,3));
+   geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+   const mesh=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));
+   mesh.name='InferredBuildingWindows';group.add(mesh);
+  }
+  for(const footprint of missing){
+   if(!Array.isArray(footprint.polygons))throw Error('Missing unmeasured footprint geometry');
+   for(const polygon of footprint.polygons){
+    checkedPolygon(polygon);if(!polygon.outer.some(p=>isLand(p.x,p.z)))continue;
+    stats.supportedBuildingFeatures++;
+    for(const [ringIndex,ring] of [polygon.outer,...polygon.holes].entries()){
+     const points=[];
+     for(let i=0;i<ring.length;i++){
+      const a=ring[i],b=ring[(i+1)%ring.length],steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/8));
+      for(let j=0;j<steps;j++){
+       const x=a.x+(b.x-a.x)*j/steps,z=a.z+(b.z-a.z)*j/steps;
+       points.push(new THREE.Vector3(x,(groundAt(x,z)??0)+.035,z));
+      }
+     }
+     const line=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:0xb4a584,depthTest:true,depthWrite:false}));
+     line.name='SurveyFootprintWithoutHeight';line.userData.survey={sourceId:footprint.sourceId??footprint.id,height:null,reason:footprint.reason||'missing-height',boundary:ringIndex===0?'exterior':'hole'};
+     group.add(line);stats.missingHeightOutlineRings++;
+    }
+   }
+  }
+  group.userData.survey=stats;
+  return {group,colliders,stats};
+ }catch(error){disposeSurveyObject(group);throw error;}finally{for(const geometry of geos)geometry.dispose();}
 }

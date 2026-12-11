@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "originalCells": 183,
+    "originalTileHashesUnchanged": 183,
+    "newBuildingCells": 257,
+    "newRecords": 27041,
+    "newPolygons": 27041,
+    "missingHeightFootprints": 151,
+    "placeholderFootprints": 13,
+    "roadsArraysKept": 254,
+    "exactHeightAndGroundRecords": 27041,
+    "exactSourcePropertyRecords": 27041,
+    "emptyOwnedBuildingSurveyCells": 6
+  },
+  "distinctNewBuildingIds": 27041,
+  "distinctNewSourceFids": 27041,
+  "errors": []
+}

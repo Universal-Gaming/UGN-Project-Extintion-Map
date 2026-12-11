@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "baseSourceCommit": "100bc35dd5155d689d82607db997e04e5d138f09",
+  "scope": "Measured building expansion with bounded background enrichment; component rendering is not full gameplay verification",
+  "sourceTests": {
+    "passed": 340,
+    "failed": 0,
+    "skipped": 0
+  },
+  "assemblyTests": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "package": {
+    "output": "/workspace/scratch/1f2768ea7c29/build71-buildings-preview/world",
+    "revision": "working-tree",
+    "files": 6858,
+    "bytes": 44905336,
+    "generatedTiles": 6751,
+    "detailedTiles": 183,
+    "roadOnlyTiles": 6311,
+    "roadOnlyStreetLines": 124891,
+    "buildingSurveyTiles": 257,
+    "roadOnlySurfaceStreetLines": 130815,
+    "roadOnlyEdgeCells": 32,
+    "measuredBuildings": 44547,
+    "expandedBuildingRecords": 27041,
+    "expandedBuildingPolygons": 27041,
+    "expandedMissingHeightFootprints": 151,
+    "recoveredFootprints": 105,
+    "tileFootprints": 101,
+    "citywideStreetRecords": 119135,
+    "demDimensions": [
+      1536,
+      1536
+    ],
+    "manifestSHA256": "b2074d332061f906bfd13ac2a381fc91806381581e2094d2be5a7085e608be51"
+  },
+  "independentMergeAudit": {
+    "counts": {
+      "originalCells": 183,
+      "originalTileHashesUnchanged": 183,
+      "newBuildingCells": 257,
+      "newRecords": 27041,
+      "newPolygons": 27041,
+      "missingHeightFootprints": 151,
+      "placeholderFootprints": 13,
+      "roadsArraysKept": 254,
+      "exactHeightAndGroundRecords": 27041,
+      "exactSourcePropertyRecords": 27041,
+      "emptyOwnedBuildingSurveyCells": 6
+    },
+    "distinctNewBuildingIds": 27041,
+    "distinctNewSourceFids": 27041,
+    "errors": []
+  },
+  "checks": [
+    {
+      "label": "flushing-buildings",
+      "evidenceDirectory": "flushing-buildings",
+      "result": {
+        "rendered": true,
+        "cameraChanged": true,
+        "screenshotsDiffer": true,
+        "beforeSHA256": "a49b7291c7c18c42362368808bd6639000641295fa5f8045fe60e39f2fc6bf12",
+        "afterSHA256": "d5aefe657499b7994a1c7386d13527c4c6eab50ffb1ef8b715aee92c47013aa4",
+        "externalRequests": 0
+      },
+      "errors": [],
+      "environment": {
+        "browser": "158.0.8127.0",
+        "mode": "component",
+        "root": "/workspace/scratch/1f2768ea7c29/build71-buildings-preview/world",
+        "renderer": "Pinned Three WebGPU / headless Chromium SwiftShader",
+        "scope": "Production neighborhood component with GPU render-target readback; not full gameplay"
+      },
+      "tiles": 9,
+      "measuredBuildingRecords": 833,
+      "renderedBuildingRecords": 833,
+      "geometry": {
+        "meshes": 54,
+        "vertices": 587181,
+        "triangles": 210892
+      },
+      "gpu": {
+        "backend": "webgpu",
+        "lost": [],
+        "errors": []
+      }
+    },
+    {
+      "label": "bronx-e175-buildings",
+      "evidenceDirectory": "bronx-e175-buildings",
+      "result": {
+        "rendered": true,
+        "cameraChanged": true,
+        "screenshotsDiffer": true,
+        "beforeSHA256": "f9e765fcfbb1b81dcf59997c7b8731a1ed9f82540dd135393b3d414880b246e6",
+        "afterSHA256": "49740766141a4c07d5b6a0ac443f35ee9304036e5129542877b6e9ceb20fb8c8",
+        "externalRequests": 0
+      },
+      "errors": [],
+      "environment": {
+        "browser": "158.0.8127.0",
+        "mode": "component",
+        "root": "/workspace/scratch/1f2768ea7c29/build71-buildings-preview/world",
+        "renderer": "Pinned Three WebGPU / headless Chromium SwiftShader",
+        "scope": "Production neighborhood component with GPU render-target readback; not full gameplay"
+      },
+      "tiles": 9,
+      "measuredBuildingRecords": 882,
+      "renderedBuildingRecords": 882,
+      "geometry": {
+        "meshes": 54,
+        "vertices": 720315,
+        "triangles": 255270
+      },
+      "gpu": {
+        "backend": "webgpu",
+        "lost": [],
+        "errors": []
+      }
+    },
+    {
+      "label": "elmhurst-live-buildings",
+      "evidenceDirectory": "elmhurst-live-buildings",
+      "result": null,
+      "errors": [
+        "Failed to fetch",
+        "page.waitForFunction: Timeout 60000ms exceeded.\n    at /workspace/scratch/1f2768ea7c29/city/world/tools/verify-road-preview.mjs:151:16"
+      ],
+      "environment": {
+        "browser": "158.0.8127.0",
+        "mode": "enrichment",
+        "root": "/workspace/scratch/1f2768ea7c29/build71-buildings-preview/world",
+        "renderer": "Pinned Three WebGPU / headless Chromium SwiftShader",
+        "scope": "Production neighborhood component with GPU render-target readback; not full gameplay"
+      }
+    },
+    {
+      "label": "elmhurst-service-relay",
+      "evidenceDirectory": "elmhurst-service-relay",
+      "result": {
+        "rendered": true,
+        "cameraChanged": true,
+        "screenshotsDiffer": true,
+        "beforeSHA256": "88cc39ded596a52ebbb9688734a3d2c684cc1104c2026f3a9646a52b93ae564e",
+        "afterSHA256": "f5cdefdc339cd576baec18e257fc0c1b0a8870c97c478955682d4c4dcb6353fc",
+        "externalRequests": 0
+      },
+      "errors": [],
+      "environment": {
+        "browser": "158.0.8127.0",
+        "mode": "enrichment",
+        "root": "/workspace/scratch/1f2768ea7c29/build71-buildings-preview/world",
+        "sourceTransport": "Node relay of actual official service bytes",
+        "renderer": "Pinned Three WebGPU / headless Chromium SwiftShader",
+        "scope": "Production neighborhood component with GPU render-target readback; not full gameplay"
+      },
+      "tiles": 9,
+      "measuredBuildingRecords": 258,
+      "renderedBuildingRecords": 258,
+      "geometry": {
+        "meshes": 38,
+        "vertices": 317406,
+        "triangles": 120967
+      },
+      "gpu": {
+        "backend": "webgpu",
+        "lost": [],
+        "errors": []
+      },
+      "enrichment": {
+        "tileId": "grid-97-82",
+        "sourceCounts": {
+          "buildings": 280,
+          "streets": 0
+        },
+        "measuredBuildings": 258,
+        "addedColliders": 258,
+        "retainedRoadGeometry": true,
+        "retainedGroundQuery": true,
+        "duplicateAdditions": 0,
+        "source": {
+          "kind": "live",
+          "url": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+          "complete": true,
+          "fetchedAt": "2026-12-11T13:51:55.403Z",
+          "queryFeatures": 280,
+          "sourceIdsSHA256": "608a742c5ce8eaf0704d31b4879dc4a250e8955cd3282f964612b3a3ceeb9281",
+          "rawSHA256": "9175f32fd7a56a53f31dc2aadee12ceaafc882191af6fddcb6c4303bd4ceed8d",
+          "crs": "EPSG:4326",
+          "heightUnits": "feet above ground",
+          "groundElevationUnits": "feet NAVD88",
+          "excludedPlaceholderRecords": 0,
+          "queriedMissingHeights": 2
+        }
+      }
+    },
+    {
+      "label": "full-game-buildings",
+      "evidenceDirectory": "full-game-buildings",
+      "result": null,
+      "errors": [
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope",
+        "Instance dropped in popErrorScope"
+      ],
+      "environment": {
+        "browser": "158.0.8127.0",
+        "mode": "smoke",
+        "root": "/workspace/scratch/1f2768ea7c29/build71-buildings-preview/world",
+        "renderer": "Pinned Three WebGPU / headless Chromium SwiftShader",
+        "scope": "Unmodified full game entry, bounded startup attempt"
+      }
+    }
+  ],
+  "limitations": [
+    "The direct Chromium GIS request failed with ERR_EMPTY_RESPONSE on this host. The successful enrichment check relayed actual official service responses through Node and is not evidence of direct-browser service connectivity.",
+    "The full game reached shader compilation but the host WebGPU device was lost; full gameplay and phone frame rate are not certified by these component renders.",
+    "Footprints and roof heights are measured; facade materials, windows and foundation treatment are inferred. Citywide architectural detail remains unfinished."
+  ],
+  "files": [
+    {
+      "path": "assembly-tests.log",
+      "bytes": 476,
+      "sha256": "88915d3fc9599a2fabbf8db45566cbe8216c4e58857582b1efa1c00ee44ad75d"
+    },
+    {
+      "path": "bronx-e175-buildings/after-camera.png",
+      "bytes": 140180,
+      "sha256": "49740766141a4c07d5b6a0ac443f35ee9304036e5129542877b6e9ceb20fb8c8"
+    },
+    {
+      "path": "bronx-e175-buildings/before.png",
+      "bytes": 170356,
+      "sha256": "f9e765fcfbb1b81dcf59997c7b8731a1ed9f82540dd135393b3d414880b246e6"
+    },
+    {
+      "path": "bronx-e175-buildings/events.json",
+      "bytes": 72425,
+      "sha256": "754f5466a1d9471caa1879b9a7881337b6df7aeb9a60bc26e431cfda9e814b1a"
+    },
+    {
+      "path": "bronx-e175-buildings/source-hashes.json",
+      "bytes": 1474,
+      "sha256": "7b6855b511e8b62d79e94097dbd23641acea7af786d136906ae8439dabb40581"
+    },
+    {
+      "path": "elmhurst-live-buildings/events.json",
+      "bytes": 1702,
+      "sha256": "94e051d6b68a27680e639bfb865d9984e2f2d8c3add14366d46c2d172e1108f4"
+    },
+    {
+      "path": "elmhurst-live-buildings/source-hashes.json",
+      "bytes": 1474,
+      "sha256": "7b6855b511e8b62d79e94097dbd23641acea7af786d136906ae8439dabb40581"
+    },
+    {
+      "path": "elmhurst-service-relay/after-camera.png",
+      "bytes": 95419,
+      "sha256": "f5cdefdc339cd576baec18e257fc0c1b0a8870c97c478955682d4c4dcb6353fc"
+    },
+    {
+      "path": "elmhurst-service-relay/before.png",
+      "bytes": 106510,
+      "sha256": "88cc39ded596a52ebbb9688734a3d2c684cc1104c2026f3a9646a52b93ae564e"
+    },
+    {
+      "path": "elmhurst-service-relay/events.json",
+      "bytes": 84862,
+      "sha256": "356156fd258bccde88b379f70ce9822ad814c69fabc499ee715f047dee3fcc05"
+    },
+    {
+      "path": "elmhurst-service-relay/source-hashes.json",
+      "bytes": 1474,
+      "sha256": "7b6855b511e8b62d79e94097dbd23641acea7af786d136906ae8439dabb40581"
+    },
+    {
+      "path": "flushing-buildings/after-camera.png",
+      "bytes": 107556,
+      "sha256": "d5aefe657499b7994a1c7386d13527c4c6eab50ffb1ef8b715aee92c47013aa4"
+    },
+    {
+      "path": "flushing-buildings/before.png",
+      "bytes": 133547,
+      "sha256": "a49b7291c7c18c42362368808bd6639000641295fa5f8045fe60e39f2fc6bf12"
+    },
+    {
+      "path": "flushing-buildings/events.json",
+      "bytes": 70015,
+      "sha256": "934b2c460b0eec0c800bc5206d603128c77aa3fc143178f00d49ccc78c20b5f8"
+    },
+    {
+      "path": "flushing-buildings/source-hashes.json",
+      "bytes": 1474,
+      "sha256": "7b6855b511e8b62d79e94097dbd23641acea7af786d136906ae8439dabb40581"
+    },
+    {
+      "path": "full-game-buildings/events.json",
+      "bytes": 6199,
+      "sha256": "b01f82163c6df5dd4e99bb70c1e7498d77ec4ddf15a7897bfbb3a8bba4f1c3d7"
+    },
+    {
+      "path": "full-game-buildings/source-hashes.json",
+      "bytes": 1474,
+      "sha256": "7b6855b511e8b62d79e94097dbd23641acea7af786d136906ae8439dabb40581"
+    },
+    {
+      "path": "merge-audit.json",
+      "bytes": 472,
+      "sha256": "9943986403d0b0a0cb9f5011dc4e95c8a5a2f02912dce84055fabe466b678bce"
+    },
+    {
+      "path": "source-tests.log",
+      "bytes": 32982,
+      "sha256": "3eca81f5cb80ceed326db0276a41a801ba7f1a685d8e2a2642aa3ed663d285db"
+    }
+  ]
+}

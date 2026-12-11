@@ -1,0 +1,293 @@
+[
+  {
+    "ms": 203,
+    "type": "environment",
+    "value": {
+      "browser": "158.0.8127.0",
+      "mode": "smoke",
+      "root": "/workspace/scratch/1f2768ea7c29/build71-buildings-preview/world",
+      "renderer": "Pinned Three WebGPU / headless Chromium SwiftShader",
+      "scope": "Unmodified full game entry, bounded startup attempt"
+    }
+  },
+  {
+    "ms": 275,
+    "type": "external-request-blocked",
+    "value": "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Overpass:wght@600;700&display=swap"
+  },
+  {
+    "ms": 286,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": null
+    }
+  },
+  {
+    "ms": 290,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Loading city code and data..."
+    }
+  },
+  {
+    "ms": 300,
+    "type": "requestfailed",
+    "value": {
+      "url": "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Overpass:wght@600;700&display=swap",
+      "failure": {
+        "errorText": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      }
+    }
+  },
+  {
+    "ms": 300,
+    "type": "console:error",
+    "value": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  },
+  {
+    "ms": 1497,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Initializing graphics..."
+    }
+  },
+  {
+    "ms": 1511,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Creating sky and environment lighting..."
+    }
+  },
+  {
+    "ms": 1635,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Building streets, parks and waterfronts..."
+    }
+  },
+  {
+    "ms": 4120,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Building bridges and surrounding boroughs..."
+    }
+  },
+  {
+    "ms": 4902,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Building landmarks..."
+    }
+  },
+  {
+    "ms": 4970,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Generating building footprints and facades..."
+    }
+  },
+  {
+    "ms": 7884,
+    "type": "console:info",
+    "value": "Verified DEM loaded https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage"
+  },
+  {
+    "ms": 7885,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Placing trees, streetlights and street furniture..."
+    }
+  },
+  {
+    "ms": 9540,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Creating traffic and pedestrian routes..."
+    }
+  },
+  {
+    "ms": 10302,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Adding road markings..."
+    }
+  },
+  {
+    "ms": 10450,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Preparing player, vehicles and controls..."
+    }
+  },
+  {
+    "ms": 10493,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Preparing scene visibility and shadows..."
+    }
+  },
+  {
+    "ms": 11892,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Setting up visual effects, map and interface..."
+    }
+  },
+  {
+    "ms": 11929,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Preparing reflections and bloom..."
+    }
+  },
+  {
+    "ms": 12026,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": "Compiling scene shaders... 0 / 622 batches"
+    }
+  },
+  {
+    "ms": 12027,
+    "type": "console:warning",
+    "value": "A valid external Instance reference no longer exists."
+  },
+  {
+    "ms": 12030,
+    "type": "console:error",
+    "value": "THREE.THREE.WebGPURenderer: WebGPU Device Lost:\n\nMessage: A valid external Instance reference no longer exists.\nReason: unknown"
+  },
+  {
+    "ms": 12031,
+    "type": "console:error",
+    "value": "Graphics device lost. A valid external Instance reference no longer exists."
+  },
+  {
+    "ms": 12032,
+    "type": "game-state",
+    "value": {
+      "ready": "false",
+      "stage": "Graphics device lost. Open reduced graphics"
+    }
+  },
+  {
+    "ms": 12137,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12138,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12138,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12140,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12142,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12144,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12146,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12150,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12152,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12154,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12156,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12158,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12160,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12162,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12164,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12166,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 12168,
+    "type": "pageerror",
+    "value": "Instance dropped in popErrorScope"
+  },
+  {
+    "ms": 39446,
+    "type": "game-final-state",
+    "value": {
+      "ready": "false",
+      "terrain": "true",
+      "position": null,
+      "stage": "Graphics device lost. Open reduced graphics"
+    }
+  },
+  {
+    "ms": 39447,
+    "type": "full-game-result",
+    "value": {
+      "ready": false,
+      "boundedSeconds": 38,
+      "externalRequests": 1
+    }
+  }
+]

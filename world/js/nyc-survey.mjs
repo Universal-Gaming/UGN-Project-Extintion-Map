@@ -1,7 +1,8 @@
-import {createOfflineTileReader} from './survey-offline.mjs';
+import {createOfflineTileReader,sha256Hex} from './survey-offline.mjs';
+import {createBuildingResultCache} from './survey-building-cache.mjs';
 // NYC public GIS adapter. Coordinates are WGS84 longitude/latitude, heights are source feet.
 export const SOURCES = Object.freeze({
- buildings: { url:'https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0', fields:'FID,DOITT_ID,NAME,BIN,HEIGHTROOF,GROUNDELEV', id:'FID' },
+ buildings: { url:'https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0', fields:'FID,DOITT_ID,NAME,BIN,HEIGHTROOF,GROUNDELEV,FEAT_CODE', id:'FID' },
  streets: { url:'https://services9.arcgis.com/1MbK4fp7GOXPpnXP/ArcGIS/rest/services/SDE_CSCL_Street_Segments/FeatureServer/5', fields:'OBJECTID,PHYSICALID,ST_NAME,FULL_STREE,ST_LABEL,ST_WIDTH,TRAFDIR,RW_TYPE,FRM_LVL_CO,TO_LVL_CO', id:'OBJECTID' }
 });
 export const PILOTS=Object.freeze({
@@ -23,20 +24,22 @@ export function toLonLat(x,z){
 }
 export function inside(point,bounds){return point[0]>=bounds[0]&&point[0]<bounds[2]&&point[1]>=bounds[1]&&point[1]<bounds[3];}
 export function feet(v){return v!==null&&v!==''&&Number.isFinite(Number(v))?Number(v)*0.3048:null;}
-async function request(url,params,fetcher){
- const response=await fetcher(url+'/query?'+new URLSearchParams(params),{signal:AbortSignal.timeout(25000)});
+async function request(url,params,fetcher,signal){
+ signal?.throwIfAborted();
+ const timeout=AbortSignal.timeout(25000);
+ const response=await fetcher(url+'/query?'+new URLSearchParams(params),{signal:signal?AbortSignal.any([signal,timeout]):timeout});
  if(!response.ok)throw Error('GIS HTTP '+response.status);
  const body=await response.json();if(body.error)throw Error(body.error.message||'GIS query failed');return body;
 }
-export async function fetchFeatures(source,bounds,fetcher=fetch){
- const ids=await request(source.url,{f:'json',where:'1=1',geometry:bounds.join(','),geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',returnIdsOnly:'true'},fetcher);
+export async function fetchFeatures(source,bounds,fetcher=fetch,{signal}={}){
+ const ids=await request(source.url,{f:'json',where:'1=1',geometry:bounds.join(','),geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',returnIdsOnly:'true'},fetcher,signal);
  if(!Array.isArray(ids.objectIds))throw Error('Invalid object ID response');
  const unique=[...new Set(ids.objectIds)].sort((a,b)=>a-b);
  if(unique.length>10000)throw Error('Chunk exceeds safety limit; subdivide');
  const features=[];
  for(let i=0;i<unique.length;i+=200){
  const batch=unique.slice(i,i+200);
- const body=await request(source.url,{f:'geojson',objectIds:batch.join(','),outFields:source.fields,outSR:'4326',returnGeometry:'true'},fetcher);
+ const body=await request(source.url,{f:'geojson',objectIds:batch.join(','),outFields:source.fields,outSR:'4326',returnGeometry:'true'},fetcher,signal);
  if(body.type!=='FeatureCollection'||!Array.isArray(body.features)||body.features.length!==batch.length||body.exceededTransferLimit||body.properties?.exceededTransferLimit)throw Error('Incomplete GIS feature batch');
  const returned=new Set(body.features.map(f=>String(f.properties?.[source.id]??f.id)));
  if(batch.some(id=>!returned.has(String(id))))throw Error('GIS feature identity mismatch');
@@ -51,7 +54,7 @@ function ring(coords){
  return pts.length>=3?pts:null;
 }
 export function normalizeBuildings(features){
- const buildings=[],missingHeightRecords=[],missingHeightFootprints=[];let missingHeights=0,invalid=0;
+ const buildings=[],missingHeightRecords=[],missingHeightFootprints=[],placeholderFootprints=[];let missingHeights=0,invalid=0,placeholderCount=0;
  for(const f of features){
  const p=f.properties||{},h=feet(p.HEIGHTROOF),ground=feet(p.GROUNDELEV);
  const missing=h===null||h<=0;
@@ -63,6 +66,15 @@ export function normalizeBuildings(features){
  const outer=ring(rings[0]),holes=rings.slice(1).map(ring);
  if(!outer||holes.some(v=>!v)){invalid++;continue;}
  polygons.push({outer,holes});
+ }
+ // NYC feature code 1003 represents a placeholder rather than a measured
+ // building footprint. Preserve its source geometry for audit, never extrude it.
+ if(Number(p.FEAT_CODE)===1003){
+ placeholderCount++;
+ if(polygons.length)placeholderFootprints.push({...identity,height:null,featureCode:1003,
+  reason:'placeholder-footprint',polygons,geometry:f.geometry,sourceCrs:'EPSG:4326',sourceUrl:SOURCES.buildings.url,
+  sourceHeight:p.HEIGHTROOF??null,sourceGroundElevation:p.GROUNDELEV??null});
+ continue;
  }
  if(missing){
  missingHeights++;
@@ -77,7 +89,7 @@ export function normalizeBuildings(features){
  }
  if(polygons.length)buildings.push({...identity,height:h,polygons});
  }
- return {buildings,missingHeights,missingHeightRecords,missingHeightFootprints,invalid};
+ return {buildings,missingHeights,missingHeightRecords,missingHeightFootprints,placeholderCount,placeholderFootprints,invalid};
 }
 export function normalizeStreets(features){
  return features.flatMap(f=>{
@@ -173,6 +185,97 @@ export async function loadTile(tile,fetcher=fetch){
  return pending;
 }
 
+const buildingCachesByFetcher=new WeakMap();
+function buildingCache(fetcher){
+ if(!buildingCachesByFetcher.has(fetcher))buildingCachesByFetcher.set(fetcher,
+  createBuildingResultCache({storage:fetcher===globalThis.fetch?globalThis.caches:null}));
+ return buildingCachesByFetcher.get(fetcher);
+}
+function checkedBuildingTile(tile){
+ const canonical=Array.isArray(tile?.center)?tileAt(...tile.center):null;
+ if(!canonical||canonical.id!==tile.id||!Array.isArray(tile.bounds)||tile.bounds.length!==4||
+  tile.bounds.some((n,i)=>!Number.isFinite(n)||Math.abs(n-canonical.bounds[i])>1e-9)||
+  tile.center.length!==2||tile.center.some((n,i)=>!Number.isFinite(n)||Math.abs(n-canonical.center[i])>1e-9))throw Error('Invalid building enrichment tile');
+ return canonical;
+}
+function validateBuildingFeatures(features){
+ const ids=new Set();
+ for(const f of features){
+ const properties=f.properties||{},id=properties.FID;
+ if(!Number.isSafeInteger(id)||id<0||ids.has(id))throw Error('Invalid or duplicate building source identity');
+ ids.add(id);
+ for(const field of ['FID','DOITT_ID','HEIGHTROOF','GROUNDELEV','FEAT_CODE'])if(!Object.hasOwn(properties,field))throw Error('Missing building source field '+field);
+ const polygons=f.geometry?.type==='Polygon'?[f.geometry.coordinates]:f.geometry?.type==='MultiPolygon'?f.geometry.coordinates:null;
+ if(!Array.isArray(polygons)||!polygons.length)throw Error('Invalid building source geometry');
+ for(const rings of polygons){
+ if(!Array.isArray(rings)||!rings.length)throw Error('Invalid building source polygon');
+ for(const r of rings){
+ if(!Array.isArray(r)||r.length<4||r.some(p=>!Array.isArray(p)||p.length<2||!p.slice(0,2).every(Number.isFinite)||
+   p[0]<-75||p[0]>-73||p[1]<40||p[1]>42)||r[0][0]!==r.at(-1)[0]||r[0][1]!==r.at(-1)[1])throw Error('Invalid or open building source ring');
+ }
+ }
+ }
+ return [...ids].sort((a,b)=>a-b);
+}
+
+export function validateBuildingEnrichment(data,tile){
+ const canonical=checkedBuildingTile(tile);
+ if(data?.version!==1||data.tileId!==canonical.id||!Array.isArray(data.bounds)||data.bounds.length!==4||
+  data.bounds.some((n,i)=>n!==canonical.bounds[i])||!Array.isArray(data.center)||data.center.length!==2||
+  data.center.some((n,i)=>n!==canonical.center[i])||data.coverage!=='building-enrichment')throw Error('Building enrichment identity mismatch');
+ const source=data.buildingSource,ids=source?.queriedSourceIds;
+ if(source?.url!==SOURCES.buildings.url||source.complete!==true||source.kind!=='live'||
+  !Array.isArray(ids)||ids.length>10000||ids.some((id,i)=>!Number.isSafeInteger(id)||id<0||(i>0&&id<=ids[i-1]))||
+  !/^[a-f0-9]{64}$/.test(source.rawSHA256)||!/^[a-f0-9]{64}$/.test(source.sourceIdsSHA256)||
+  source.queryFeatures!==ids.length||data.sourceCounts?.buildings!==ids.length||data.sourceCounts?.streets!==0)throw Error('Invalid building enrichment source accounting');
+ const known=new Set(ids),owned=new Set();
+ for(const [key,kind] of [['buildings','measured'],['missingHeightFootprints','unmeasured'],['placeholderFootprints','placeholder']]){
+ const list=data[key];if(!Array.isArray(list))throw Error('Missing building enrichment geometry list');
+ for(const record of list){
+ if(!Number.isSafeInteger(record.sourceId)||!known.has(record.sourceId)||owned.has(record.sourceId))throw Error('Invalid owned building identity');
+ owned.add(record.sourceId);
+ if(kind==='measured'?(!Number.isFinite(record.height)||record.height<=0):record.height!==null)throw Error('Building enrichment cannot invent a height');
+ if(kind==='placeholder'&&(record.featureCode!==1003||record.reason!=='placeholder-footprint'))throw Error('Invalid placeholder classification');
+ if(!Array.isArray(record.polygons)||!record.polygons.length)throw Error('Missing building enrichment footprint');
+ for(const polygon of record.polygons){
+ if(!Array.isArray(polygon.outer)||polygon.outer.length<3||!Array.isArray(polygon.holes)||
+  [polygon.outer,...polygon.holes].some(r=>!Array.isArray(r)||r.length<3||r.some(p=>!p||!Number.isFinite(p.x)||!Number.isFinite(p.z)))||
+  polygonOwner(polygon)!==canonical.id)throw Error('Invalid building enrichment polygon ownership');
+ }
+ }
+ }
+ const missing=new Set(data.missingHeightFootprints.map(record=>record.sourceId));
+ if(!Array.isArray(data.missingHeightRecords)||data.missingHeightRecords.length!==missing.size||
+  data.missingHeightRecords.some(record=>!missing.has(record.sourceId))||new Set(data.missingHeightRecords.map(record=>record.sourceId)).size!==missing.size||
+  data.missingHeights!==missing.size||data.placeholderCount!==data.placeholderFootprints.length||data.invalid!==0)throw Error('Invalid building enrichment missing-height accounting');
+ return data;
+}
+
+// Roads are already immutable local data. Enrichment requests only buildings,
+// checks the complete source response, then assigns every polygon one owner.
+export async function loadBuildingEnrichment(tile,fetcher=fetch,{signal}={}){
+ const canonical=checkedBuildingTile(tile);
+ return buildingCache(fetcher)(canonical.id,async()=>{
+ const features=await fetchFeatures(SOURCES.buildings,canonical.bounds,fetcher,{signal});
+ signal?.throwIfAborted();
+ const ids=validateBuildingFeatures(features),normalized=normalizeBuildings(features);
+ if(normalized.invalid||normalized.buildings.length+normalized.missingHeightRecords.length+normalized.placeholderCount!==features.length)throw Error('Incomplete normalized building source');
+ const owned=ownedTileData({...normalized,streets:[]},canonical);
+ const missingIds=new Set(owned.missingHeightFootprints.map(record=>record.sourceId));
+ const sourceBytes=new TextEncoder().encode(JSON.stringify(features)),idBytes=new TextEncoder().encode(JSON.stringify(ids));
+ const [rawSHA256,sourceIdsSHA256]=await Promise.all([sha256Hex(sourceBytes),sha256Hex(idBytes)]);
+ const data={version:1,tileId:canonical.id,coverage:'building-enrichment',bounds:[...canonical.bounds],center:[...canonical.center],
+  buildings:owned.buildings,missingHeightFootprints:owned.missingHeightFootprints,
+  missingHeightRecords:owned.missingHeightRecords.filter(record=>missingIds.has(record.sourceId)),
+  placeholderFootprints:owned.placeholderFootprints,placeholderCount:owned.placeholderFootprints.length,
+  missingHeights:missingIds.size,invalid:0,sourceCounts:{buildings:features.length,streets:0},
+  buildingSource:{kind:'live',url:SOURCES.buildings.url,complete:true,fetchedAt:new Date().toISOString(),queryFeatures:features.length,
+   queriedSourceIds:ids,sourceIdsSHA256,rawSHA256,crs:'EPSG:4326',heightUnits:'feet above ground',groundElevationUnits:'feet NAVD88',
+   excludedPlaceholderRecords:normalized.placeholderCount,queriedMissingHeights:normalized.missingHeights}};
+ return validateBuildingEnrichment(data,canonical);
+ },data=>validateBuildingEnrichment(data,canonical),{signal});
+}
+
 // Intersects queries deliberately return entire features at tile boundaries.
 // Assign every building polygon and road segment a stable geographic owner.
 export function polygonOwner(polygon){
@@ -223,5 +326,6 @@ export function ownedTileData(data,tile){
  });
  const missingHeightFootprints=ownUnmeasured(data.missingHeightFootprints);
  const missingHeightRecords=ownUnmeasured(data.missingHeightRecords);
- return {...data,buildings,streets,missingHeightFootprints,missingHeightRecords};
+ const placeholderFootprints=ownUnmeasured(data.placeholderFootprints);
+ return {...data,buildings,streets,missingHeightFootprints,missingHeightRecords,placeholderFootprints};
 }

@@ -28,17 +28,28 @@ export function validateTilePayload(payload, tile) {
     throw failure('Invalid offline source counts');
   }
   const roadsOnly = data.coverage === 'roads-only';
+  const expandedBuildings = data.coverage === 'roads-with-buildings';
+  const measuredRoadSurface = roadsOnly || expandedBuildings;
   const surfaceStreets = data.surfaceStreets ?? [];
-  if (!Array.isArray(surfaceStreets) || (data.surfaceStreets !== undefined && !roadsOnly)) {
+  if (!Array.isArray(surfaceStreets) || (data.surfaceStreets !== undefined && !measuredRoadSurface)) {
     throw failure('Invalid offline surface street coverage');
   }
   if (roadsOnly && (data.buildings.length || data.sourceCounts.buildings !== 0)) throw failure('Road-only tile cannot claim building coverage');
-  if (!data.buildings.length && !data.streets.length && !surfaceStreets.length) throw failure('Empty offline tile', 'UNRENDERABLE_TILE');
+  if (expandedBuildings && (data.buildingCoverage !== 'surveyed' ||
+      data.buildingSource?.kind !== 'packaged-building-survey' ||
+      typeof data.buildingSource.source !== 'string' ||
+      !/^[a-f0-9]{64}$/.test(data.buildingSource.sourceSnapshotSHA256 || ''))) {
+    throw failure('Missing expanded building source provenance');
+  }
+  if (!data.buildings.length && !data.streets.length && !surfaceStreets.length &&
+      !(expandedBuildings && data.missingHeightFootprints?.length)) throw failure('Empty offline tile', 'UNRENDERABLE_TILE');
   for (const building of data.buildings) {
     if (!Number.isFinite(building.height) || building.height <= 0 ||
         !Array.isArray(building.polygons) || !building.polygons.length) {
       throw failure('Invalid offline building height or footprint');
     }
+    if (expandedBuildings && (!Number.isSafeInteger(building.sourceId) || building.sourceId < 0 ||
+        Number(building.featureCode) === 1003)) throw failure('Invalid measured building identity or placeholder');
     for (const polygon of building.polygons) {
       if (!Array.isArray(polygon.outer) || polygon.outer.length < 3 || !polygon.outer.every(finitePoint) ||
           !Array.isArray(polygon.holes) || polygon.holes.some(h => !Array.isArray(h) || h.length < 3 || !h.every(finitePoint))) {
@@ -50,7 +61,7 @@ export function validateTilePayload(payload, tile) {
   for (const road of [...data.streets, ...surfaceStreets]) {
     if (!Array.isArray(road.points) || road.points.length < 2 || !road.points.every(finitePoint) ||
         !Array.isArray(road.levels) || road.levels.length !== 2) throw failure('Invalid offline road geometry');
-    if (roadsOnly) {
+    if (measuredRoadSurface) {
       if (!Number.isSafeInteger(road.sourceId) || road.sourceId <= 0 || road.roadType !== 1 ||
           road.levels.some(level => level !== 13) || !Number.isFinite(road.width) || road.width < 2 || road.width > 80) {
         throw failure('Invalid road-only source identity, grade, or width');
@@ -58,12 +69,14 @@ export function validateTilePayload(payload, tile) {
       roadSourceIds.add(road.sourceId);
     }
   }
-  if (roadsOnly && roadSourceIds.size > data.sourceCounts.streets) throw failure('Invalid road-only source count');
-  for (const key of ['missingHeightFootprints', 'missingHeightRecords']) {
+  if (measuredRoadSurface && roadSourceIds.size > data.sourceCounts.streets) throw failure('Invalid road-only source count');
+  for (const key of ['missingHeightFootprints', 'missingHeightRecords', 'placeholderFootprints']) {
     if (data[key] === undefined) continue;
     if (!Array.isArray(data[key])) throw failure('Invalid offline missing-height records');
     for (const record of data[key]) {
       if (!record || typeof record !== 'object') throw failure('Invalid offline missing-height record');
+      if (expandedBuildings && key === 'missingHeightFootprints' && (record.height !== null ||
+          Number(record.featureCode) === 1003)) throw failure('Unknown building heights must remain unknown');
       if (record.polygons === undefined && key === 'missingHeightRecords') continue;
       if (!Array.isArray(record.polygons) || !record.polygons.length) throw failure('Missing offline retained footprint');
       for (const polygon of record.polygons) {

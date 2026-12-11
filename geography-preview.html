@@ -16,7 +16,7 @@
 <body>
   <p class="eyebrow">UGN Studios · Development preview</p>
   <h1>Project: Extinction<br>New York City geography</h1>
-  <p>Explore New York’s real street layouts using the existing world and controls. The four neighborhood starts include surveyed buildings; measured streets now continue beyond those areas as you explore.</p>
+  <p>Explore New York’s real street layouts and measured building footprints using the existing world and controls. Larger building surveys now extend the four neighborhood starts and add coverage around Flushing and East 175th Street.</p>
   <div class="links">
     <a class="card" href="./world/index.html">Start in Manhattan</a>
     <a class="card" href="./world/index.html?survey=brooklyn">Brooklyn survey</a>
@@ -27,9 +27,9 @@
   <p>These starts use Build 71’s standard graphics setting. <a href="./world/index.html?graphics=low">Start Manhattan with reduced graphics</a> to lower resolution and disable shadows and screen effects.</p>
   <h2>What is covered</h2>
   <p><a href="./world/css/geography-overview.png">View the corrected full-city map</a> — captured from the navigation map with its surveyed street network and all five boroughs in view.</p>
-  <p>The borough outlines include the recorded small islands. Detailed building surveys cover four local areas. In other neighborhoods, newly loaded streets leave open space for buildings that are still to be added. Distant scenery remains while nearby areas load.</p>
-  <p>To explore the new streets, open the in-game map and teleport elsewhere in Brooklyn, Queens, the Bronx or Staten Island. Nearby streets load as you travel. The survey status identifies areas where building surveys are still pending.</p>
-  <p class="note">This is an experimental geography preview. Full-city architectural accuracy, elevated roads, bridges and terrain transitions still need further work. Buildings with no usable source height appear as ground outlines. Use a WebGPU-capable browser.</p>
+  <p>Packaged building surveys cover six areas: Downtown Brooklyn, Long Island City, the South Bronx, Staten Island’s north shore, Flushing and the East 175th Street area. The original detailed neighborhoods are preserved.</p>
+  <p>As you explore beyond those areas, nearby streets load first and measured buildings are requested in the background. Streets remain available if the building service cannot be reached. Only nearby cells are loaded at once; distant scenery remains beyond that window.</p>
+  <p class="note">This is an experimental geography preview. Buildings use recorded footprints and roof heights; window patterns and facade materials are inferred. Buildings with no usable source height appear as ground outlines. Full-city architectural detail, elevated roads, bridges and terrain transitions still need further work. Use a WebGPU-capable browser.</p>
   <p><a href="https://universal-gaming.github.io/UGN-Project-Extintion-Map/baseline-71/">Open the preserved Build 71</a> · <a href="./world/preview-verification.json">View the data verification report</a></p>
 </body>
 </html>

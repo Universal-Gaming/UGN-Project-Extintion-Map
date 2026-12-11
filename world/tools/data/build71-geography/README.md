@@ -90,7 +90,7 @@ The source can change; newly retrieved bytes require deliberate review before ch
 
 The detailed building input remains bounded: 196 requested cells, 183 generated cells, 13 confirmed empty cells, 17,506 measured building polygons, 6,090 clipped street lines, and 105 missing-height source records. The street-only extension below is counted separately. The report does not claim complete citywide building coverage or verified gameplay. Those require separate observation.
 
-## Citywide road source preparation
+## Preserved citywide road checkpoint
 
 `build-citywide-road-surface.mjs` can fetch the official CSCL service or reuse its
 verified local snapshot. The metadata in `citywide-road-source.json` records a
@@ -111,8 +111,8 @@ duplicates are accounted separately. No source segment lies outside the usable
 grid. Half-open edge ownership and long-segment clipping prevent tile-boundary
 duplication or missing crossing roads.
 
-The assembler preserves all 183 detailed cells and all explicit empty/error
-outcomes before adding 6,565 street-only cells. It packages 6,748 cells total:
+At source `100bc35dd5155d689d82607db997e04e5d138f09`, the assembler preserved all 183 detailed cells and all explicit empty/error
+outcomes before adding 6,565 street-only cells. That checkpoint packaged 6,748 cells total:
 6,565 contain only streets, 183 retain the detailed source. The 130,395 added
 canonical clipped line records retain their audit ownership. Another 136,582
 width-support line records represent 93,390 distinct source IDs, not that many named
@@ -123,8 +123,8 @@ navigation dataset is unchanged.
 Each new payload declares `coverage: "roads-only"` and
 `buildingCoverage: "not-included"`. Zero building records means the building
 survey is not supplied, not that the real location contains no buildings.
-Detailed cells take precedence; street-only cells do not query live building
-enrichment in this stage. `surfaceStreets` preserves original road geometry
+Detailed cells take precedence. At that checkpoint, street-only cells did not query live building
+enrichment; the following building stage adds it. `surfaceStreets` preserves original road geometry
 within a width/sidewalk buffer so the renderer can clip full-width ribbons to
 each cell's actual ground triangles without border wedges. Pavement and ground
 queries use those same retained Float32 triangles to avoid hill burial. The
@@ -136,3 +136,58 @@ generated furniture/textures. Their source and packaging counts are recorded in
 Construction status, bridges/tunnels and continuous surveyed road elevations
 are not established by the street records. Distant generated scenery persists
 outside the nearby streamed region. Full-city buildings remain unfinished.
+
+## Measured building expansion and background loading
+
+The next package preserves all **183 original detailed tile payloads byte for
+byte** and upgrades 254 road cells with measured buildings or confirmed building
+survey outcomes. Three additional cells contain measured footprints without an
+accepted street. The result has **6,751 cells**: 183 original detailed cells,
+257 expanded building-survey cells, and 6,311 remaining road-only cells.
+
+The six bounded regions cover Downtown Brooklyn, Long Island City, the South
+Bronx, Staten Island's north shore, Flushing, and East 175th Street. Each region
+uses a 9 by 9 selection on the same canonical grid; their union has 471 cells.
+The pinned source has 45,456 distinct records. After preserving existing cells,
+source identities, and canonical ownership, the package adds **27,041 measured
+building records and polygons**, for **44,547 total**. It also retains 151 new
+unknown-height footprints and keeps 13 permit placeholders separate from
+renderable buildings. The existing 105-record missing-height supplement remains
+available with its original ownership report.
+
+`build-building-expansion.mjs` retrieves the official archived footprint
+service in bounded 150-ID batches, verifies every returned identity, and checks
+source editing metadata and every region's ID list again after retrieval.
+`building-expansion-source/` contains the compressed GeoJSON, source ID inventory,
+service metadata, and checksum provenance. The archived service's last-edit
+timestamp is retained: downloading it in 2026 does not establish a 2026 survey.
+Assembly performs no network requests and validates both compressed and decoded
+hashes before use. `HEIGHTROOF` is converted from feet above ground to metres;
+`GROUNDELEV` is preserved separately. No height is invented for unknown records.
+
+Expanded cells declare `coverage: "roads-with-buildings"` with independent
+`buildingSource` provenance. Their canonical road and width-support arrays remain
+exactly equal to the previous road package. The runtime uses the same retained
+terrain triangles for pavement and ground queries. Buildings receive level roofs
+and buried foundations to meet local terrain. Muted materials, window patterns,
+and foundation details are visual interpretations, not surveyed facade assets.
+Window detail is bounded and distributed across the cell; this limit never
+truncates measured building volumes.
+
+Other nearby road-only cells use one cancellable, nearest-first building worker.
+It requests building records only, independently from road loading. The renderer
+constructs the building layer off-scene, then attaches it synchronously and adds
+its collision data. Failed, malformed, aborted, and stale requests cannot remove
+the roads or attach buildings to a retired cell. Empty successful surveys are
+remembered. Automatic retries stop after three failures during a cell's residency.
+The nine-active-cell limit is unchanged. Building results use a separate cache
+limited to 24 memory entries and 64 persistent entries across preview revisions,
+with a seven-day lifetime and integrity validation.
+
+Reproduce the source and assembly checks with the commands above. The full gate
+passes **340 source tests and four assembly tests**. The assembly test reads all
+6,751 packaged cells through the production integrity-checking reader and checks
+deterministic reassembly, ownership, source counts, original geometry, and runtime
+anchors. Additional inspection results are retained in `building-validation/`.
+These checks and the offscreen WebGPU component views do not establish phone FPS
+or full-gameplay performance. Full-city architectural detail remains unfinished.

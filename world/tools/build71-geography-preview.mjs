@@ -11,6 +11,7 @@ import {gzipSync, gunzipSync} from 'node:zlib';
 import {normalizeBuildings, ownedTileData, polygonOwner, tileAt, toLonLat} from '../js/nyc-survey.mjs';
 import {TILE_MAX_COMPRESSED, TILE_MAX_DECODED, validateTilePayload} from '../js/survey-offline.mjs';
 import {buildCitywideRoadTiles} from './build-citywide-road-tiles.mjs';
+import {buildBuildingExpansion} from './build-building-expansion.mjs';
 
 const TOOL_FILE = fileURLToPath(import.meta.url);
 const WORLD_ROOT = path.resolve(path.dirname(TOOL_FILE), '..');
@@ -21,7 +22,7 @@ const STARTUP_TARGET = 'js/main.js';
 const STARTUP_HELPER = 'js/ugn-wgsl-floats.mjs';
 const BASE71_COMMIT = '95436037cf12d5327dd29a950e94295f36bd29e7';
 const BASE71_MAIN_SHA256 = 'dbef4558c824d66b80236d0cf8027f3ca29abf9f81353d38b5043733ca748cd3';
-const SCOPE = 'Build 71 foundation with official outer-borough land, 183 detailed survey tiles and streamed measured street-only cells; building coverage remains bounded and gameplay needs separate verification';
+const SCOPE = 'Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification';
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const jsonBytes = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
 const within = (child, parent) => child === parent || child.startsWith(parent + path.sep);
@@ -319,8 +320,15 @@ export async function readAndValidateInputs(assetsRoot) {
   }
   assert.equal(outsideOwners.length, 4, 'four footprints retained in supplement beyond current owner tiles');
   const roadSurface = await buildCitywideRoadTiles({sourceFile: path.join(DATA_ROOT, 'citywide-road-source/road-surface.json.gz')});
+  const preserveBuildingIds = new Set(tileRecords.flatMap(({payload}) =>
+    [...payload.raw.buildings, ...(payload.raw.missingHeightRecords || [])].map(record => String(record.id))));
+  const buildingExpansion = await buildBuildingExpansion({
+    sourceRoot: path.join(DATA_ROOT, 'building-expansion-source'),
+    preserveTileIds: new Set([...allTileIds, ...emptyTiles, ...Object.keys(unrenderableTiles), ...Object.keys(failures)]),
+    preserveBuildingIds
+  });
   return {assetsRoot, sources, baselineAssets, streets, terrain, footprintInputs, sourceMetadata, normalized,
-    tileRecords, boroughs, roadSurface, emptyTiles: emptyTiles.sort(numericSort), unrenderableTiles, failures,
+    tileRecords, boroughs, roadSurface, buildingExpansion, emptyTiles: emptyTiles.sort(numericSort), unrenderableTiles, failures,
     footprintOwners: sortObject(footprintOwners), outsideOwners: outsideOwners.sort((a, b) => numericSort(a.sourceId, b.sourceId))};
 }
 
@@ -442,45 +450,94 @@ export async function assemblePreview({assetsRoot, threeRoot, output, revision})
     // silently converted to a different kind of coverage by this extension.
     const detailedIds = new Set(Object.keys(tileEntries));
     const protectedOutcomes = new Set([...inputs.emptyTiles, ...Object.keys(inputs.unrenderableTiles), ...Object.keys(inputs.failures)]);
-    const roadSourceIds = new Set();
+    const roadSourceIds = new Set(), expansionSourceIds = new Set(), expansionBuildingIds = new Set();
     let roadOnlyTiles = 0, roadOnlyStreetLines = 0, roadOnlySurfaceStreetLines = 0,
-      roadOnlyEdgeCells = 0, detailedOverrides = 0, sourceOutcomeOverrides = 0;
-    for (const [id, {tile, raw}] of inputs.roadSurface.tiles) {
-      if (detailedIds.has(id)) { detailedOverrides++; continue; }
-      if (protectedOutcomes.has(id)) { sourceOutcomeOverrides++; continue; }
-      assert.equal(raw.coverage, 'roads-only');
-      assert.equal(raw.buildings.length, 0, 'street-only cells never invent buildings');
+      roadOnlyEdgeCells = 0, detailedOverrides = 0, sourceOutcomeOverrides = 0,
+      buildingSurveyTiles = 0, expandedBuildingRecords = 0, expandedBuildingPolygons = 0,
+      expandedMissingHeightFootprints = 0, expandedPlaceholderFootprints = 0,
+      expandedStreetLines = 0, expandedSurfaceStreetLines = 0, expandedEdgeCells = 0;
+    async function writeExtensionTile(tile, raw, hasBuildingSurvey) {
+      const id = tile.id;
+      if (hasBuildingSurvey) {
+        assert.equal(raw.coverage, 'roads-with-buildings');
+        assert.equal(raw.buildingCoverage, 'surveyed');
+        for (const record of raw.buildings) {
+          expansionSourceIds.add(String(record.sourceId)); expansionBuildingIds.add(String(record.id));
+          for (const polygon of record.polygons) assert.equal(polygonOwner(polygon), id, 'expanded building canonical owner');
+        }
+      } else {
+        assert.equal(raw.coverage, 'roads-only');
+        assert.equal(raw.buildings.length, 0, 'street-only cells never invent buildings');
+      }
       const payload = {version: 1, id, bounds: tile.bounds, raw};
       validateTilePayload(payload, tile);
       const decoded = Buffer.from(JSON.stringify(payload));
       const compressed = gzipSync(decoded, {level: 9, mtime: 0});
-      assert.ok(compressed.length <= TILE_MAX_COMPRESSED && decoded.length <= TILE_MAX_DECODED, 'street-only tile limits');
+      assert.ok(compressed.length <= TILE_MAX_COMPRESSED && decoded.length <= TILE_MAX_DECODED, 'expanded tile limits');
       const digest = sha256(compressed), filename = id + '-' + digest.slice(0, 16) + '.json.gz';
       await writeFile(path.join(tileRoot, filename), compressed);
       tileEntries[id] = {bounds: tile.bounds, file: filename, sha256: digest, bytes: compressed.length,
-        decodedBytes: decoded.length, coverage: 'roads-only', measuredBuildingRecords: 0,
+        decodedBytes: decoded.length, coverage: raw.coverage, measuredBuildingRecords: raw.buildings.length,
         streetLines: raw.streets.length, surfaceStreetLines: raw.surfaceStreets.length,
-        sourceStreetRecords: raw.sourceCounts.streets};
-      roadOnlyTiles++; roadOnlyStreetLines += raw.streets.length;
-      roadOnlySurfaceStreetLines += raw.surfaceStreets.length;
-      if (!raw.streets.length) roadOnlyEdgeCells++;
+        sourceStreetRecords: raw.sourceCounts.streets,
+        ...(hasBuildingSurvey ? {buildingCoverage: 'surveyed', missingHeightFootprints: raw.missingHeightFootprints.length,
+          placeholderFootprints: raw.placeholderFootprints?.length || 0} : {})};
+      if (hasBuildingSurvey) {
+        buildingSurveyTiles++; expandedBuildingRecords += raw.buildings.length;
+        expandedBuildingPolygons += raw.buildings.reduce((sum, record) => sum + record.polygons.length, 0);
+        expandedMissingHeightFootprints += raw.missingHeightFootprints.length;
+        expandedPlaceholderFootprints += raw.placeholderFootprints?.length || 0;
+        expandedStreetLines += raw.streets.length; expandedSurfaceStreetLines += raw.surfaceStreets.length;
+        if (!raw.streets.length && raw.surfaceStreets.length) expandedEdgeCells++;
+      } else {
+        roadOnlyTiles++; roadOnlyStreetLines += raw.streets.length;
+        roadOnlySurfaceStreetLines += raw.surfaceStreets.length;
+        if (!raw.streets.length) roadOnlyEdgeCells++;
+      }
       for (const road of raw.surfaceStreets) roadSourceIds.add(road.sourceId);
+    }
+    for (const [id, {tile, raw: roads}] of inputs.roadSurface.tiles) {
+      if (detailedIds.has(id)) { detailedOverrides++; continue; }
+      if (protectedOutcomes.has(id)) { sourceOutcomeOverrides++; continue; }
+      const expansion = inputs.buildingExpansion.tiles.get(id);
+      const raw = expansion ? {...roads, ...expansion.raw, coverage: 'roads-with-buildings', buildingCoverage: 'surveyed',
+        streets: roads.streets, surfaceStreets: roads.surfaceStreets,
+        sourceCounts: {...roads.sourceCounts, buildings: expansion.raw.sourceCounts.buildings}} : roads;
+      await writeExtensionTile(tile, raw, !!expansion);
+    }
+    // Real footprints may occupy a cell with no accepted at-grade centerline.
+    // Keep those buildings without fabricating a street to make them loadable.
+    for (const [id, {tile, raw: buildings}] of inputs.buildingExpansion.tiles) {
+      if (tileEntries[id] || detailedIds.has(id) || protectedOutcomes.has(id)) continue;
+      if (!buildings.buildings.length && !buildings.missingHeightFootprints.length) continue;
+      await writeExtensionTile(tile, {...buildings, coverage: 'roads-with-buildings', buildingCoverage: 'surveyed',
+        streets: [], surfaceStreets: [], sourceCounts: {...buildings.sourceCounts, streets: 0}}, true);
     }
     const citywideRoadSurface = {...inputs.roadSurface.report, roadOnlyTiles,
       roadOnlyStreetLines, roadOnlySurfaceStreetLines, roadOnlyEdgeCells,
+      expandedStreetLines, expandedSurfaceStreetLines, expandedEdgeCells,
       uniquePackagedRoadSourceIds: roadSourceIds.size,
       detailedTilesTakingPrecedence: detailedOverrides, explicitSourceOutcomesPreserved: sourceOutcomeOverrides,
-      runtimeScope: 'Only nearby eligible outer-borough and existing upper-Manhattan survey land is rendered, at most nine active survey cells. These cells contain streets, not completed building surveys.'};
+      runtimeScope: 'Only nearby eligible outer-borough and existing upper-Manhattan survey land is rendered, at most nine active survey cells. Packaged building surveys take precedence; other road cells request measured building enrichment in one background worker.'};
+    const buildingExpansion = {...inputs.buildingExpansion.report,
+      packagedTiles: buildingSurveyTiles, measuredBuildingRecords: expandedBuildingRecords,
+      measuredBuildingPolygons: expandedBuildingPolygons,
+      uniqueMeasuredSourceIds: expansionSourceIds.size, uniqueMeasuredBuildingIds: expansionBuildingIds.size,
+      retainedMissingHeightFootprints: expandedMissingHeightFootprints,
+      excludedPlaceholderFootprints: expandedPlaceholderFootprints,
+      originalDetailedTilesPreserved: 183,
+      runtimeScope: 'Packaged measured footprints load with nearby road cells. Outside packaged building coverage, bounded background building-only requests enrich existing road geometry without discarding it on failure.'};
     const totalTiles = Object.keys(tileEntries).length;
-    assert.equal(totalTiles, 183 + roadOnlyTiles, 'all detailed cells preserved beside street-only cells');
+    assert.equal(totalTiles, 183 + roadOnlyTiles + buildingSurveyTiles, 'all detailed cells preserved beside road and building extensions');
     await writeFile(path.join(stage, 'provenance/citywide-road-surface.json'), jsonBytes(citywideRoadSurface));
+    await writeFile(path.join(stage, 'provenance/building-expansion.json'), jsonBytes(buildingExpansion));
     for (const [name, bytes] of Object.entries(inputs.footprintInputs)) await writeFile(path.join(tileRoot, name), bytes);
     const owners = {source: inputs.sourceMetadata.source, sourceSHA256: inputs.sourceMetadata.canonicalSHA256,
       recovered: 105, assignedToPresentTiles: 101, owners: inputs.footprintOwners, outsidePresentTiles: inputs.outsideOwners};
     await writeFile(path.join(tileRoot, 'missing-height-footprints.owners.json'), jsonBytes(owners));
     const manifest = {version: 1, scope: SCOPE, revision, base71Commit: inputs.sources.base71Commit,
       sourceRun: inputs.sources.sourceRun, requestedDetailedTiles: 196, detailedTiles: 183,
-      generatedTiles: totalTiles, roadOnlyTiles,
+      generatedTiles: totalTiles, roadOnlyTiles, buildingSurveyTiles,
       emptyTiles: inputs.emptyTiles, unrenderableTiles: inputs.unrenderableTiles, failures: inputs.failures,
       supplementaryFootprints: {file: 'missing-height-footprints.geojson', metadata: 'missing-height-footprints.metadata.json',
         owners: 'missing-height-footprints.owners.json', sha256: inputs.sourceMetadata.canonicalSHA256,
@@ -505,9 +562,11 @@ export async function assemblePreview({assetsRoot, threeRoot, output, revision})
           metadataSHA256: inputs.sources.recoveredFootprints['missing-height-footprints.metadata.json'].sha256},
         originalTiles: sortObject(sourceTileHashes)},
       coverage: {requestedDetailedTiles: 196, generatedTiles: totalTiles, detailedTiles: 183,
-        roadOnlyTiles, roadOnlyStreetLines, roadOnlySurfaceStreetLines, roadOnlyEdgeCells,
+        roadOnlyTiles, roadOnlyStreetLines, roadOnlySurfaceStreetLines, roadOnlyEdgeCells, buildingSurveyTiles,
+        expandedBuildingRecords, expandedBuildingPolygons, expandedMissingHeightFootprints,
         explicitlyEmptyTiles: 13, failedTiles: 0,
-        unrenderableTiles: 0, measuredBuildingRecords: 17506, measuredBuildingPolygons: 17506,
+        unrenderableTiles: 0, originalMeasuredBuildingRecords: 17506,
+        measuredBuildingRecords: 17506 + expandedBuildingRecords, measuredBuildingPolygons: 17506 + expandedBuildingPolygons,
         clippedStreetLines: 6090, uniqueStreetSourceIds: 4782, missingHeightQueryRecords: 121,
         uniqueMissingHeightSourceIds: 105, recoveredSourceFootprints: 105, recoveredFootprintsInPresentTiles: 101,
         recoveredFootprintsBeyondPresentOwnerTiles: 4, enrichedTiles: 64, inventedHeights: 0,
@@ -515,6 +574,7 @@ export async function assemblePreview({assetsRoot, threeRoot, output, revision})
       missingHeightFootprints: owners,
       citywideStreets: inputs.sources.citywideStreets,
       citywideRoadSurface,
+      buildingExpansion,
       terrain: {...inputs.sources.terrain, source: inputs.terrain.source, attribution: inputs.terrain.attribution,
         boundsWGS84: inputs.terrain.boundsWGS84, units: inputs.terrain.units, note: inputs.terrain.note},
       base71SourceFiles: inputs.sources.base71Anchors,
@@ -523,9 +583,9 @@ export async function assemblePreview({assetsRoot, threeRoot, output, revision})
       assembledManifest: {path: 'js/survey-tiles/manifest.json', bytes: manifestBytes.length, sha256: sha256(manifestBytes)},
       files: inventory,
       limitations: [
-        'The 183 offline tiles cover four bounded outer-borough clusters, not all citywide buildings.',
-        'Additional street-only cells contain recorded at-grade street centerlines and widths. Detailed building cells take precedence; street-only cells do not query live building enrichment in this stage.',
-        'Street-only cells mask generated streets and buildings only while attached. Beyond the nearby streaming window the existing distant scenery remains. Detailed citywide architecture is unfinished.',
+        'The original 183 detailed cells and six expanded building regions are bounded offline coverage, not completed citywide architecture.',
+        'Other nearby street cells request official building footprints in the background. Data service failures retain the already loaded streets, and live enrichment depends on connectivity.',
+        'Street cells mask generated streets and buildings only while attached. Beyond the nearby streaming window the existing distant scenery remains. Measured footprints and source roof heights do not establish surveyed facade, roof, or interior detail.',
         'Citywide street source endpoint codes do not establish continuous surveyed road elevation, constructed status, bridges or tunnel geometry. Road meshes follow the existing resampled DEM on eligible land.',
         'Four of the 105 recovered footprints have canonical owner tiles outside this package. All 105 raw geometries remain in the supplement.',
         'Source roof heights for the recovered footprints are zero. They remain unknown and are not replaced with invented heights.',
@@ -547,9 +607,10 @@ export async function assemblePreview({assetsRoot, threeRoot, output, revision})
     } else await rename(stage, output);
     const finalInventory = await contentInventory(output);
     return {output, revision, files: finalInventory.length, bytes: finalInventory.reduce((sum, item) => sum + item.bytes, 0),
-      generatedTiles: totalTiles, detailedTiles: 183, roadOnlyTiles, roadOnlyStreetLines,
+      generatedTiles: totalTiles, detailedTiles: 183, roadOnlyTiles, roadOnlyStreetLines, buildingSurveyTiles,
       roadOnlySurfaceStreetLines, roadOnlyEdgeCells,
-      measuredBuildings: 17506, recoveredFootprints: 105, tileFootprints: 101,
+      measuredBuildings: 17506 + expandedBuildingRecords, expandedBuildingRecords, expandedBuildingPolygons,
+      expandedMissingHeightFootprints, recoveredFootprints: 105, tileFootprints: 101,
       citywideStreetRecords: 119135, demDimensions: [1536, 1536], manifestSHA256: sha256(manifestBytes)};
   } catch (error) {
     await rm(stage, {recursive: true, force: true});

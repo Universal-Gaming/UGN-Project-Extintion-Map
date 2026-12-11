@@ -1,0 +1,1973 @@
+[
+  {
+    "ms": 323,
+    "type": "environment",
+    "value": {
+      "browser": "158.0.8127.0",
+      "mode": "component",
+      "root": "/workspace/scratch/1f2768ea7c29/build71-buildings-preview/world",
+      "renderer": "Pinned Three WebGPU / headless Chromium SwiftShader",
+      "scope": "Production neighborhood component with GPU render-target readback; not full gameplay"
+    }
+  },
+  {
+    "ms": 356,
+    "type": "game-state",
+    "value": {
+      "ready": null,
+      "stage": null
+    }
+  },
+  {
+    "ms": 1848,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 1850,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 1851,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 1853,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 1854,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 1855,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 1855,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 1855,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 1856,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 1856,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 1856,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 2412,
+    "type": "component-before",
+    "value": {
+      "tiles": [
+        {
+          "id": "grid-109-89",
+          "bounds": [
+            -73.834,
+            40.757,
+            -73.83,
+            40.76
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 25,
+          "sourceIds": [
+            4545,
+            4834,
+            13750,
+            14721,
+            17571,
+            19709,
+            28717,
+            31626,
+            36389,
+            43368,
+            49616,
+            50371,
+            54640,
+            54991,
+            61970,
+            70140,
+            73813,
+            76302,
+            80210,
+            81349,
+            86140,
+            92312,
+            92465,
+            102444,
+            105944
+          ],
+          "buildings": 128
+        },
+        {
+          "id": "grid-109-90",
+          "bounds": [
+            -73.834,
+            40.76,
+            -73.83,
+            40.763
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 37,
+          "sourceIds": [
+            3241,
+            4332,
+            4923,
+            8699,
+            14076,
+            18307,
+            18506,
+            25604,
+            29818,
+            34482,
+            39231,
+            44662,
+            49616,
+            59876,
+            60514,
+            61479,
+            62906,
+            63240,
+            66567,
+            69125,
+            80210,
+            81553,
+            85186,
+            91044,
+            92361,
+            92643,
+            94826,
+            97920,
+            102542,
+            103480,
+            103706,
+            103858,
+            105944,
+            112574,
+            113953,
+            115676,
+            118507
+          ],
+          "buildings": 118
+        },
+        {
+          "id": "grid-109-91",
+          "bounds": [
+            -73.834,
+            40.763,
+            -73.83,
+            40.766
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 24,
+          "sourceIds": [
+            3159,
+            4189,
+            13241,
+            13781,
+            24520,
+            27152,
+            30352,
+            36044,
+            39029,
+            39231,
+            48303,
+            53170,
+            56269,
+            60813,
+            61474,
+            66567,
+            71376,
+            86307,
+            87842,
+            92643,
+            92806,
+            103706,
+            106950,
+            116047
+          ],
+          "buildings": 118
+        },
+        {
+          "id": "grid-110-89",
+          "bounds": [
+            -73.83,
+            40.757,
+            -73.826,
+            40.76
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 19,
+          "sourceIds": [
+            11360,
+            17571,
+            21225,
+            30611,
+            31626,
+            35147,
+            35637,
+            44164,
+            55891,
+            56192,
+            60784,
+            64683,
+            73748,
+            73813,
+            77994,
+            81118,
+            86140,
+            92312,
+            100880
+          ],
+          "buildings": 86
+        },
+        {
+          "id": "grid-110-90",
+          "bounds": [
+            -73.83,
+            40.76,
+            -73.826,
+            40.763
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 19,
+          "sourceIds": [
+            12772,
+            18285,
+            27443,
+            35463,
+            38708,
+            44199,
+            44662,
+            52177,
+            55691,
+            62681,
+            81118,
+            81733,
+            88519,
+            91044,
+            92312,
+            103345,
+            103480,
+            109992,
+            112638
+          ],
+          "buildings": 99
+        },
+        {
+          "id": "grid-110-91",
+          "bounds": [
+            -73.83,
+            40.763,
+            -73.826,
+            40.766
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 20,
+          "sourceIds": [
+            1020,
+            3159,
+            23068,
+            24520,
+            25688,
+            39328,
+            45814,
+            48303,
+            57062,
+            63484,
+            66623,
+            71376,
+            85591,
+            88519,
+            91677,
+            98894,
+            101467,
+            108076,
+            110418,
+            110703
+          ],
+          "buildings": 100
+        },
+        {
+          "id": "grid-111-89",
+          "bounds": [
+            -73.826,
+            40.757,
+            -73.822,
+            40.76
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 21,
+          "sourceIds": [
+            5637,
+            6527,
+            6697,
+            10436,
+            17258,
+            21225,
+            23317,
+            30611,
+            31617,
+            33267,
+            35637,
+            37258,
+            60784,
+            64967,
+            69711,
+            70179,
+            82240,
+            94374,
+            96368,
+            103850,
+            116505
+          ],
+          "buildings": 54
+        },
+        {
+          "id": "grid-111-90",
+          "bounds": [
+            -73.826,
+            40.76,
+            -73.822,
+            40.763
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 16,
+          "sourceIds": [
+            11587,
+            26678,
+            44199,
+            47055,
+            50737,
+            52177,
+            62681,
+            70179,
+            75809,
+            76623,
+            87898,
+            88084,
+            94374,
+            100790,
+            106255,
+            108345
+          ],
+          "buildings": 77
+        },
+        {
+          "id": "grid-111-91",
+          "bounds": [
+            -73.826,
+            40.763,
+            -73.822,
+            40.766
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 13,
+          "sourceIds": [
+            1020,
+            21155,
+            23508,
+            33340,
+            34239,
+            39328,
+            47055,
+            50737,
+            61368,
+            90185,
+            100003,
+            104112,
+            110418
+          ],
+          "buildings": 53
+        }
+      ],
+      "requested": [
+        -73.83,
+        40.76
+      ],
+      "center": {
+        "x": 10791.685041629837,
+        "z": -6813.774597319605
+      },
+      "ground": 11.271962919320744,
+      "frame": 1,
+      "camera": {
+        "x": 11171.685041629837,
+        "y": 661.2719629193208,
+        "z": -6193.774597319605
+      },
+      "geometryStats": {
+        "meshes": 54,
+        "vertices": 587181,
+        "triangles": 210892
+      },
+      "pixelSamples": 240,
+      "gpu": {
+        "backend": "webgpu",
+        "lost": [],
+        "errors": []
+      },
+      "enrichment": null,
+      "meshNames": [
+        {
+          "bounds": [
+            -73.834,
+            40.757,
+            -73.83,
+            40.76
+          ],
+          "center": [
+            -73.83200000000001,
+            40.7585
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-109-89",
+            "sha256": "7a4e8c71c2b9651c51685f215b59b268426734f985c748c96d97aee82d0c50d3",
+            "bytes": 26513,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 128,
+          "streets": 26,
+          "canonicalStreetRecords": 25,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 128,
+          "missingHeights": 2,
+          "retainedMissingHeightFootprints": 2,
+          "missingHeightOutlineRings": 2,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 128,
+          "renderedMeasuredBuildings": 128,
+          "supportedBuildingFeatures": 130,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 5332,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 3205
+        },
+        {
+          "bounds": [
+            -73.834,
+            40.76,
+            -73.83,
+            40.763
+          ],
+          "center": [
+            -73.83200000000001,
+            40.7615
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-109-90",
+            "sha256": "08f12f3d66267fe7de2104ae966c15c49ac5a58d45577a8b5b16b9ca17dcfdbd",
+            "bytes": 29753,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 118,
+          "streets": 37,
+          "canonicalStreetRecords": 37,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 118,
+          "missingHeights": 1,
+          "retainedMissingHeightFootprints": 1,
+          "missingHeightOutlineRings": 1,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 118,
+          "renderedMeasuredBuildings": 118,
+          "supportedBuildingFeatures": 119,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 6062,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 4305
+        },
+        {
+          "bounds": [
+            -73.834,
+            40.763,
+            -73.83,
+            40.766
+          ],
+          "center": [
+            -73.83200000000001,
+            40.7645
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-109-91",
+            "sha256": "74309d35f7ce436b5c20e7567a949fcef2d6515dc9e619a214c986229c4eb29b",
+            "bytes": 27548,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 118,
+          "streets": 27,
+          "canonicalStreetRecords": 24,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 118,
+          "missingHeights": 1,
+          "retainedMissingHeightFootprints": 1,
+          "missingHeightOutlineRings": 1,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 118,
+          "renderedMeasuredBuildings": 118,
+          "supportedBuildingFeatures": 119,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 5522,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 3956
+        },
+        {
+          "bounds": [
+            -73.83,
+            40.757,
+            -73.826,
+            40.76
+          ],
+          "center": [
+            -73.828,
+            40.7585
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-110-89",
+            "sha256": "780760579092db113c90e0f2d886a70fc9de1fec5f0ff0ac33192908756772ef",
+            "bytes": 24931,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 86,
+          "streets": 20,
+          "canonicalStreetRecords": 19,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 86,
+          "missingHeights": 1,
+          "retainedMissingHeightFootprints": 1,
+          "missingHeightOutlineRings": 1,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 86,
+          "renderedMeasuredBuildings": 86,
+          "supportedBuildingFeatures": 87,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 5656,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 3798
+        },
+        {
+          "bounds": [
+            -73.83,
+            40.76,
+            -73.826,
+            40.763
+          ],
+          "center": [
+            -73.828,
+            40.7615
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-110-90",
+            "sha256": "3dc30373e50744b5db0b39b8988e92e1b62a61a220bd9513ef65e221ede6f372",
+            "bytes": 23277,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 99,
+          "streets": 19,
+          "canonicalStreetRecords": 19,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 99,
+          "missingHeights": 1,
+          "retainedMissingHeightFootprints": 1,
+          "missingHeightOutlineRings": 1,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 99,
+          "renderedMeasuredBuildings": 99,
+          "supportedBuildingFeatures": 100,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 5090,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 3658
+        },
+        {
+          "bounds": [
+            -73.83,
+            40.763,
+            -73.826,
+            40.766
+          ],
+          "center": [
+            -73.828,
+            40.7645
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-110-91",
+            "sha256": "366286ab7513c4878d898813d84b1b89dd8cf22eaca2a41ca79142e6e6433745",
+            "bytes": 27338,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 100,
+          "streets": 21,
+          "canonicalStreetRecords": 20,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 100,
+          "missingHeights": 4,
+          "retainedMissingHeightFootprints": 4,
+          "missingHeightOutlineRings": 4,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 100,
+          "renderedMeasuredBuildings": 100,
+          "supportedBuildingFeatures": 104,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 5356,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 4121
+        },
+        {
+          "bounds": [
+            -73.826,
+            40.757,
+            -73.822,
+            40.76
+          ],
+          "center": [
+            -73.824,
+            40.7585
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-111-89",
+            "sha256": "e03bdcca086bd1504613351af029ce2b91ff8db15e0ed7211879b4860ba714ae",
+            "bytes": 22972,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 54,
+          "streets": 21,
+          "canonicalStreetRecords": 21,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 54,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 54,
+          "renderedMeasuredBuildings": 54,
+          "supportedBuildingFeatures": 54,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 5156,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 3654
+        },
+        {
+          "bounds": [
+            -73.826,
+            40.76,
+            -73.822,
+            40.763
+          ],
+          "center": [
+            -73.824,
+            40.7615
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-111-90",
+            "sha256": "a56eea0e450c4cf9c511a8b785235e3ffb8739cb7d626d7cd7a3e8b015f85669",
+            "bytes": 20665,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 77,
+          "streets": 16,
+          "canonicalStreetRecords": 16,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 77,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 77,
+          "renderedMeasuredBuildings": 77,
+          "supportedBuildingFeatures": 77,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 5302,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 3208
+        },
+        {
+          "bounds": [
+            -73.826,
+            40.763,
+            -73.822,
+            40.766
+          ],
+          "center": [
+            -73.824,
+            40.7645
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-111-91",
+            "sha256": "91c8fc9f9f6f6bcdf15554941dda517806cdedb4fcca61950c5223a358ec5d35",
+            "bytes": 22363,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 53,
+          "streets": 15,
+          "canonicalStreetRecords": 13,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 53,
+          "missingHeights": 1,
+          "retainedMissingHeightFootprints": 1,
+          "missingHeightOutlineRings": 1,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 53,
+          "renderedMeasuredBuildings": 53,
+          "supportedBuildingFeatures": 54,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 4734,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 3473
+        }
+      ]
+    }
+  },
+  {
+    "ms": 2644,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 2645,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 2646,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 2647,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 2647,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 2647,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 2648,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 2649,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 2650,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 2650,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 2651,
+    "type": "console:error",
+    "value": "THREE.Renderer: Objects of type THREE.LineLoop are not supported. Please use THREE.Line or THREE.LineSegments."
+  },
+  {
+    "ms": 2855,
+    "type": "component-after",
+    "value": {
+      "tiles": [
+        {
+          "id": "grid-109-89",
+          "bounds": [
+            -73.834,
+            40.757,
+            -73.83,
+            40.76
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 25,
+          "sourceIds": [
+            4545,
+            4834,
+            13750,
+            14721,
+            17571,
+            19709,
+            28717,
+            31626,
+            36389,
+            43368,
+            49616,
+            50371,
+            54640,
+            54991,
+            61970,
+            70140,
+            73813,
+            76302,
+            80210,
+            81349,
+            86140,
+            92312,
+            92465,
+            102444,
+            105944
+          ],
+          "buildings": 128
+        },
+        {
+          "id": "grid-109-90",
+          "bounds": [
+            -73.834,
+            40.76,
+            -73.83,
+            40.763
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 37,
+          "sourceIds": [
+            3241,
+            4332,
+            4923,
+            8699,
+            14076,
+            18307,
+            18506,
+            25604,
+            29818,
+            34482,
+            39231,
+            44662,
+            49616,
+            59876,
+            60514,
+            61479,
+            62906,
+            63240,
+            66567,
+            69125,
+            80210,
+            81553,
+            85186,
+            91044,
+            92361,
+            92643,
+            94826,
+            97920,
+            102542,
+            103480,
+            103706,
+            103858,
+            105944,
+            112574,
+            113953,
+            115676,
+            118507
+          ],
+          "buildings": 118
+        },
+        {
+          "id": "grid-109-91",
+          "bounds": [
+            -73.834,
+            40.763,
+            -73.83,
+            40.766
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 24,
+          "sourceIds": [
+            3159,
+            4189,
+            13241,
+            13781,
+            24520,
+            27152,
+            30352,
+            36044,
+            39029,
+            39231,
+            48303,
+            53170,
+            56269,
+            60813,
+            61474,
+            66567,
+            71376,
+            86307,
+            87842,
+            92643,
+            92806,
+            103706,
+            106950,
+            116047
+          ],
+          "buildings": 118
+        },
+        {
+          "id": "grid-110-89",
+          "bounds": [
+            -73.83,
+            40.757,
+            -73.826,
+            40.76
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 19,
+          "sourceIds": [
+            11360,
+            17571,
+            21225,
+            30611,
+            31626,
+            35147,
+            35637,
+            44164,
+            55891,
+            56192,
+            60784,
+            64683,
+            73748,
+            73813,
+            77994,
+            81118,
+            86140,
+            92312,
+            100880
+          ],
+          "buildings": 86
+        },
+        {
+          "id": "grid-110-90",
+          "bounds": [
+            -73.83,
+            40.76,
+            -73.826,
+            40.763
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 19,
+          "sourceIds": [
+            12772,
+            18285,
+            27443,
+            35463,
+            38708,
+            44199,
+            44662,
+            52177,
+            55691,
+            62681,
+            81118,
+            81733,
+            88519,
+            91044,
+            92312,
+            103345,
+            103480,
+            109992,
+            112638
+          ],
+          "buildings": 99
+        },
+        {
+          "id": "grid-110-91",
+          "bounds": [
+            -73.83,
+            40.763,
+            -73.826,
+            40.766
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 20,
+          "sourceIds": [
+            1020,
+            3159,
+            23068,
+            24520,
+            25688,
+            39328,
+            45814,
+            48303,
+            57062,
+            63484,
+            66623,
+            71376,
+            85591,
+            88519,
+            91677,
+            98894,
+            101467,
+            108076,
+            110418,
+            110703
+          ],
+          "buildings": 100
+        },
+        {
+          "id": "grid-111-89",
+          "bounds": [
+            -73.826,
+            40.757,
+            -73.822,
+            40.76
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 21,
+          "sourceIds": [
+            5637,
+            6527,
+            6697,
+            10436,
+            17258,
+            21225,
+            23317,
+            30611,
+            31617,
+            33267,
+            35637,
+            37258,
+            60784,
+            64967,
+            69711,
+            70179,
+            82240,
+            94374,
+            96368,
+            103850,
+            116505
+          ],
+          "buildings": 54
+        },
+        {
+          "id": "grid-111-90",
+          "bounds": [
+            -73.826,
+            40.76,
+            -73.822,
+            40.763
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 16,
+          "sourceIds": [
+            11587,
+            26678,
+            44199,
+            47055,
+            50737,
+            52177,
+            62681,
+            70179,
+            75809,
+            76623,
+            87898,
+            88084,
+            94374,
+            100790,
+            106255,
+            108345
+          ],
+          "buildings": 77
+        },
+        {
+          "id": "grid-111-91",
+          "bounds": [
+            -73.826,
+            40.763,
+            -73.822,
+            40.766
+          ],
+          "coverage": "roads-with-buildings",
+          "streets": 13,
+          "sourceIds": [
+            1020,
+            21155,
+            23508,
+            33340,
+            34239,
+            39328,
+            47055,
+            50737,
+            61368,
+            90185,
+            100003,
+            104112,
+            110418
+          ],
+          "buildings": 53
+        }
+      ],
+      "requested": [
+        -73.83,
+        40.76
+      ],
+      "center": {
+        "x": 10791.685041629837,
+        "z": -6813.774597319605
+      },
+      "ground": 11.271962919320744,
+      "frame": 2,
+      "camera": {
+        "x": 10561.685041629837,
+        "y": 241.27196291932074,
+        "z": -6553.774597319605
+      },
+      "geometryStats": {
+        "meshes": 54,
+        "vertices": 587181,
+        "triangles": 210892
+      },
+      "pixelSamples": 311,
+      "gpu": {
+        "backend": "webgpu",
+        "lost": [],
+        "errors": []
+      },
+      "enrichment": null,
+      "meshNames": [
+        {
+          "bounds": [
+            -73.834,
+            40.757,
+            -73.83,
+            40.76
+          ],
+          "center": [
+            -73.83200000000001,
+            40.7585
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-109-89",
+            "sha256": "7a4e8c71c2b9651c51685f215b59b268426734f985c748c96d97aee82d0c50d3",
+            "bytes": 26513,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 128,
+          "streets": 26,
+          "canonicalStreetRecords": 25,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 128,
+          "missingHeights": 2,
+          "retainedMissingHeightFootprints": 2,
+          "missingHeightOutlineRings": 2,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 128,
+          "renderedMeasuredBuildings": 128,
+          "supportedBuildingFeatures": 130,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 5332,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 3205
+        },
+        {
+          "bounds": [
+            -73.834,
+            40.76,
+            -73.83,
+            40.763
+          ],
+          "center": [
+            -73.83200000000001,
+            40.7615
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-109-90",
+            "sha256": "08f12f3d66267fe7de2104ae966c15c49ac5a58d45577a8b5b16b9ca17dcfdbd",
+            "bytes": 29753,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 118,
+          "streets": 37,
+          "canonicalStreetRecords": 37,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 118,
+          "missingHeights": 1,
+          "retainedMissingHeightFootprints": 1,
+          "missingHeightOutlineRings": 1,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 118,
+          "renderedMeasuredBuildings": 118,
+          "supportedBuildingFeatures": 119,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 6062,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 4305
+        },
+        {
+          "bounds": [
+            -73.834,
+            40.763,
+            -73.83,
+            40.766
+          ],
+          "center": [
+            -73.83200000000001,
+            40.7645
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-109-91",
+            "sha256": "74309d35f7ce436b5c20e7567a949fcef2d6515dc9e619a214c986229c4eb29b",
+            "bytes": 27548,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 118,
+          "streets": 27,
+          "canonicalStreetRecords": 24,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 118,
+          "missingHeights": 1,
+          "retainedMissingHeightFootprints": 1,
+          "missingHeightOutlineRings": 1,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 118,
+          "renderedMeasuredBuildings": 118,
+          "supportedBuildingFeatures": 119,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 5522,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 3956
+        },
+        {
+          "bounds": [
+            -73.83,
+            40.757,
+            -73.826,
+            40.76
+          ],
+          "center": [
+            -73.828,
+            40.7585
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-110-89",
+            "sha256": "780760579092db113c90e0f2d886a70fc9de1fec5f0ff0ac33192908756772ef",
+            "bytes": 24931,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 86,
+          "streets": 20,
+          "canonicalStreetRecords": 19,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 86,
+          "missingHeights": 1,
+          "retainedMissingHeightFootprints": 1,
+          "missingHeightOutlineRings": 1,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 86,
+          "renderedMeasuredBuildings": 86,
+          "supportedBuildingFeatures": 87,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 5656,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 3798
+        },
+        {
+          "bounds": [
+            -73.83,
+            40.76,
+            -73.826,
+            40.763
+          ],
+          "center": [
+            -73.828,
+            40.7615
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-110-90",
+            "sha256": "3dc30373e50744b5db0b39b8988e92e1b62a61a220bd9513ef65e221ede6f372",
+            "bytes": 23277,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 99,
+          "streets": 19,
+          "canonicalStreetRecords": 19,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 99,
+          "missingHeights": 1,
+          "retainedMissingHeightFootprints": 1,
+          "missingHeightOutlineRings": 1,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 99,
+          "renderedMeasuredBuildings": 99,
+          "supportedBuildingFeatures": 100,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 5090,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 3658
+        },
+        {
+          "bounds": [
+            -73.83,
+            40.763,
+            -73.826,
+            40.766
+          ],
+          "center": [
+            -73.828,
+            40.7645
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-110-91",
+            "sha256": "366286ab7513c4878d898813d84b1b89dd8cf22eaca2a41ca79142e6e6433745",
+            "bytes": 27338,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 100,
+          "streets": 21,
+          "canonicalStreetRecords": 20,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 100,
+          "missingHeights": 4,
+          "retainedMissingHeightFootprints": 4,
+          "missingHeightOutlineRings": 4,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 100,
+          "renderedMeasuredBuildings": 100,
+          "supportedBuildingFeatures": 104,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 5356,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 4121
+        },
+        {
+          "bounds": [
+            -73.826,
+            40.757,
+            -73.822,
+            40.76
+          ],
+          "center": [
+            -73.824,
+            40.7585
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-111-89",
+            "sha256": "e03bdcca086bd1504613351af029ce2b91ff8db15e0ed7211879b4860ba714ae",
+            "bytes": 22972,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 54,
+          "streets": 21,
+          "canonicalStreetRecords": 21,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 54,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 54,
+          "renderedMeasuredBuildings": 54,
+          "supportedBuildingFeatures": 54,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 5156,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 3654
+        },
+        {
+          "bounds": [
+            -73.826,
+            40.76,
+            -73.822,
+            40.763
+          ],
+          "center": [
+            -73.824,
+            40.7615
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-111-90",
+            "sha256": "a56eea0e450c4cf9c511a8b785235e3ffb8739cb7d626d7cd7a3e8b015f85669",
+            "bytes": 20665,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 77,
+          "streets": 16,
+          "canonicalStreetRecords": 16,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 77,
+          "missingHeights": 0,
+          "retainedMissingHeightFootprints": 0,
+          "missingHeightOutlineRings": 0,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 77,
+          "renderedMeasuredBuildings": 77,
+          "supportedBuildingFeatures": 77,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 5302,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 3208
+        },
+        {
+          "bounds": [
+            -73.826,
+            40.763,
+            -73.822,
+            40.766
+          ],
+          "center": [
+            -73.824,
+            40.7645
+          ],
+          "source": "offline",
+          "dataSource": {
+            "kind": "offline",
+            "tileId": "grid-111-91",
+            "sha256": "91c8fc9f9f6f6bcdf15554941dda517806cdedb4fcca61950c5223a358ec5d35",
+            "bytes": 22363,
+            "scope": "Build 71 foundation with original detailed surveys, six expanded measured-building regions and nearby background building enrichment over recorded citywide roads; building coverage remains bounded and gameplay needs separate verification",
+            "missingHeightFootprintsRetained": true
+          },
+          "buildings": 53,
+          "streets": 15,
+          "canonicalStreetRecords": 13,
+          "coverage": "roads-with-buildings",
+          "buildingCoverageComplete": false,
+          "buildingCoverage": "surveyed",
+          "buildingQueryComplete": true,
+          "buildingSource": {
+            "kind": "packaged-building-survey",
+            "source": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/NYC_Building_Footprint/FeatureServer/0",
+            "sourceCRS": "EPSG:4326",
+            "omittedPreservedBuildings": [],
+            "heightUnits": "metres",
+            "originalHeightUnits": "feet",
+            "heightMeaning": "height above ground",
+            "groundElevationSeparate": true,
+            "sourceOutcome": "features",
+            "sourceSnapshotSHA256": "2840a939b8079fe252a952e27ef761fbf4d4f02946e11c96c1c8ce5eebee0825",
+            "sourceIdsSHA256": "6f94dc0572875e0a7eb5b272740f2668dc0a53f71b8d85845161e822bd9c8cec",
+            "sourceEditingInfo": {
+              "lastEditDate": 1733608913896,
+              "schemaLastEditDate": 1733608913896,
+              "dataLastEditDate": 1733608913896
+            },
+            "fetchedAt": "2026-12-11T13:42:35.911Z"
+          },
+          "groundSurface": "retained-cover-triangles",
+          "roadSurface": "cover-triangle-offsets",
+          "measuredBuildings": 53,
+          "missingHeights": 1,
+          "retainedMissingHeightFootprints": 1,
+          "missingHeightOutlineRings": 1,
+          "groundTriangles": 2048,
+          "measuredBuildingPolygons": 53,
+          "renderedMeasuredBuildings": 53,
+          "supportedBuildingFeatures": 54,
+          "skippedOffLandPolygons": 0,
+          "windowQuads": 4734,
+          "architectureDetail": "Inferred muted materials and bounded window pattern; measured footprints and roof heights",
+          "buildingGroundPlacement": "Level roof from lowest local DEM support; buried foundation skirt; source ground elevation retained separately",
+          "roadTriangles": 3473
+        }
+      ]
+    }
+  },
+  {
+    "ms": 2921,
+    "type": "component-result",
+    "value": {
+      "rendered": true,
+      "cameraChanged": true,
+      "screenshotsDiffer": true,
+      "beforeSHA256": "a49b7291c7c18c42362368808bd6639000641295fa5f8045fe60e39f2fc6bf12",
+      "afterSHA256": "d5aefe657499b7994a1c7386d13527c4c6eab50ffb1ef8b715aee92c47013aa4",
+      "externalRequests": 0
+    }
+  }
+]

@@ -101,8 +101,9 @@ test('assembled preview loads every enriched tile through the browser offline re
     const result = await assemblePreview({assetsRoot, threeRoot, output, revision: 'working-tree'});
     assert.equal(result.detailedTiles, 183);
     assert.ok(result.roadOnlyTiles > 1000, 'measured streets extend beyond the four detailed clusters');
-    assert.equal(result.generatedTiles, result.detailedTiles + result.roadOnlyTiles);
-    assert.equal(result.measuredBuildings, 17506);
+    assert.equal(result.generatedTiles, result.detailedTiles + result.roadOnlyTiles + result.buildingSurveyTiles);
+    assert.ok(result.expandedBuildingRecords > 10000, 'expanded regions contain substantial measured coverage');
+    assert.equal(result.measuredBuildings, 17506 + result.expandedBuildingRecords);
     const base = pathToFileURL(path.join(output, 'js/survey-tiles/'));
     const manifestBytes = await readFile(new URL('manifest.json', base));
     const manifest = JSON.parse(manifestBytes);
@@ -113,8 +114,9 @@ test('assembled preview loads every enriched tile through the browser offline re
       catch (error) { if (error.code === 'ENOENT') return new Response('', {status: 404}); throw error; }
     }});
     let measured = 0, footprints = 0, streets = 0, roadOnlyStreets = 0,
-      roadSurfaceLines = 0, edgeOnlyTiles = 0, roadOnlyTiles = 0, detailedTiles = 0;
-    const ids = new Set();
+      roadSurfaceLines = 0, edgeOnlyTiles = 0, roadOnlyTiles = 0, detailedTiles = 0,
+      expandedTiles = 0, expandedBuildings = 0, expandedFootprints = 0;
+    const ids = new Set(), originalMeasuredIds = new Set(), expandedMeasuredIds = new Set(), polygonIds = new Set();
     for (const [id, entry] of Object.entries(manifest.tiles)) {
       const bounds = entry.bounds;
       const tile = tileAt((bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2);
@@ -141,15 +143,39 @@ test('assembled preview loads every enriched tile through the browser offline re
           assert.ok(road.width >= 2 && road.width <= 80);
           assert.ok(Number.isSafeInteger(road.sourceId) && road.sourceId > 0);
         }
+      } else if (raw.coverage === 'roads-with-buildings') {
+        expandedTiles++; expandedBuildings += raw.buildings.length;
+        assert.equal(raw.buildingCoverage, 'surveyed');
+        assert.ok(raw.buildingSource, 'building provenance remains independent from road provenance');
+        assert.equal(entry.measuredBuildingRecords, raw.buildings.length);
+        assert.ok(Array.isArray(raw.surfaceStreets));
+        assert.equal(raw.sourceCounts.streets, new Set([...raw.streets, ...raw.surfaceStreets].map(road => road.sourceId)).size);
+        for (const road of [...raw.streets, ...raw.surfaceStreets]) {
+          assert.equal(road.roadType, 1); assert.deepEqual(road.levels, [13, 13]);
+          assert.ok(road.width >= 2 && road.width <= 80);
+        }
+        for (const building of raw.buildings) {
+          assert.notEqual(Number(building.featureCode), 1003, 'permit triangles are not measured architecture');
+          assert.ok(building.height > 0 && Number.isFinite(building.height));
+        }
       } else { detailedTiles++; streets += raw.streets.length; }
+      for (const building of raw.buildings) {
+        (raw.coverage === 'roads-with-buildings' ? expandedMeasuredIds : originalMeasuredIds).add(String(building.id));
+        for (const polygon of building.polygons) {
+          assert.equal(polygonOwner(polygon), tile.id);
+          const key = String(building.id) + ':' + JSON.stringify(polygon);
+          assert.ok(!polygonIds.has(key), 'each source polygon appears exactly once'); polygonIds.add(key);
+        }
+      }
       for (const record of raw.missingHeightFootprints) {
         assert.equal(record.height, null);
-        assert.equal(record.sourceHeight, 0);
+        assert.ok(!(Number(record.sourceHeight) > 0));
         assert.equal(record.sourceCrs, 'EPSG:4326');
         assert.ok(record.geometry.coordinates.length);
         record.polygons.forEach(polygon => assert.equal(polygonOwner(polygon), tile.id));
         assert.ok(!ids.has(String(record.sourceId))); ids.add(String(record.sourceId));
-        footprints++;
+        if (raw.coverage === 'roads-with-buildings') expandedFootprints++;
+        else footprints++;
       }
     }
     assert.equal(requests, result.generatedTiles + 1, 'one manifest and exactly one request per tile');
@@ -158,9 +184,13 @@ test('assembled preview loads every enriched tile through the browser offline re
     assert.equal(roadOnlyStreets, result.roadOnlyStreetLines);
     assert.equal(roadSurfaceLines, result.roadOnlySurfaceStreetLines);
     assert.equal(edgeOnlyTiles, result.roadOnlyEdgeCells);
-    assert.equal(manifest.generatedTiles, detailedTiles + roadOnlyTiles);
+    assert.equal(manifest.generatedTiles, detailedTiles + roadOnlyTiles + expandedTiles);
     assert.equal(manifest.detailedTiles, 183);
-    assert.equal(measured, 17506); assert.equal(streets, 6090); assert.equal(footprints, 101);
+    assert.equal(expandedTiles, result.buildingSurveyTiles);
+    assert.equal(expandedBuildings, result.expandedBuildingRecords);
+    assert.equal(expandedFootprints, result.expandedMissingHeightFootprints);
+    assert.equal(measured, 17506 + expandedBuildings); assert.equal(streets, 6090); assert.equal(footprints, 101);
+    for (const id of expandedMeasuredIds) assert.ok(!originalMeasuredIds.has(id), 'source building identities never duplicate the protected baseline');
     const supplement = JSON.parse(await readFile(new URL('missing-height-footprints.geojson', base)));
     assert.equal(supplement.features.length, 105);
     supplement.features.forEach(feature => assert.equal(feature.properties.HEIGHTROOF, 0));
@@ -207,6 +237,13 @@ test('assembled preview loads every enriched tile through the browser offline re
     assert.equal(report.citywideRoadSurface.roadOnlyEdgeCells, edgeOnlyTiles);
     assert.equal(report.coverage.detailedTiles, 183);
     assert.equal(report.coverage.roadOnlyTiles, roadOnlyTiles);
+    assert.equal(report.coverage.buildingSurveyTiles, expandedTiles);
+    assert.equal(report.buildingExpansion.packagedTiles, expandedTiles);
+    assert.equal(report.buildingExpansion.measuredBuildingRecords, expandedBuildings);
+    assert.equal(report.buildingExpansion.uniqueMeasuredBuildingIds, expandedMeasuredIds.size);
+    assert.equal(report.buildingExpansion.retainedMissingHeightFootprints, expandedFootprints);
+    const buildingProvenance = JSON.parse(await readFile(path.join(output, 'provenance/building-expansion.json')));
+    assert.deepEqual(buildingProvenance, report.buildingExpansion);
     const roadProvenance = JSON.parse(await readFile(path.join(output, 'provenance/citywide-road-surface.json')));
     assert.deepEqual(roadProvenance, report.citywideRoadSurface);
     assert.equal(report.terrain.validSamples, 1536 * 1536);
