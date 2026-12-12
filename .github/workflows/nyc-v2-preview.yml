@@ -70,7 +70,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y mesa-vulkan-drivers
-          npm install --no-save --no-package-lock playwright@1.58.2 pngjs@7.0.0
+          npm install --no-save --no-package-lock playwright@1.66.0 pngjs@7.0.0
           npx playwright install --with-deps --no-shell chromium
       - name: Browser load test of isolated V2 explorer
         env:
@@ -110,13 +110,25 @@ jobs:
                 const device=await adapter.requestDevice();
                 const canvas=document.querySelector('canvas'),context=canvas.getContext('webgpu');
                 context.configure({device,format:navigator.gpu.getPreferredCanvasFormat(),usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_SRC,alphaMode:'opaque'});
-                const encoder=device.createCommandEncoder();
-                const pass=encoder.beginRenderPass({colorAttachments:[{view:context.getCurrentTexture().createView(),clearValue:{r:0.8,g:0.1,b:0.05,a:1},loadOp:'clear',storeOp:'store'}]});
-                pass.end();device.queue.submit([encoder.finish()]);
+                const state=window.__v2GPUProbe={frames:0,error:null};
+                device.addEventListener('uncapturederror',event=>{state.error=event.error.message;});
+                function draw(){
+                  if(state.error)return;
+                  try{
+                    const encoder=device.createCommandEncoder();
+                    const pass=encoder.beginRenderPass({colorAttachments:[{view:context.getCurrentTexture().createView(),clearValue:{r:0.8,g:0.1,b:0.05,a:1},loadOp:'clear',storeOp:'store'}]});
+                    pass.end();device.queue.submit([encoder.finish()]);state.frames++;
+                    requestAnimationFrame(draw);
+                  }catch(error){state.error=error.message;}
+                }
+                draw();
                 await Promise.race([device.queue.onSubmittedWorkDone(),device.lost.then(info=>{throw Error('Probe device lost: '+info.message);}),new Promise((_,reject)=>setTimeout(()=>reject(Error('Probe GPU submission timed out')),10000))]);
                 const info=adapter.info;
                 return {format:navigator.gpu.getPreferredCanvasFormat(),vendor:info?.vendor,architecture:info?.architecture,device:info?.device,description:info?.description};
               });
+              await probe.waitForFunction(()=>window.__v2GPUProbe.frames>=3||window.__v2GPUProbe.error);
+              const probeError=await probe.evaluate(()=>window.__v2GPUProbe.error);
+              if(probeError)throw Error(probeError);
               const pixels=await probe.locator('canvas').screenshot({path:'v2-gpu-preflight.png'});
               const p=PNG.sync.read(pixels),i=(32*p.width+32)*4;
               if(!(p.data[i]>150&&p.data[i]>p.data[i+1]+60&&p.data[i]>p.data[i+2]+60))throw Error('WebGPU clear did not reach the displayed canvas');
