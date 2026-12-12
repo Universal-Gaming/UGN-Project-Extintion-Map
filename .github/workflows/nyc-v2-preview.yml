@@ -68,7 +68,7 @@ jobs:
       - name: Install headless Chromium browser
         run: |
           npm install --no-save --no-package-lock playwright@1.58.2 pngjs@7.0.0
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps --no-shell chromium
       - name: Browser load test of isolated V2 explorer
         env:
           DEBUG: pw:browser
@@ -79,7 +79,9 @@ jobs:
           node --input-type=module <<'NODE'
           import {chromium} from 'playwright';
           import {PNG} from 'pngjs';
-          const browser=await chromium.launch({headless:true,args:['--enable-unsafe-webgpu','--use-angle=swiftshader','--disable-dev-shm-usage','--enable-logging=stderr']});
+          // Use full Chromium's current headless compositor after headless-shell failed
+          // to create the WebGPU swapchain backing on the software GPU runner.
+          const browser=await chromium.launch({channel:'chromium',headless:true,args:['--enable-unsafe-webgpu','--use-angle=swiftshader','--disable-dev-shm-usage','--enable-logging=stderr']});
           const page=await browser.newPage({viewport:{width:1280,height:720}});
           const errors=[];
           page.on('pageerror',e=>errors.push(e.message));
@@ -91,6 +93,8 @@ jobs:
             await page.waitForFunction(()=>document.documentElement.dataset.ugnWorldReady==='true'||document.documentElement.dataset.ugnStartupFailure,{},{timeout:240000});
             const failure=await page.evaluate(()=>document.documentElement.dataset.ugnStartupFailure);
             if(failure)throw Error('Renderer startup failed: '+failure);
+            const revision=await page.evaluate(()=>document.documentElement.dataset.ugnRuntimeRevision);
+            if(revision!==process.env.GITHUB_SHA)throw Error('Preview is executing an unexpected source revision: '+revision);
             await viewport.waitFor({state:'visible',timeout:60000});
             await page.waitForFunction(()=>{try{return JSON.parse(document.documentElement.dataset.ugnPerformance||'{}').stream?.offlineTiles>0;}catch{return false;}},{},{timeout:240000});
             const metrics=await page.evaluate(()=>JSON.parse(document.documentElement.dataset.ugnPerformance));
