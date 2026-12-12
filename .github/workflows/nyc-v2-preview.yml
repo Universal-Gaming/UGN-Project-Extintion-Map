@@ -14,6 +14,7 @@ permissions:
 jobs:
   preview:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -79,9 +80,42 @@ jobs:
           node --input-type=module <<'NODE'
           import {chromium} from 'playwright';
           import {PNG} from 'pngjs';
-          // Use full Chromium's current headless compositor after headless-shell failed
-          // to create the WebGPU swapchain backing on the software GPU runner.
-          const browser=await chromium.launch({channel:'chromium',headless:true,args:['--enable-unsafe-webgpu','--use-angle=swiftshader','--disable-dev-shm-usage','--enable-logging=stderr']});
+          // A queue fence alone does not prove that the runner can present a WebGPU
+          // canvas. Check native presentation before loading the real city below.
+          const common=['--enable-unsafe-webgpu','--enable-gpu','--disable-dev-shm-usage','--enable-logging=stderr'];
+          const configurations=[
+            {name:'swangle',args:[...common,'--use-gl=angle','--use-angle=swiftshader']},
+            {name:'swiftshader-vulkan',args:[...common,'--use-gl=angle','--use-angle=vulkan','--use-vulkan=swiftshader','--enable-features=Vulkan,CDPScreenshotNewSurface','--disable-vulkan-surface']}
+          ];
+          let browser;
+          const unavailable=[];
+          for(const configuration of configurations){
+            const candidate=await chromium.launch({channel:'chromium',headless:true,args:configuration.args});
+            try{
+              const probe=await candidate.newPage({viewport:{width:64,height:64}});
+              probe.setDefaultTimeout(15000);
+              await probe.route('**/__v2-gpu-probe__',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><body style="margin:0"><canvas width="64" height="64"></canvas>'}));
+              await probe.goto('http://127.0.0.1:8765/__v2-gpu-probe__');
+              await probe.evaluate(async()=>{
+                if(!navigator.gpu)throw Error('WebGPU unavailable');
+                const adapter=await navigator.gpu.requestAdapter();
+                if(!adapter)throw Error('WebGPU adapter unavailable');
+                const device=await adapter.requestDevice();
+                const canvas=document.querySelector('canvas'),context=canvas.getContext('webgpu');
+                context.configure({device,format:navigator.gpu.getPreferredCanvasFormat(),usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_SRC,alphaMode:'opaque'});
+                const encoder=device.createCommandEncoder();
+                const pass=encoder.beginRenderPass({colorAttachments:[{view:context.getCurrentTexture().createView(),clearValue:{r:0.8,g:0.1,b:0.05,a:1},loadOp:'clear',storeOp:'store'}]});
+                pass.end();device.queue.submit([encoder.finish()]);
+                await Promise.race([device.queue.onSubmittedWorkDone(),device.lost.then(info=>{throw Error('Probe device lost: '+info.message);}),new Promise((_,reject)=>setTimeout(()=>reject(Error('Probe GPU submission timed out')),10000))]);
+              });
+              const pixels=await probe.locator('canvas').screenshot({path:'v2-gpu-preflight.png'});
+              const p=PNG.sync.read(pixels),i=(32*p.width+32)*4;
+              if(!(p.data[i]>150&&p.data[i]>p.data[i+1]+60&&p.data[i]>p.data[i+2]+60))throw Error('WebGPU clear did not reach the displayed canvas');
+              console.log('V2_GPU_PRESENTATION',configuration.name);
+              await probe.close();browser=candidate;break;
+            }catch(error){unavailable.push(configuration.name+': '+error.message);console.warn('V2_GPU_UNAVAILABLE',configuration.name,error.message);await candidate.close();}
+          }
+          if(!browser)throw Error('No CI WebGPU presentation backend passed: '+unavailable.join('; '));
           const page=await browser.newPage({viewport:{width:1280,height:720}});
           const errors=[];
           page.on('pageerror',e=>errors.push(e.message));
@@ -125,6 +159,7 @@ jobs:
         with:
           name: nyc-v2-browser-screenshot
           path: |
+            v2-gpu-preflight.png
             v2-browser-screenshot.png
             v2-browser-after-input.png
             v2-browser-diagnostic.png
