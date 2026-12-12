@@ -4,6 +4,10 @@ on:
     branches: [development/queens-geography-audit]
     paths:
       - 'world/tools/ugn-queens-east-gis.mjs'
+      - 'world/tools/ugn-queens-validate-gis.mjs'
+      - 'world/tests/ugn-queens-validation.test.mjs'
+      - 'world/js/nyc-survey.mjs'
+      - 'world/js/survey-offline.mjs'
       - '.github/workflows/queens-east-gis.yml'
   workflow_dispatch:
 permissions:
@@ -17,6 +21,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test Queens artifact validation and geographic boundary regressions
+        run: node --test world/tests/ugn-queens-validation.test.mjs world/tests/ugn-survey.test.cjs world/tests/ugn-survey-offline.test.cjs
       - name: Check generator syntax
         run: node --check world/tools/ugn-queens-east-gis.mjs
       - name: Generate Queens east 25 tile GIS batch

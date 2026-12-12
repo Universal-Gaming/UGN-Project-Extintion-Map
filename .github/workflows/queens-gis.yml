@@ -6,6 +6,7 @@ on:
       - 'world/tools/ugn-queens-pilot-gis.mjs'
       - 'world/tools/ugn-queens-validate-gis.mjs'
       - 'world/tools/ugn-queens-height-lookup.mjs'
+      - 'world/tests/ugn-queens-validation.test.mjs'
       - '.github/workflows/queens-gis.yml'
       - 'world/js/nyc-survey.mjs'
       - 'world/js/survey-offline.mjs'
@@ -21,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test Queens artifact validation and geographic boundary regressions
+        run: node --test world/tests/ugn-queens-validation.test.mjs world/tests/ugn-survey.test.cjs world/tests/ugn-survey-offline.test.cjs
       - name: Check geographic generation source
         run: |
           node --check world/tools/ugn-queens-pilot-gis.mjs
@@ -28,7 +31,7 @@ jobs:
       - name: Download and validate real Queens pilot buildings and roads
         timeout-minutes: 20
         run: node world/tools/ugn-queens-pilot-gis.mjs queens-pilot-tiles
-      - name: Validate duplicate building IDs and missing heights
+      - name: Validate runtime payloads, geographic boundaries and missing heights
         run: node world/tools/ugn-queens-validate-gis.mjs queens-pilot-tiles
       - name: Recheck missing building heights against official NYC source
         run: node world/tools/ugn-queens-height-lookup.mjs queens-pilot-tiles

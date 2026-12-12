@@ -14,6 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test Queens artifact validation and geographic boundary regressions
+        run: node --test world/tests/ugn-queens-validation.test.mjs world/tests/ugn-survey.test.cjs world/tests/ugn-survey-offline.test.cjs
       - name: Validate Queens GIS tile grid and geographic round trips
         run: node world/tools/ugn-queens-coverage-audit.mjs
       - name: Publish audit report
