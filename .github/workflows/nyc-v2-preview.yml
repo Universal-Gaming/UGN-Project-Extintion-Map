@@ -33,6 +33,7 @@ jobs:
           node --check world/js/survey-pilot.js
           node --test world/tests/*.test.cjs
       - name: Assemble isolated preview from existing site source
+        id: assemble
         run: |
           mkdir -p dist/world
           cp index.html recon.html dist/
@@ -73,6 +74,7 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.66.0 pngjs@7.0.0
           npx playwright install --with-deps --no-shell chromium
       - name: Browser load test of isolated V2 explorer
+        id: browser
         env:
           DEBUG: pw:browser
         run: |
@@ -195,6 +197,26 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: nyc-v2-isolated-browser-preview
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Label unverified hardware validation bundle
+        id: hardware_label
+        if: ${{ failure() && steps.assemble.outcome == 'success' && steps.browser.outcome == 'failure' }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          const runUrl=`https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+          const tileCount=Object.keys(JSON.parse(readFileSync('dist/world/js/survey-tiles/manifest.json','utf8')).tiles).length;
+          const status={sourceRevision:process.env.GITHUB_SHA,branch:process.env.GITHUB_REF_NAME,workflowRun:runUrl,tileCount,gameplayVerified:false,reason:'Mandatory browser validation did not pass. This bundle is for hardware diagnosis only.',nativePresentation:existsSync('v2-gpu-presentation.json')?JSON.parse(readFileSync('v2-gpu-presentation.json','utf8')):null};
+          writeFileSync('dist/VALIDATION-STATUS.json',JSON.stringify(status,null,2));
+          writeFileSync('dist/READ-ME-FIRST.txt',`UNVERIFIED NYC V2 HARDWARE TEST\n\nThis is not a playable-release claim. The mandatory browser validation did not pass.\nRevision: ${process.env.GITHUB_SHA}\nWorkflow: ${runUrl}\n\nThe source includes the existing WebGPU city renderer and ${tileCount} bounded GIS tiles, not full verified NYC coverage.\n\nExtract this archive. From the extracted folder, run:\n  python -m http.server 8765\nThen use a WebGPU-capable browser on supported hardware to open:\n  http://localhost:8765/world/index.html?survey=queens&graphics=low&diagnostics=1\nDo not open index.html using file://; browser modules need the local HTTP server.\n\nCheck that real streets/buildings appear and W/ArrowUp moves the helicopter. A loading screen or ready flag alone is not a pass. Retain screenshots and browser-console errors.\nBuild 71 and production were not replaced by this bundle.\n`);
+          NODE
+      - name: Upload unverified hardware validation bundle
+        if: ${{ failure() && steps.hardware_label.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: nyc-v2-UNVERIFIED-hardware-test-${{ github.sha }}
           path: dist/
           if-no-files-found: error
           retention-days: 14
