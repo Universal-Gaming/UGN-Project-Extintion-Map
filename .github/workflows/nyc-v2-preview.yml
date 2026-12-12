@@ -68,6 +68,8 @@ jobs:
           NODE
       - name: Install headless Chromium browser
         run: |
+          sudo apt-get update
+          sudo apt-get install -y mesa-vulkan-drivers
           npm install --no-save --no-package-lock playwright@1.58.2 pngjs@7.0.0
           npx playwright install --with-deps --no-shell chromium
       - name: Browser load test of isolated V2 explorer
@@ -80,23 +82,28 @@ jobs:
           node --input-type=module <<'NODE'
           import {chromium} from 'playwright';
           import {PNG} from 'pngjs';
+          import {readdirSync,writeFileSync} from 'node:fs';
           // A queue fence alone does not prove that the runner can present a WebGPU
           // canvas. Check native presentation before loading the real city below.
           const common=['--enable-unsafe-webgpu','--enable-gpu','--disable-dev-shm-usage','--enable-logging=stderr'];
           const configurations=[
             {name:'swangle',args:[...common,'--use-gl=angle','--use-angle=swiftshader']},
-            {name:'swiftshader-vulkan',args:[...common,'--use-gl=angle','--use-angle=vulkan','--use-vulkan=swiftshader','--enable-features=Vulkan,CDPScreenshotNewSurface','--disable-vulkan-surface']}
+            {name:'swiftshader-vulkan',args:[...common,'--use-gl=angle','--use-angle=swiftshader','--use-vulkan=swiftshader','--enable-features=Vulkan,CDPScreenshotNewSurface','--disable-vulkan-surface']}
           ];
+          const lavapipe=readdirSync('/usr/share/vulkan/icd.d').find(name=>/^lvp_icd.*\.json$/.test(name));
+          if(lavapipe)configurations.push({name:'mesa-vulkan',env:{...process.env,VK_ICD_FILENAMES:'/usr/share/vulkan/icd.d/'+lavapipe},args:[...common,'--use-gl=angle','--use-angle=vulkan','--enable-features=Vulkan,CDPScreenshotNewSurface','--disable-vulkan-surface']});
           let browser;
           const unavailable=[];
+          const evidence={revision:process.env.GITHUB_SHA,scope:'Native WebGPU presentation only; real city validation remains required',attempts:[]};
           for(const configuration of configurations){
-            const candidate=await chromium.launch({channel:'chromium',headless:true,args:configuration.args});
+            let candidate;
             try{
+              candidate=await chromium.launch({channel:'chromium',headless:true,args:configuration.args,env:configuration.env});
               const probe=await candidate.newPage({viewport:{width:64,height:64}});
               probe.setDefaultTimeout(15000);
               await probe.route('**/__v2-gpu-probe__',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><body style="margin:0"><canvas width="64" height="64"></canvas>'}));
               await probe.goto('http://127.0.0.1:8765/__v2-gpu-probe__');
-              await probe.evaluate(async()=>{
+              const adapterInfo=await probe.evaluate(async()=>{
                 if(!navigator.gpu)throw Error('WebGPU unavailable');
                 const adapter=await navigator.gpu.requestAdapter();
                 if(!adapter)throw Error('WebGPU adapter unavailable');
@@ -107,13 +114,17 @@ jobs:
                 const pass=encoder.beginRenderPass({colorAttachments:[{view:context.getCurrentTexture().createView(),clearValue:{r:0.8,g:0.1,b:0.05,a:1},loadOp:'clear',storeOp:'store'}]});
                 pass.end();device.queue.submit([encoder.finish()]);
                 await Promise.race([device.queue.onSubmittedWorkDone(),device.lost.then(info=>{throw Error('Probe device lost: '+info.message);}),new Promise((_,reject)=>setTimeout(()=>reject(Error('Probe GPU submission timed out')),10000))]);
+                const info=adapter.info;
+                return {format:navigator.gpu.getPreferredCanvasFormat(),vendor:info?.vendor,architecture:info?.architecture,device:info?.device,description:info?.description};
               });
               const pixels=await probe.locator('canvas').screenshot({path:'v2-gpu-preflight.png'});
               const p=PNG.sync.read(pixels),i=(32*p.width+32)*4;
               if(!(p.data[i]>150&&p.data[i]>p.data[i+1]+60&&p.data[i]>p.data[i+2]+60))throw Error('WebGPU clear did not reach the displayed canvas');
-              console.log('V2_GPU_PRESENTATION',configuration.name);
+              evidence.attempts.push({configuration:configuration.name,status:'passed',adapter:adapterInfo});
+              console.log('V2_GPU_PRESENTATION',configuration.name,JSON.stringify(adapterInfo));
               await probe.close();browser=candidate;break;
-            }catch(error){unavailable.push(configuration.name+': '+error.message);console.warn('V2_GPU_UNAVAILABLE',configuration.name,error.message);await candidate.close();}
+            }catch(error){unavailable.push(configuration.name+': '+error.message);evidence.attempts.push({configuration:configuration.name,status:'unavailable',error:error.message});console.warn('V2_GPU_UNAVAILABLE',configuration.name,error.message);await candidate?.close().catch(()=>{});}
+            finally{writeFileSync('v2-gpu-presentation.json',JSON.stringify(evidence,null,2));}
           }
           if(!browser)throw Error('No CI WebGPU presentation backend passed: '+unavailable.join('; '));
           const page=await browser.newPage({viewport:{width:1280,height:720}});
@@ -140,6 +151,9 @@ jobs:
             await page.keyboard.up('ArrowUp');
             const second=await viewport.screenshot({path:'v2-browser-after-input.png',timeout:120000});
             const after=await page.evaluate(()=>document.documentElement.dataset.ugnPosition);
+            const from=JSON.parse(before),to=JSON.parse(after),distance=Math.hypot(to.x-from.x,to.z-from.z);
+            if(!Number.isFinite(distance)||distance<0.001)throw Error('Keyboard input did not move the controlled entity');
+            console.log('V2_INPUT_MOVEMENT_METRES',distance);
             const sample=buffer=>{const p=PNG.sync.read(buffer);let nonBlack=0;const colors=new Set();for(let i=0;i<p.data.length;i+=4){const [r,g,b]=p.data.subarray(i,i+3);if(r>12||g>12||b>12)nonBlack++;colors.add((r>>4)*256+(g>>4)*16+(b>>4));}return {nonBlack,total:p.width*p.height,colors:colors.size};};
             const a=sample(first),b=sample(second);
             console.log('V2_PIXEL_CHECK',JSON.stringify({before:a,after:b,positionBefore:before,positionAfter:after}));
@@ -153,12 +167,13 @@ jobs:
             await browser.close();
           }
           NODE
-      - name: Upload browser screenshot
+      - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: nyc-v2-browser-screenshot
           path: |
+            v2-gpu-presentation.json
             v2-gpu-preflight.png
             v2-browser-screenshot.png
             v2-browser-after-input.png
