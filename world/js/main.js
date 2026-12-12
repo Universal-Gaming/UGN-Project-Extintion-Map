@@ -147,7 +147,10 @@ async function initApp() {
   window.UGNDebug?.log('info','Concrete WGSL float workaround installed: '+wgslInstalled);
   const profile=deviceProfile(renderer.backend.device);
   if(!profile.core){reducedGraphics=true;renderer.shadowMap.enabled=false;}
-  if(!reducedGraphics)renderer.lighting=new ClusteredLighting(256,32,28,48);
+  // Local-light clustering is a workload bound, independent of shadows and postprocessing.
+  // The reduced path must not expand every street/store light into each material shader.
+  renderer.lighting=new ClusteredLighting(256,32,28,48);
+  if(diagnosticsEnabled)document.documentElement.dataset.ugnLighting='clustered';
   let renderScale=reducedGraphics ? .65 : 1;
   renderer.setPixelRatio(renderScale);
   const frameGate=new FrameGate(profile.maxFrames);
