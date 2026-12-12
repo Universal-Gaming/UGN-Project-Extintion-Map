@@ -70,6 +70,8 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.58.2 pngjs@7.0.0
           npx playwright install --with-deps chromium
       - name: Browser load test of isolated V2 explorer
+        env:
+          DEBUG: pw:browser
         run: |
           python3 -m http.server 8765 --directory dist >/tmp/v2-browser-server.log 2>&1 &
           server=$!
@@ -77,11 +79,11 @@ jobs:
           node --input-type=module <<'NODE'
           import {chromium} from 'playwright';
           import {PNG} from 'pngjs';
-          const browser=await chromium.launch({headless:true,args:['--enable-unsafe-webgpu','--use-angle=swiftshader','--disable-dev-shm-usage']});
+          const browser=await chromium.launch({headless:true,args:['--enable-unsafe-webgpu','--use-angle=swiftshader','--disable-dev-shm-usage','--enable-logging=stderr']});
           const page=await browser.newPage({viewport:{width:1280,height:720}});
           const errors=[];
           page.on('pageerror',e=>errors.push(e.message));
-          page.on('console',m=>{if(['error','warning'].includes(m.type()))console.log('BROWSER',m.type(),m.text().slice(0,1000));});
+          page.on('console',m=>{if(['error','warning','info'].includes(m.type())||m.text().startsWith('[init]'))console.log('BROWSER',m.type(),m.text().slice(0,1000));});
           const viewport=page.locator('#canvas-container canvas');
           try {
             const response=await page.goto('http://127.0.0.1:8765/world/index.html?survey=queens&diagnostics=1',{waitUntil:'domcontentloaded',timeout:60000});
