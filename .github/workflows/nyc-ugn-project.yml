@@ -1,0 +1,128 @@
+name: Editable NYC project for UGN Engine Preview 5
+
+on:
+  push:
+    branches:
+      - feature/nyc-ugn-engine-import
+    paths:
+      - engine_export/**
+      - .github/workflows/nyc-ugn-project.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-editor-project:
+    name: Build and verify editable NYC ZIP
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out Project Extinction NYC geography
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Convert source geography to native UGN scene tiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          python engine_export/export_ugn_engine.py \
+            --out generated/Project-Extinction-NYC-UGN \
+            --zip generated/UGN-Project-Extinction-NYC-Preview5.zip
+
+      - name: Check archive, borough views, full source and native scene references
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, pathlib, zipfile
+          p = pathlib.Path('generated/Project-Extinction-NYC-UGN')
+          j = json.loads((p/'city-index.json').read_text())
+          assert j['input_building_footprints'] == j['building_massing_nodes'] == 37353
+          assert j['tile_scenes'] > 5
+          assert j['source_road_polylines'] == 3246
+          assert all((p/'scenes'/'overviews'/f'{name}.oscn').is_file()
+                     for name in ['Manhattan','Brooklyn','Queens','Bronx','Staten_Island'])
+          assert all((p/tile['scene']).is_file() for tile in j['tiles'])
+          assert all((p/'source-data'/name).is_file()
+                     for name in ['nyc-geodata.js','building-geodata.js','building-geodata.bin.gz'])
+          assert (p/'project.orblit').is_file()
+          with zipfile.ZipFile('generated/UGN-Project-Extinction-NYC-Preview5.zip') as z:
+              assert z.testzip() is None
+              assert any(n.endswith('/project.orblit') for n in z.namelist())
+          print('Source-fidelity and native project package checks: PASS')
+          PY
+
+      - name: Upload editable project download
+        uses: actions/upload-artifact@v4
+        with:
+          name: UGN-Project-Extinction-NYC-Preview5
+          path: generated/UGN-Project-Extinction-NYC-Preview5.zip
+          retention-days: 30
+          if-no-files-found: error
+
+  verify-windows-import:
+    name: Import into published UGN Engine Preview 5
+    needs: build-editor-project
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download built native NYC project
+        uses: actions/download-artifact@v4
+        with:
+          name: UGN-Project-Extinction-NYC-Preview5
+          path: artifact
+
+      - name: Extract native NYC project
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path .\nyc-project -Force | Out-Null
+          Expand-Archive -Path .\artifact\UGN-Project-Extinction-NYC-Preview5.zip -DestinationPath .\nyc-project -Force
+          if (-not (Test-Path .\nyc-project\Project-Extinction-NYC-UGN\project.orblit)) {
+            throw "UGN native project.orblit missing"
+          }
+
+      - name: Download exactly UGN Engine Preview 5 for Windows
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $url = 'https://github.com/Universal-Gaming/UGN-Engine/releases/download/ugn-v0.1.0-preview.5/UGN-Engine-0.1.0-preview.5-windows-x86_64.zip'
+          $ok = $false
+          for ($i=1; $i -le 3 -and -not $ok; $i++) {
+            try {
+              Invoke-WebRequest -Uri $url -OutFile .\ugn-preview5.zip -MaximumRedirection 10
+              $ok = $true
+            } catch {
+              if ($i -eq 3) { throw }
+              Start-Sleep -Seconds (3*$i)
+            }
+          }
+          Expand-Archive .\ugn-preview5.zip -DestinationPath .\ugn-engine -Force
+          $editors = @(Get-ChildItem -Path .\ugn-engine -Recurse -File -Filter 'UGN-Engine.console.exe')
+          if ($editors.Count -lt 1) {
+            throw 'The Preview 5 package has no UGN-Engine.console.exe for automated import'
+          }
+          Write-Host "Editor found at: $($editors[0].FullName)"
+
+      - name: Headless native scene import with the actual Preview 5 editor
+        shell: pwsh
+        run: |
+          $editor = (Get-ChildItem .\ugn-engine -Recurse -File -Filter 'UGN-Engine.console.exe' | Select-Object -First 1).FullName
+          $project = (Resolve-Path .\nyc-project\Project-Extinction-NYC-UGN).Path
+          $p = Start-Process -FilePath $editor -WorkingDirectory $project -ArgumentList @('--headless','--path',"$project",'--editor','--import') -PassThru -Wait -NoNewWindow -RedirectStandardOutput import-stdout.txt -RedirectStandardError import-stderr.txt
+          Get-Content import-stdout.txt -ErrorAction SilentlyContinue | Select-Object -Last 50
+          Get-Content import-stderr.txt -ErrorAction SilentlyContinue | Select-Object -Last 50
+          if ($p.ExitCode -ne 0) { throw "UGN Preview 5 editor import exited $($p.ExitCode)" }
+
+      - name: Preserve Windows import diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nyc-ugn-editor-windows-import-logs
+          path: |
+            import-stdout.txt
+            import-stderr.txt
+          if-no-files-found: ignore
